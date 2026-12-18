@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0">
+<dict>
+    <key>CFBundleExecutable</key><string>ARMSX2</string>
+    <key>CFBundleName</key><string>ARMSX2</string>
+    <key>CFBundleIdentifier</key><string>org.openemu.ARMSX2</string>
+    <key>CFBundlePackageType</key><string>BNDL</string>
+    <key>CFBundleVersion</key><string>1.0</string>
+    <key>CFBundleShortVersionString</key><string>1.0</string>
+    <key>NSPrincipalClass</key><string>OEGameCoreController</string>
+    <key>OEGameCoreClass</key><string>OEARMSX2Core</string>
+    <key>OEGameCorePlayerCount</key><string>2</string>
+    <key>OESystemIdentifiers</key><array><string>openemu.system.ps2</string></array>
+    <key>OEProjectURL</key><string>https://github.com/ARMSX2/ARMSX2</string>
+</dict>
+</plist>

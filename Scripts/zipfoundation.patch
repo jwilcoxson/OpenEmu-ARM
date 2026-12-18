@@ -1,0 +1,15 @@
+diff --git a/OpenEmuShaders.xcodeproj/project.pbxproj b/OpenEmuShaders.xcodeproj/project.pbxproj
+index 49add94..84cda11 100644
+--- a/OpenEmuShaders.xcodeproj/project.pbxproj
++++ b/OpenEmuShaders.xcodeproj/project.pbxproj
+@@ -1064,8 +1064,8 @@
+ 			isa = XCRemoteSwiftPackageReference;
+ 			repositoryURL = "https://github.com/weichsel/ZIPFoundation";
+ 			requirement = {
+-				branch = development;
+-				kind = branch;
++				minimumVersion = 0.9.20;
++				kind = upToNextMinorVersion;
+ 			};
+ 		};
+ 		058AB9A228512DF6009A35FA /* XCRemoteSwiftPackageReference "swift-argument-parser" */ = {

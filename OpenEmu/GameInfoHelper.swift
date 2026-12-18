@@ -196,6 +196,19 @@ final class GameInfoHelper {
                 resultDict.merge(result) { (_, new) in new }
             }
             
+            // OpenVGDB has no PlayStation 2 games. Fall back to the community PS2 cover collection,
+            // which stores covers by disc serial (PCSX2's cover downloader uses it too).
+            if systemIdentifier == "openemu.system.ps2", resultDict["boxImageURL"] == nil {
+                if serial == nil, let url = url, let file = try? OEFile(url: url),
+                   let found = OEDBSystem.serial(for: file, forSystem: systemIdentifier) {
+                    serial = found
+                    resultDict["serial"] = found
+                }
+                if let serial = serial, serial.range(of: #"^[A-Z]{4}-\d{5}$"#, options: .regularExpression) != nil {
+                    resultDict["boxImageURL"] = "https://raw.githubusercontent.com/xlenore/ps2-covers/main/covers/default/\(serial).jpg"
+                }
+            }
+            
             return resultDict
         }
     }

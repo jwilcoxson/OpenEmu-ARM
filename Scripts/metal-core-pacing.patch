@@ -1,0 +1,24 @@
+diff --git a/Source/MTL3DGameRenderer.swift b/Source/MTL3DGameRenderer.swift
+index e892fc3..74974f4 100644
+--- a/Source/MTL3DGameRenderer.swift
++++ b/Source/MTL3DGameRenderer.swift
+@@ -74,7 +74,7 @@ final class MTL3DGameRenderer: GameRenderer {
+     var canChangeBufferSize: Bool { true }
+     
+     func willExecuteFrame() {
+-        if isFPSLimiting.load(ordering: .sequentiallyConsistent) != 0 {
++        if gameCore.hasAlternateRenderingThread && isFPSLimiting.load(ordering: .sequentiallyConsistent) != 0 {
+             renderingThreadCanProceed.signal()
+         }
+     }
+@@ -82,7 +82,9 @@ final class MTL3DGameRenderer: GameRenderer {
+     func didExecuteFrame() {
+         // Wait for the rendering thread to complete this frame.
+         // Most cores with rendering threads don't seem to handle timing themselves - they're probably relying on Vsync.
+-        if isFPSLimiting.load(ordering: .sequentiallyConsistent) != 0 {
++        // Only cores with a separate rendering thread signal back (didRenderFrameOnAlternateThread); a core that
++        // finishes its texture inside executeFrame never would, and waiting here would stop the game loop.
++        if gameCore.hasAlternateRenderingThread && isFPSLimiting.load(ordering: .sequentiallyConsistent) != 0 {
+             executeThreadCanProceed.wait()
+         }
+     }

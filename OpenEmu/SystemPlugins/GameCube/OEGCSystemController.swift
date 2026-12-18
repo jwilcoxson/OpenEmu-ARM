@@ -29,8 +29,14 @@ class OEGCSystemController: OESystemController {
     // Read header to detect GameCube ISO, GCM & CISO.
     override func canHandle(_ file: OEFile) -> OEFileSupport {
         // Handle gcm file and return early
-        if ["gcm", "gcz", "rvz"].contains(file.fileExtension) {
+        if ["gcm", "gcz"].contains(file.fileExtension) {
             return .yes
+        }
+
+        // RVZ holds GameCube and Wii discs alike; its header says which (disc type 1 = GameCube, 2 = Wii).
+        if file.fileExtension == "rvz" {
+            let discType = [UInt8](file.readData(in: NSRange(location: 0x48, length: 4)))
+            return discType == [0, 0, 0, 2] ? .no : .yes
         }
 
         var dataRange = NSRange(location: 0x1C, length: 4)

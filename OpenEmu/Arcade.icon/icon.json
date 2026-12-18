@@ -1,0 +1,9 @@
+{
+  "fill": { "solid": "extended-srgb:0.025,0.03,0.12,1.0" },
+  "groups": [{
+    "layers": [{ "image-name": "Joystick.png", "name": "Joystick" }],
+    "name": "Arcade",
+    "specular": true
+  }],
+  "supported-platforms": { "squares": ["macOS"] }
+}

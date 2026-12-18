@@ -74,6 +74,7 @@ final class PluginDocument: NSDocument {
     static func importCorePlugin(at url: URL) throws {
         guard url.pathExtension.lowercased() == OECorePlugin.pluginExtension else { return }
         
+        try OECorePlugin.validateArchitecture(at: url)
         let coresDir = URL.oeApplicationSupportDirectory
             .appendingPathComponent(OECorePlugin.pluginFolder, isDirectory: true)
         let newURL = coresDir.appendingPathComponent(url.lastPathComponent, isDirectory: true)
@@ -82,14 +83,15 @@ final class PluginDocument: NSDocument {
         if newURL != url {
             let fm = FileManager.default
             
-            if fm.fileExists(atPath: newURL.path) {
-                try fm.trashItem(at: newURL, resultingItemURL: nil)
-            }
-            if !fm.fileExists(atPath: coresDir.path) {
-                try fm.createDirectory(at: coresDir, withIntermediateDirectories: true)
-            }
-            try fm.copyItem(at: url, to: newURL)
-            
+            try fm.createDirectory(at: coresDir, withIntermediateDirectories: true)
+            // Finish copying before replacing the installed core, even on another volume.
+            let staging = coresDir.appendingPathComponent(UUID().uuidString, isDirectory: true)
+            try fm.createDirectory(at: staging, withIntermediateDirectories: false)
+            defer { try? fm.removeItem(at: staging) }
+            let copy = staging.appendingPathComponent(url.lastPathComponent)
+            try fm.copyItem(at: url, to: copy)
+            try OECorePlugin.installStagedCore(copy, at: newURL)
+
             // Remove quarantine attribute to make Gatekeeper happy.
             // TODO: Remove once core plugins are code-signed?
             if try fm.hasExtendedAttribute("com.apple.quarantine", at: newURL, traverseLink: true) {
@@ -98,5 +100,29 @@ final class PluginDocument: NSDocument {
         }
         
         try _ = OECorePlugin.plugin(bundleAtURL: newURL, forceReload: true)
+    }
+}
+
+extension OECorePlugin {
+    /// Check the staged bundle before replacing any installed copy.
+    static func installStagedCore(_ source: URL, at destination: URL, expectedIdentifier: String? = nil) throws {
+        let fm = FileManager.default
+        guard try source.resourceValues(forKeys: [.isSymbolicLinkKey]).isSymbolicLink == false,
+              let bundle = Bundle(url: source),
+              let identifier = bundle.bundleIdentifier, !identifier.isEmpty,
+              let coreClass = bundle.infoDictionary?["OEGameCoreClass"] as? String, !coreClass.isEmpty,
+              let systems = bundle.infoDictionary?["OESystemIdentifiers"] as? [String], !systems.isEmpty
+        else { throw OEGameCorePluginError.invalid }
+        if let expectedIdentifier, identifier.caseInsensitiveCompare(expectedIdentifier) != .orderedSame {
+            throw OEGameCorePluginError.invalid
+        }
+        try validateArchitecture(at: source)
+        if fm.fileExists(atPath: destination.path) {
+            guard Bundle(url: destination)?.bundleIdentifier?.caseInsensitiveCompare(identifier) == .orderedSame
+            else { throw OEGameCorePluginError.invalid }
+            _ = try fm.replaceItemAt(destination, withItemAt: source)
+        } else {
+            try fm.moveItem(at: source, to: destination)
+        }
     }
 }

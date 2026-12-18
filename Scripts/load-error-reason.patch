@@ -1,0 +1,27 @@
+diff --git a/Source/OpenEmuHelperApp.swift b/Source/OpenEmuHelperApp.swift
+index ebf69de..f66b197 100644
+--- a/Source/OpenEmuHelperApp.swift
++++ b/Source/OpenEmuHelperApp.swift
+@@ -326,12 +326,16 @@ extension OSLog {
+             os_log(.debug, log: .helper, "Failed to load ROM.")
+             gameCore = nil
+             
+-			throw OEGameCoreErrorCodes(.couldNotLoadROMError,
+-                                       userInfo: [
+-                                        NSLocalizedDescriptionKey: NSLocalizedString("The emulator could not load ROM.",
+-                                                                                     comment: "Error when loading a ROM."),
+-                                        NSUnderlyingErrorKey: error
+-                                       ])
++            var userInfo: [String: Any] = [
++                NSLocalizedDescriptionKey: NSLocalizedString("The emulator could not load ROM.",
++                                                             comment: "Error when loading a ROM."),
++                NSUnderlyingErrorKey: error,
++            ]
++            // A core that says why (a missing BIOS, say) gets that shown under the message.
++            if let reason = (error as NSError).localizedFailureReason {
++                userInfo[NSLocalizedRecoverySuggestionErrorKey] = reason
++            }
++            throw OEGameCoreErrorCodes(.couldNotLoadROMError, userInfo: userInfo)
+         }
+     }
+     

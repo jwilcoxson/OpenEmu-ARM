@@ -536,7 +536,7 @@ final class ImportOperation: Operation, NSCopying {
         // nds and some isos might be recognized as compressed archives by XADArchive
         // but we don't ever want to extract anything from those files
         // Exclusions added here also need added to GameInfoHelper and OpenEmuHelperApp
-        if ext == "nds" || ext == "iso" {
+        if ["nds", "iso", "chd", "cso"].contains(ext) {
             return
         }
         

@@ -1,0 +1,431 @@
+diff --git a/pcsx2-libretro/Main.cpp b/pcsx2-libretro/Main.cpp
+index 58111dd..80c3824 100644
+--- a/pcsx2-libretro/Main.cpp
++++ b/pcsx2-libretro/Main.cpp
+@@ -98,6 +98,9 @@
+ #include "pcsx2/VMManager.h"
+ 
+ #include "svnrev.h"
++#ifdef __APPLE__
++#include "pcsx2/GS/Renderers/Metal/MTLLibretro.h"
++#endif
+ 
+ //////////////////////////////////////////////////////////////////////////
+ // libretro callbacks + core state
+@@ -170,6 +173,12 @@ namespace LibretroCore
+ 	// has to park on that reset all the same, since GSDeviceOGL cannot open
+ 	// before there is a context to open against.
+ 	static bool s_hw_render_gl = false;
++	// Apple hosts with no Vulkan (OpenEmu): the GS renders with Metal into a texture the host
++	// registered through armsx2_set_metal_target before retro_load_game.
++	static bool s_hw_render_metal = false;
++	// Where the core's bundled resources (GameIndex, fonts, metallibs) live, if not under the
++	// system directory.
++	static std::string s_resources_override;
+ 	static std::atomic<bool> s_cpu_thread_initialized{false};
+ 	static std::atomic<bool> s_context_ready{false};
+ } // namespace LibretroCore
+@@ -213,7 +222,8 @@ bool LibretroCore::InitializeConfig()
+ 	}
+ 
+ 	EmuFolders::AppRoot = Path::Combine(system_base, "pcsx2");
+-	EmuFolders::Resources = Path::Combine(EmuFolders::AppRoot, "resources");
++	EmuFolders::Resources = s_resources_override.empty() ? Path::Combine(EmuFolders::AppRoot, "resources") :
++	                                                       s_resources_override;
+ 	EmuFolders::DataRoot = EmuFolders::AppRoot;
+ 	// Normally derived inside SetDataDirectory(), which the libretro path
+ 	// bypasses (the frontend dictates the root) -- set it explicitly or the
+@@ -377,6 +387,13 @@ static std::optional<WindowInfo> BuildLibretroWindowInfo()
+ 	wi.type = WindowInfo::Type::Surfaceless;
+ 	wi.surface_width = LibretroCore::kFrameWidth;
+ 	wi.surface_height = LibretroCore::kFrameHeight;
++#ifdef __APPLE__
++	if (MTLLibretro::IsActive())
++	{
++		wi.surface_width = MTLLibretro::GetWidth();
++		wi.surface_height = MTLLibretro::GetHeight();
++	}
++#endif
+ 	wi.surface_scale = 1.0f;
+ 	return wi;
+ }
+@@ -709,6 +726,24 @@ END_HOTKEY_LIST()
+ // CPU thread
+ //////////////////////////////////////////////////////////////////////////
+ 
++#ifdef __APPLE__
++// The boot runs on the CPU thread after retro_load_game returns; frontends that want to report a
++// failed boot (no BIOS, unreadable disc) wait on this through armsx2_boot_status.
++static std::atomic<int> s_boot_status{-1};
++static std::mutex s_boot_message_lock;
++static std::string s_boot_message;
++static void SetBootStatus(int status, std::string message)
++{
++	{
++		std::lock_guard<std::mutex> lock(s_boot_message_lock);
++		s_boot_message = std::move(message);
++	}
++	s_boot_status.store(status, std::memory_order_release);
++}
++#else
++static void SetBootStatus(int, std::string) {}
++#endif
++
+ void LibretroCore::CPUThreadMain(VMBootParameters initial_params)
+ {
+ 	Threading::SetNameOfCurrentThread("CPU Thread");
+@@ -718,6 +753,7 @@ void LibretroCore::CPUThreadMain(VMBootParameters initial_params)
+ 	if (!VMManager::Internal::CPUThreadInitialize())
+ 	{
+ 		Console.Error("CPU thread init failed.");
++		SetBootStatus(static_cast<int>(VMBootResult::StartupFailure), "The emulator could not start.");
+ 		VMManager::Internal::CPUThreadShutdown();
+ 		s_vm_thread_running.store(false, std::memory_order_release);
+ 		s_cpu_thread_initialized.store(true, std::memory_order_release); // unblock load_game
+@@ -774,6 +810,8 @@ void LibretroCore::CPUThreadMain(VMBootParameters initial_params)
+ 					Error boot_error;
+ 					const VMBootResult br = VMManager::Initialize(bp, &boot_error);
+ 					std::fprintf(stderr, "[libretro] CPU thread: Initialize -> %d\n", (int)br);
++					SetBootStatus(static_cast<int>(br), br == VMBootResult::StartupSuccess ? std::string() :
++						std::string(boot_error.GetDescription()));
+ 					if (br != VMBootResult::StartupSuccess)
+ 					{
+ 						Console.ErrorFmt("VMManager::Initialize failed (result {}): {}",
+@@ -1657,6 +1695,9 @@ static void SetFramePacing(bool enabled)
+ #endif
+ #ifdef ENABLE_OPENGL
+ 	GLLibretro::SetPacing(enabled && GLLibretro::Active);
++#endif
++#ifdef __APPLE__
++	MTLLibretro::SetPacing(enabled && LibretroCore::s_hw_render_metal);
+ #endif
+ 	UpdateFrameLimiter();
+ }
+@@ -2123,6 +2164,7 @@ RETRO_API bool retro_load_game(const struct retro_game_info* game)
+ 
+ 	LibretroCore::s_hw_render_gl = false;
+ 	LibretroCore::s_hw_render_vulkan = false;
++	LibretroCore::s_hw_render_metal = false;
+ 
+ #ifdef ENABLE_OPENGL
+ 	const auto request_gl = [&]() -> bool {
+@@ -2274,11 +2316,22 @@ RETRO_API bool retro_load_game(const struct retro_game_info* game)
+ 	// the GS would open a device for one and draw into the other's context.
+ 	// Software keeps its own setting: it draws on the CPU and only presents
+ 	// through whichever context this ended up with.
++#ifdef __APPLE__
++	// A host texture needs no negotiation: the GS opens on Metal against it.
++	if (!have_context && MTLLibretro::IsActive())
++	{
++		have_context = true;
++		LibretroCore::s_hw_render_metal = true;
++		LibretroCore::s_context_ready.store(true, std::memory_order_release);
++	}
++#endif
+ 	const bool software = (renderer_setting == static_cast<int>(GSRendererType::SW));
+ 	GSRendererType granted = GSRendererType::Null;
+ 	if (have_context)
+ 	{
+-		if (LibretroCore::s_hw_render_gl)
++		if (LibretroCore::s_hw_render_metal)
++			granted = GSRendererType::Metal;
++		else if (LibretroCore::s_hw_render_gl)
+ 			granted = GSRendererType::OGL;
+ 		else
+ 			granted = GSRendererType::VK;
+@@ -2295,7 +2348,7 @@ RETRO_API bool retro_load_game(const struct retro_game_info* game)
+ 		{
+ 			log_cb(RETRO_LOG_WARN, "Renderer was set to %s, but the frontend gave a %s context; using that instead.\n",
+ 				renderer_setting == static_cast<int>(GSRendererType::OGL) ? "OpenGL" : "Vulkan",
+-				granted == GSRendererType::OGL ? "GL" : "Vulkan");
++				granted == GSRendererType::OGL ? "GL" : (granted == GSRendererType::Metal ? "Metal" : "Vulkan"));
+ 		}
+ 		auto lock = Host::GetSettingsLock();
+ 		s_base_settings->SetIntValue("EmuCore/GS", "Renderer", static_cast<int>(granted));
+@@ -2310,6 +2363,7 @@ RETRO_API bool retro_load_game(const struct retro_game_info* game)
+ 
+ 	SysMemory::ReserveMemory();
+ 
++	SetBootStatus(-1, {});
+ 	LibretroCore::s_cpu_thread = std::thread([params = std::move(params)]() mutable {
+ 		LibretroCore::CPUThreadMain(std::move(params));
+ 	});
+@@ -2358,6 +2412,10 @@ RETRO_API void retro_unload_game(void)
+ 	VKLibretro::Shutdown();
+ 	VKLibretro::Active = false;
+ #endif
++#ifdef __APPLE__
++	MTLLibretro::Shutdown();
++	LibretroCore::s_hw_render_metal = false;
++#endif
+ #ifdef ENABLE_OPENGL
+ 	GLLibretro::Shutdown();
+ 	GLLibretro::Active = false;
+@@ -2434,6 +2492,18 @@ RETRO_API void retro_run(void)
+ 	// while the game loads or compiles shaders.
+ 	const auto vsync_wait = std::chrono::milliseconds(VMManager::GetState() == VMState::Running ? 100 : 0);
+ 
++#ifdef __APPLE__
++	if (LibretroCore::s_hw_render_metal)
++	{
++		// The picture is already in the host's texture; this only paces and reports the size.
++		MTLLibretro::Frame frame;
++		if (MTLLibretro::TakeFrame(&frame, vsync_wait))
++			video_cb(RETRO_HW_FRAME_BUFFER_VALID, frame.width, frame.height, 0);
++		else
++			video_cb(nullptr, MTLLibretro::GetWidth(), MTLLibretro::GetHeight(), 0);
++	}
++	else
++#endif
+ #ifdef ENABLE_VULKAN
+ 	if (LibretroCore::s_hw_render_vulkan)
+ 	{
+@@ -2700,3 +2770,29 @@ RETRO_API size_t retro_get_memory_size(unsigned id)
+ {
+ 	return 0;
+ }
++
++#ifdef __APPLE__
++// Host extensions for Apple frontends without Vulkan. Both are called before retro_load_game.
++extern "C" RETRO_API void armsx2_set_metal_target(void* texture, unsigned width, unsigned height)
++{
++	MTLLibretro::SetTarget(texture, width, height);
++}
++
++extern "C" RETRO_API void armsx2_set_resources_path(const char* path)
++{
++	LibretroCore::s_resources_override = path ? path : "";
++}
++
++// After retro_load_game: -1 while booting, then a VMBootResult (0 is success). On failure the
++// reason, as PCSX2 words it, is copied to message.
++extern "C" RETRO_API int armsx2_boot_status(char* message, size_t size)
++{
++	const int status = s_boot_status.load(std::memory_order_acquire);
++	if (message && size)
++	{
++		std::lock_guard<std::mutex> lock(s_boot_message_lock);
++		std::snprintf(message, size, "%s", status > 0 ? s_boot_message.c_str() : "");
++	}
++	return status;
++}
++#endif
+diff --git a/pcsx2/CMakeLists.txt b/pcsx2/CMakeLists.txt
+index 67a602a..ccb5897 100644
+--- a/pcsx2/CMakeLists.txt
++++ b/pcsx2/CMakeLists.txt
+@@ -1343,6 +1343,7 @@ if(APPLE)
+ 		GS/Renderers/Metal/GSDeviceMTL.mm
+ 		GS/Renderers/Metal/GSMTLDeviceInfo.mm
+ 		GS/Renderers/Metal/GSTextureMTL.mm
++		GS/Renderers/Metal/MTLLibretro.cpp
+ 	)
+ 	list(APPEND pcsx2GSHeaders
+ 		GS/Renderers/Metal/GSDeviceMTL.h
+@@ -1351,6 +1352,7 @@ if(APPLE)
+ 		GS/Renderers/Metal/GSMTLSharedHeader.h
+ 		GS/Renderers/Metal/GSMTLShaderCommon.h
+ 		GS/Renderers/Metal/GSTextureMTL.h
++		GS/Renderers/Metal/MTLLibretro.h
+ 	)
+ endif()
+ 
+diff --git a/pcsx2/GS/Renderers/Metal/GSDeviceMTL.mm b/pcsx2/GS/Renderers/Metal/GSDeviceMTL.mm
+index b4f867c..3547e3c 100644
+--- a/pcsx2/GS/Renderers/Metal/GSDeviceMTL.mm
++++ b/pcsx2/GS/Renderers/Metal/GSDeviceMTL.mm
+@@ -6,6 +6,7 @@
+ #include "GS/Renderers/Metal/GSMetalCPPAccessible.h"
+ #include "GS/Renderers/Metal/GSDeviceMTL.h"
+ #include "GS/Renderers/Metal/GSTextureMTL.h"
++#include "GS/Renderers/Metal/MTLLibretro.h"
+ #include "GS/GSPerfMon.h"
+ #include "GS/GSShaderCompileIndicator.h"
+ 
+@@ -1314,6 +1315,8 @@ static bool ConvertShaderNotNeeded(ShaderConvert shader)
+ 				m_dev = GSMTLDevice(MRCRetain(dev));
+ 		}
+ 	}
++	if (void* host_target = MTLLibretro::GetTarget())
++		m_dev = GSMTLDevice(MRCRetain([(__bridge id<MTLTexture>)host_target device]));
+ 	if (!m_dev.dev)
+ 	{
+ 		if (GSConfig.Adapter == GetDefaultAdapter())
+@@ -1360,10 +1363,13 @@ static bool ConvertShaderNotNeeded(ShaderConvert shader)
+ 		if (!AcquireWindow(true))
+ 			return false;
+ 
+-		OnMainThread([this]
+-		{
+-			AttachSurfaceOnMainThread();
+-		});
++		// A surfaceless window (rendering into a host texture) has no layer to attach, so there's no
++		// reason to wait on the main thread, which the host may be blocking.
++		if (m_window_info.type != WindowInfo::Type::Surfaceless)
++			OnMainThread([this]
++			{
++				AttachSurfaceOnMainThread();
++			});
+ 
+ 		// Metal does not support mailbox.
+ 		m_vsync_mode = (m_vsync_mode == GSVSyncMode::Mailbox) ? GSVSyncMode::FIFO : m_vsync_mode;
+@@ -1376,7 +1382,8 @@ static bool ConvertShaderNotNeeded(ShaderConvert shader)
+ 		return false;
+ 	}
+ 
+-	MTLPixelFormat layer_px_fmt = [m_layer pixelFormat];
++	// A host texture has no layer; it is BGRA8 like the default drawable.
++	MTLPixelFormat layer_px_fmt = MTLLibretro::IsActive() ? MTLPixelFormatBGRA8Unorm : [m_layer pixelFormat];
+ 
+ 	m_features.broken_point_sampler = false;
+ 	m_features.vs_expand = !GSConfig.DisableVertexShaderExpand;
+@@ -1807,12 +1814,17 @@ static bool ConvertShaderNotNeeded(ShaderConvert shader)
+ }
+ 
+ static bool s_capture_next = false;
++// True between DoBeginPresent and EndPresent when presenting into the host's texture.
++static bool s_presenting_to_host = false;
+ 
+ GSDevice::PresentResult GSDeviceMTL::DoBeginPresent(bool frame_skip)
+ { @autoreleasepool {
+ 	if (m_capture_start_frame && FrameNo() == m_capture_start_frame)
+ 		s_capture_next = true;
+-	if (frame_skip || m_window_info.type == WindowInfo::Type::Surfaceless || !g_gs_device)
++	const bool host_target = MTLLibretro::IsActive();
++	if (frame_skip && host_target)
++		MTLLibretro::SkipFrame();
++	if (frame_skip || (m_window_info.type == WindowInfo::Type::Surfaceless && !host_target) || !g_gs_device)
+ 	{
+ 		ImGui::EndFrame();
+ 		if (frame_skip && GSGetPresentCapRenderSkip() && !GSGetPresentCapSuspended())
+@@ -1854,6 +1866,16 @@ static bool ConvertShaderNotNeeded(ShaderConvert shader)
+ 		return PresentResult::FrameSkipped;
+ 	}
+ 	id<MTLCommandBuffer> buf = GetRenderCmdBuf();
++	if (host_target)
++	{
++		EndRenderPass();
++		[m_pass_desc colorAttachments][0].texture = (__bridge id<MTLTexture>)MTLLibretro::GetTarget();
++		id<MTLRenderCommandEncoder> enc = [buf renderCommandEncoderWithDescriptor:m_pass_desc];
++		[enc setLabel:@"Present (host texture)"];
++		m_current_render.encoder = MRCRetain(enc);
++		s_presenting_to_host = true;
++		return PresentResult::OK;
++	}
+ 	m_current_drawable = MRCRetain([m_layer nextDrawable]);
+ 	EndRenderPass();
+ 	if (!m_current_drawable)
+@@ -1889,9 +1911,22 @@ static bool ConvertShaderNotNeeded(ShaderConvert shader)
+ 				[drawable present];
+ 			}];
+ 	}
++	// Keep the buffer: the host may only read its texture once the GPU is done with it.
++	MRCOwned<id<MTLCommandBuffer>> host_cmdbuf;
++	if (s_presenting_to_host)
++		host_cmdbuf = m_current_render_cmdbuf;
+ 	FlushEncoders();
+ 	FrameCompleted();
+ 	m_current_drawable = nullptr;
++	if (s_presenting_to_host)
++	{
++		s_presenting_to_host = false;
++		[host_cmdbuf waitUntilCompleted];
++		MTLLibretro::Frame frame;
++		frame.width = MTLLibretro::GetWidth();
++		frame.height = MTLLibretro::GetHeight();
++		MTLLibretro::PublishFrame(frame);
++	}
+ 	if (m_capture_start_frame)
+ 	{
+ 		if (@available(macOS 10.15, iOS 13, *))
+diff --git a/pcsx2/GS/Renderers/Metal/MTLLibretro.cpp b/pcsx2/GS/Renderers/Metal/MTLLibretro.cpp
+new file mode 100644
+index 0000000..46b2aa3
+--- /dev/null
++++ b/pcsx2/GS/Renderers/Metal/MTLLibretro.cpp
+@@ -0,0 +1,39 @@
++// SPDX-FileCopyrightText: 2026 ARMSX2 Contributors
++// SPDX-License-Identifier: GPL-3.0+
++
++#include "MTLLibretro.h"
++#include "GS/Renderers/Common/LibretroHandoff.h"
++
++#include <atomic>
++
++namespace MTLLibretro
++{
++	static std::atomic<void*> s_target{nullptr};
++	static std::atomic<u32> s_width{0};
++	static std::atomic<u32> s_height{0};
++	static LibretroHandoff<Frame> s_handoff;
++
++	void SetTarget(void* texture, u32 width, u32 height)
++	{
++		s_width.store(width, std::memory_order_relaxed);
++		s_height.store(height, std::memory_order_relaxed);
++		s_target.store(texture, std::memory_order_release);
++	}
++
++	void* GetTarget() { return s_target.load(std::memory_order_acquire); }
++	u32 GetWidth() { return s_width.load(std::memory_order_relaxed); }
++	u32 GetHeight() { return s_height.load(std::memory_order_relaxed); }
++	bool IsActive() { return GetTarget() != nullptr; }
++
++	void PublishFrame(const Frame& frame) { s_handoff.Arrive(&frame, [](const Frame&) {}); }
++	void SkipFrame() { s_handoff.Arrive(nullptr, [](const Frame&) {}); }
++	bool TakeFrame(Frame* out_frame, std::chrono::milliseconds timeout) { return s_handoff.Take(out_frame, timeout); }
++	void SetPacing(bool enabled) { s_handoff.SetPacing(enabled); }
++	bool IsPacing() { return s_handoff.IsPacing(); }
++
++	void Shutdown()
++	{
++		s_handoff.Reset();
++		SetTarget(nullptr, 0, 0);
++	}
++} // namespace MTLLibretro
+diff --git a/pcsx2/GS/Renderers/Metal/MTLLibretro.h b/pcsx2/GS/Renderers/Metal/MTLLibretro.h
+new file mode 100644
+index 0000000..6805f1d
+--- /dev/null
++++ b/pcsx2/GS/Renderers/Metal/MTLLibretro.h
+@@ -0,0 +1,40 @@
++// SPDX-FileCopyrightText: 2026 ARMSX2 Contributors
++// SPDX-License-Identifier: GPL-3.0+
++
++#pragma once
++
++#include "common/Pcsx2Types.h"
++
++#include <chrono>
++
++/// A host-owned Metal texture the GS presents into instead of a CAMetalLayer, for frontends that
++/// composite the picture themselves (OpenEmu). The host registers the texture before the GS opens;
++/// GSDeviceMTL then renders every present into it and hands retro_run one vsync at a time.
++namespace MTLLibretro
++{
++	/// `texture` is an id<MTLTexture> (BGRA8Unorm, render-target usable) the host keeps alive until
++	/// Shutdown. Null clears it.
++	void SetTarget(void* texture, u32 width, u32 height);
++	void* GetTarget();
++	u32 GetWidth();
++	u32 GetHeight();
++	bool IsActive();
++
++	struct Frame
++	{
++		u32 width = 0;
++		u32 height = 0;
++	};
++
++	// GS thread, once a vsync (see LibretroHandoff.h).
++	void PublishFrame(const Frame& frame);
++	void SkipFrame();
++
++	// retro_run: waits for the next vsync, up to timeout.
++	bool TakeFrame(Frame* out_frame, std::chrono::milliseconds timeout);
++
++	void SetPacing(bool enabled);
++	bool IsPacing();
++
++	void Shutdown();
++} // namespace MTLLibretro

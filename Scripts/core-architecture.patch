@@ -1,0 +1,33 @@
+diff --git a/Source/OECorePlugin.swift b/Source/OECorePlugin.swift
+index 7e0df58..11820cc 100644
+--- a/Source/OECorePlugin.swift
++++ b/Source/OECorePlugin.swift
+@@ -47,6 +47,13 @@ public class OECorePlugin: OEPlugin {
+         Self.cachedRequiredFiles = nil
+     }
+     
++    public static func validateArchitecture(at url: URL) throws {
++        guard let architectures = Bundle(url: url)?.executableArchitectures as? [Int],
++              architectures.contains(NSBundleExecutableArchitectureARM64) else {
++            throw CocoaError(.executableArchitectureMismatch, userInfo: [NSURLErrorKey: url])
++        }
++    }
++
+     public static func corePlugin(bundleAtURL bundleURL: URL) -> OECorePlugin? {
+         return try? plugin(bundleAtURL: bundleURL)
+     }
+diff --git a/Source/OEPlugin.swift b/Source/OEPlugin.swift
+index 9449643..87b948b 100644
+--- a/Source/OEPlugin.swift
++++ b/Source/OEPlugin.swift
+@@ -136,6 +136,10 @@ public class OEPlugin: NSObject {
+     }
+     
+     public class func plugin(bundleAtURL bundleURL: URL, forceReload reload: Bool = false) throws -> Self? {
++        // Skip incompatible cores before caching by name so a bundled core can still load.
++        if Self.self == OECorePlugin.self {
++            try OECorePlugin.validateArchitecture(at: bundleURL)
++        }
+         var plugins = allPluginsByType[Self.pluginType]
+         if plugins == nil {
+             plugins = NSMutableDictionary()

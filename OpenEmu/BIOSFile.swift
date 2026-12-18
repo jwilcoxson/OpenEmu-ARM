@@ -186,6 +186,45 @@ enum BIOSFile {
             }
         }
         
-        return false
+        return importPS2BIOS(at: url, md5: md5)
+    }
+    
+    /// PlayStation 2 BIOS dumps come in too many versions to list by MD5, so they are recognised by
+    /// their contents instead and copied under their own name; the PS2 core boots the first valid one.
+    private static func importPS2BIOS(at url: URL, md5: String) -> Bool {
+        guard isPS2BIOS(at: url) else { return false }
+        let destinationURL = biosFolderURL.appendingPathComponent(url.lastPathComponent, isDirectory: false)
+        do {
+            try FileManager.default.createDirectory(at: biosFolderURL, withIntermediateDirectories: true)
+            if !FileManager.default.fileExists(atPath: destinationURL.path) {
+                try FileManager.default.copyItem(at: url, to: destinationURL)
+            }
+        } catch {
+            DLog("Could not copy PS2 BIOS \(url) to \(destinationURL)")
+            DLog("\(error)")
+            return false
+        }
+        NotificationCenter.default.post(Notification(name: .didImportBIOSFile, userInfo: [
+            "Name": url.lastPathComponent,
+            "MD5": md5,
+            "Description": NSLocalizedString("PlayStation 2 BIOS", comment: "Imported BIOS file description"),
+        ]))
+        return true
+    }
+    
+    /// A PS2 BIOS is a 4 MB ROM whose table of contents, near the start, begins with the RESET and
+    /// ROMDIR entries (16 bytes each).
+    static func isPS2BIOS(at url: URL) -> Bool {
+        guard let size = try? url.resourceValues(forKeys: [.fileSizeKey]).fileSize,
+              (4 << 20)...(8 << 20) ~= size,
+              let handle = try? FileHandle(forReadingFrom: url),
+              let head = try? handle.read(upToCount: 0x10000)
+        else { return false }
+        try? handle.close()
+        let reset = Data("RESET".utf8) + Data(count: 5)
+        let romdir = Data("ROMDIR".utf8) + Data(count: 4)
+        return stride(from: 0, to: head.count - 32, by: 16).contains { offset in
+            head[offset..<offset + 10] == reset && head[offset + 16..<offset + 26] == romdir
+        }
     }
 }

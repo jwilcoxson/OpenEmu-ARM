@@ -26,10 +26,15 @@
 
 #import "OEPSXSystemController.h"
 
+#import "../OECHD.h"
+
 @implementation OEPSXSystemController
 
 - (OEFileSupport)canHandleFile:(__kindof OEFile *)file
 {
+    if ([file.fileExtension.lowercaseString isEqualToString:@"chd"])
+        return OECHDSupport(file.fileURL, OECHDPSX);
+
     if (![file isKindOfClass:[OEDiscDescriptor class]])
         return OEFileSupportNo;
 
@@ -68,6 +73,9 @@
 
 - (NSString *)serialLookupForFile:(__kindof OEFile *)file
 {
+    if ([file.fileExtension.lowercaseString isEqualToString:@"chd"])
+        return OECHDSerial(file.fileURL);
+
     if (![file isKindOfClass:[OEDiscDescriptor class]])
         return nil;
 

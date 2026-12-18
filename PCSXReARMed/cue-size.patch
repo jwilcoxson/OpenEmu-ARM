@@ -1,0 +1,12 @@
+diff --git a/libpcsxcore/cdriso.c b/libpcsxcore/cdriso.c
+--- a/libpcsxcore/cdriso.c
++++ b/libpcsxcore/cdriso.c
+@@ -1559,6 +1559,8 @@
+ 	else if (parsecue(fname) == 0) {
+ 		strcat(image_str, "[+cue]");
++		// parsecue can replace the cue sheet handle with its data track.
++		size_main = get_size(cdHandle);
+ 	}
+ 	if (handlepbp(fname) == 0) {
+ 		strcat(image_str, "[+pbp]");
+ 		ISOgetBuffer = ISOgetBuffer_compr;

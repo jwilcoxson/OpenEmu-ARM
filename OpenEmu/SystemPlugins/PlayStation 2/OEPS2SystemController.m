@@ -26,10 +26,15 @@
 
 #import "OEPS2SystemController.h"
 
+#import "../OECHD.h"
+
 @implementation OEPS2SystemController
 
 - (OEFileSupport)canHandleFile:(__kindof OEFile *)file
 {
+    if ([file.fileExtension.lowercaseString isEqualToString:@"chd"])
+        return OECHDSupport(file.fileURL, OECHDPS2);
+
     if (!([file isKindOfClass:[OEDiscDescriptor class]] || [file.fileExtension caseInsensitiveCompare:@"iso"] == NSOrderedSame))
         return OEFileSupportNo;
 
@@ -132,6 +137,9 @@
 
 - (NSString *)serialLookupForFile:(__kindof OEFile *)file
 {
+    if ([file.fileExtension.lowercaseString isEqualToString:@"chd"])
+        return OECHDSerial(file.fileURL);
+
     if(!([file isKindOfClass:[OEDiscDescriptor class]] || [file.fileExtension caseInsensitiveCompare:@"iso"] == NSOrderedSame))
         return nil;
 

@@ -242,6 +242,7 @@
 	</dict>
 	<key>OEFileSuffixes</key>
 	<array>
+		<string>chd</string>
 		<string>iso</string>
 		<string>cue</string>
 		<string>ccd</string>

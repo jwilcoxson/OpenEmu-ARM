@@ -70,6 +70,7 @@ enum ArchiveHelper {
     static func decompressFileInArchive(at url: URL, atIndex index: Int = 0, withHash hash: String? = nil, didDecompress: UnsafeMutablePointer<ObjCBool>? = nil) -> URL? {
         
         didDecompress?.pointee = false
+        if ["chd", "cso"].contains(url.pathExtension.lowercased()) { return nil }
         
         let entryIndex = Int32(index)
         
@@ -133,11 +134,9 @@ enum ArchiveHelper {
     /// - Returns: The file name of the first entry in the archive.
     @discardableResult
     static func decompressFileInArchive(at url: URL, toDirectory directory: URL) -> String? {
-        let archive = XADArchive.oe_archiveForFile(at: url)
-        
-        let fileName = archive?.name(ofEntry: 0)
-        archive?.extract(to: directory.path)
-        
-        return fileName
+        guard let archive = XADArchive.oe_archiveForFile(at: url),
+              archive.numberOfEntries() > 0,
+              archive.extract(to: directory.path) else { return nil }
+        return archive.name(ofEntry: 0)
     }
 }

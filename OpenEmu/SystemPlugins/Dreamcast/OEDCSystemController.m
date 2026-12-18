@@ -26,6 +26,16 @@
 
 #import "OEDCSystemController.h"
 
+#import "../OECHD.h"
+
 @implementation OEDCSystemController
+
+- (OEFileSupport)canHandleFile:(__kindof OEFile *)file
+{
+    if ([file.fileExtension.lowercaseString isEqualToString:@"chd"])
+        return OECHDSupport(file.fileURL, OECHDDreamcast);
+
+    return [super canHandleFile:file];
+}
 
 @end

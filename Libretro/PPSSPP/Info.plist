@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleExecutable</key>
+	<string>PPSSPP</string>
+	<key>CFBundleIdentifier</key>
+	<string>org.openemu.PPSSPP</string>
+	<key>CFBundleName</key>
+	<string>PPSSPP</string>
+	<key>CFBundlePackageType</key>
+	<string>BNDL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0</string>
+	<key>CFBundleVersion</key>
+	<string>1.0</string>
+	<key>NSPrincipalClass</key>
+	<string>OEGameCoreController</string>
+	<key>OEGameCoreClass</key>
+	<string>OEPPSSPPCore</string>
+	<key>OEGameCorePlayerCount</key>
+	<string>1</string>
+	<key>OEProjectURL</key>
+	<string>https://github.com/hrydgard/ppsspp</string>
+	<key>OESystemIdentifiers</key>
+	<array>
+		<string>openemu.system.psp</string>
+	</array>
+</dict>
+</plist>

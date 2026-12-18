@@ -43,6 +43,7 @@ final class CoreDownload: NSObject {
     
     var appcastItem: CoreAppcastItem?
     
+    private var installationError: Error?
     private var downloadSession: URLSession?
     
     convenience init(plugin: OECorePlugin) {
@@ -106,7 +107,8 @@ extension CoreDownload: URLSessionDownloadDelegate {
         downloadSession?.finishTasksAndInvalidate()
         downloadSession = nil
         
-        if let error = error {
+        defer { installationError = nil }
+        if let error = error ?? installationError {
             if let delegate = delegate,
                delegate.responds(to: #selector(CoreDownloadDelegate.coreDownloadDidFail(_:withError:))) {
                 delegate.coreDownloadDidFail?(self, withError: error)
@@ -129,29 +131,38 @@ extension CoreDownload: URLSessionDownloadDelegate {
         let coresFolder = URL.oeApplicationSupportDirectory
             .appendingPathComponent("Cores", isDirectory: true)
         
-        // TODO: per URLSession docs
-        //  "If you choose to open the file for reading, you should do the actual reading in another thread to avoid blocking the delegate queue."
-        guard
-            let fileName = ArchiveHelper.decompressFileInArchive(at: location, toDirectory: coresFolder)
-        else { return }
-        
-        let fullPluginURL = coresFolder.appendingPathComponent(fileName)
-        
-        DLog("Core (\(bundleIdentifier)) extracted to application support folder.")
-        
-        guard let plugin = OECorePlugin.corePlugin(bundleAtURL: fullPluginURL) else {
-            return assertionFailure()
-        }
-        
-        if hasUpdate {
-            // flush bundle cache as NSBundle still returns the infoDictionary of the previous version
-            plugin.flushBundleCache()
-            version = plugin.version
-            hasUpdate = false
-            canBeInstalled = false
-        }
-        else if canBeInstalled {
-            updateProperties(with: plugin)
+        let fm = FileManager.default
+        do {
+            try fm.createDirectory(at: coresFolder, withIntermediateDirectories: true)
+            let staging = coresFolder.appendingPathComponent(UUID().uuidString, isDirectory: true)
+            try fm.createDirectory(at: staging, withIntermediateDirectories: false)
+            defer { try? fm.removeItem(at: staging) }
+
+            guard ArchiveHelper.decompressFileInArchive(at: location, toDirectory: staging) != nil
+            else { throw OEGameCorePluginError.invalid }
+            let bundles = try fm.contentsOfDirectory(at: staging, includingPropertiesForKeys: nil)
+                .filter { $0.pathExtension == OECorePlugin.pluginExtension }
+            guard bundles.count == 1, let source = bundles.first else {
+                throw OEGameCorePluginError.invalid
+            }
+            let destination = coresFolder.appendingPathComponent(source.lastPathComponent)
+            try OECorePlugin.installStagedCore(source, at: destination, expectedIdentifier: bundleIdentifier)
+            guard let plugin = OECorePlugin.corePlugin(bundleAtURL: destination) else {
+                throw OEGameCorePluginError.invalid
+            }
+
+            if hasUpdate {
+                // flush bundle cache as NSBundle still returns the infoDictionary of the previous version
+                plugin.flushBundleCache()
+                version = plugin.version
+                hasUpdate = false
+                canBeInstalled = false
+            }
+            else if canBeInstalled {
+                updateProperties(with: plugin)
+            }
+        } catch {
+            installationError = error
         }
     }
 }

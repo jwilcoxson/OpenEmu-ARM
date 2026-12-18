@@ -1,47 +1,118 @@
-OpenEmu
-=======
+OpenEmu ARM
+===========
 
-![alt text](http://openemu.org/img/intro-md.png "OpenEmu Screenshot")
+OpenEmu ARM is an unofficial fork of [OpenEmu](https://github.com/OpenEmu/OpenEmu)
+for Apple silicon Macs. It is not made or endorsed by the OpenEmu team. The app
+is built for arm64 only, bundles one core per system, and adds PlayStation 2,
+Wii, PSP and CHD disc images. It keeps OpenEmu's library and settings folders,
+so it opens an existing OpenEmu library.
 
-OpenEmu is an open-source project whose purpose is to bring macOS game emulation into the realm of first-class citizenship. The project leverages modern macOS technologies, such as Cocoa, Metal, Core Animation, and other third-party libraries. One third-party library example is Sparkle, which is used for auto-updating. OpenEmu uses a modular architecture, allowing for game-engine plugins, allowing OpenEmu to support a host of different emulation engines and back ends while retaining the familiar macOS native front end.
+Bundled cores:
 
-Currently, OpenEmu can load the following game engines as plugins:
+| System | Core | License |
+|---|---|---|
+| Atari 2600 | [Stella](https://github.com/stella-emu/stella) | GPL-2.0 |
+| Nintendo (NES) / Famicom | [Mesen](https://github.com/libretro/Mesen) | GPL-3.0 |
+| Super Nintendo (SNES) | [Snes9x](https://github.com/snes9xgit/snes9x) | Snes9x license (non-commercial) |
+| Game Boy / Game Boy Color | [Gambatte](https://gitlab.com/jgemu/gambatte) | GPL-2.0 |
+| Game Boy Advance | [mGBA](https://github.com/mgba-emu/mgba) | MPL-2.0 |
+| Genesis / Mega Drive, Sega CD, Master System, Game Gear, SG-1000 | [Genesis Plus GX](https://github.com/ekeeke/Genesis-Plus-GX) | Genesis Plus GX license (non-commercial) |
+| Sony PSP | [PPSSPP](https://github.com/hrydgard/ppsspp) | GPL-2.0 or later |
+| Sony PlayStation | [PCSX-ReARMed](https://github.com/libretro/pcsx_rearmed) | GPL-2.0 |
+| Sony PlayStation 2 | [ARMSX2](https://github.com/ARMSX2/ARMSX2) | GPL-3.0 |
+| Nintendo 64 | [Mupen64Plus-Next](https://github.com/libretro/mupen64plus-libretro-nx) | GPL-2.0 |
+| GameCube and Wii | [Dolphin](https://github.com/libretro/dolphin) | GPL-2.0 or later |
+| Dreamcast | [Flycast](https://github.com/flyinghead/flycast) | GPL-2.0 |
+| Nintendo DS | [melonDS DS](https://github.com/JesseTG/melonds-ds) | GPL-3.0 |
 
-* Atari 2600 ([Stella](https://github.com/stella-emu/stella))
-* Atari 5200 ([Atari800](https://github.com/atari800/atari800))
-* Atari 7800 ([ProSystem](https://gitlab.com/jgemu/prosystem))
-* Atari Lynx ([Mednafen](https://mednafen.github.io))
-* ColecoVision ([CrabEmu](https://sourceforge.net/projects/crabemu/))
-* Famicom Disk System ([Nestopia](https://gitlab.com/jgemu/nestopia))
-* Game Boy / Game Boy Color ([Gambatte](https://gitlab.com/jgemu/gambatte))
-* Game Boy Advance ([mGBA](https://github.com/mgba-emu/mgba))
-* GameCube ([Dolphin](https://github.com/dolphin-emu/dolphin))
-* Game Gear ([Genesis Plus](https://github.com/ekeeke/Genesis-Plus-GX))
-* Intellivision ([Bliss](https://github.com/jeremiah-sypult/BlissEmu))
-* NeoGeo Pocket ([Mednafen](https://mednafen.github.io))
-* Nintendo (NES) / Famicom ([FCEUX](https://github.com/TASEmulators/fceux), [Nestopia](https://gitlab.com/jgemu/nestopia))
-* Nintendo 64 ([Mupen64Plus](https://github.com/mupen64plus))
-* Nintendo DS ([DeSmuME](https://github.com/TASEmulators/desmume))
-* Odyssey² / Videopac+ ([O2EM](https://sourceforge.net/projects/o2em/))
-* PC-FX ([Mednafen](https://mednafen.github.io))
-* SG-1000 ([Genesis Plus](https://github.com/ekeeke/Genesis-Plus-GX))
-* Sega 32X ([picodrive](https://github.com/notaz/picodrive))
-* Sega CD / Mega CD ([Genesis Plus](https://github.com/ekeeke/Genesis-Plus-GX))
-* Sega Genesis / Mega Drive ([Genesis Plus](https://github.com/ekeeke/Genesis-Plus-GX))
-* Sega Master System ([Genesis Plus](https://github.com/ekeeke/Genesis-Plus-GX))
-* Sega Saturn ([Mednafen](https://mednafen.github.io))
-* Sony PSP ([PPSSPP](https://github.com/hrydgard/ppsspp))
-* Sony PlayStation ([Mednafen](https://mednafen.github.io))
-* Super Nintendo (SNES) ([BSNES](https://github.com/bsnes-emu/bsnes), [Snes9x](https://github.com/snes9xgit/snes9x))
-* TurboGrafx-16 / PC Engine ([Mednafen](https://mednafen.github.io))
-* TurboGrafx-CD / PCE-CD ([Mednafen](https://mednafen.github.io))
-* Vectrex ([VecXGL](https://github.com/james7780/VecXGL))
-* Virtual Boy ([Mednafen](https://mednafen.github.io))
-* WonderSwan ([Mednafen](https://mednafen.github.io))
+No BIOS or game files are included. PlayStation 2 needs a BIOS dumped from your
+own console: drag it onto the app window to add it.
 
-Minimum Requirements
---------------------
+License
+-------
 
-macOS Mojave 10.14.4
+OpenEmu's own code is under the BSD-style license in [LICENSE](LICENSE). Each
+core keeps its own license (above). Snes9x and Genesis Plus GX may not be sold
+or used commercially, so OpenEmu ARM is free and non-commercial. The full
+source for every release, including the pinned core revisions and the patches
+in `Scripts/`, is in this repository.
 
-Building the default branch requires Xcode 14.3 and macOS Ventura.
+Building for Apple silicon
+--------------------------
+
+The native build targets macOS 12 or later. Use full Xcode with the macOS SDK
+and Metal toolchain. From a fresh checkout, run
+
+```sh
+git -c url."https://github.com/".insteadOf="git@github.com:" submodule update --init --recursive
+Scripts/build-arm64.sh
+```
+
+Open `DerivedData/Build/Products/Release/OpenEmu.app`. This locally signed
+build is arm64 only and contains exactly the cores above and their systems;
+the script removes every other system plug-in the scheme builds.
+
+Mesen, Mupen64Plus-Next, Dolphin, Flycast and melonDS DS are libretro cores.
+`Scripts/build-libretro.sh` downloads each one's pinned source into
+DerivedData, builds it, and wraps it in an OpenEmu plug-in with a shared
+libretro host (`Libretro/LibretroCore.m`) and a small per-core adapter
+(`Libretro/<Core>/Core.m`) that maps OpenEmu's controls. The OpenGL cores
+(Mupen64Plus-Next, Dolphin, Flycast) draw into OpenEmu's OpenGL 4.1 context;
+melonDS DS uses its software renderer. Dolphin, Flycast and melonDS DS use
+their arm64 JITs, which need the helper's `allow-jit` entitlement.
+Mupen64Plus-Next has no arm64 recompiler on macOS and runs its cached
+interpreter. The Wii system plug-in, from OpenEmu's Dolphin branch, is built
+by `Scripts/build-wii.sh`.
+
+PlayStation 2 runs on [ARMSX2](https://github.com/ARMSX2/ARMSX2), a PCSX2
+fork with ARM64 recompilers. `Scripts/build-armsx2.sh` downloads the pinned
+source and its dependencies into DerivedData, applies `Scripts/armsx2.patch`
+and builds its libretro core. The patch lets the GS render with Metal into
+the texture OpenEmu displays. The first build takes a while. Put a PS2 BIOS
+dump in OpenEmu's BIOS folder; the core boots the first valid image there.
+Its recompilers also need `allow-jit`.
+
+PSP games use the bundled PPSSPP core by default. Import ISO or CSO files.
+The core includes its runtime fonts, flash0 assets and compatibility database.
+The joystick artwork in `OpenEmu/Arcade.icon` uses the macOS Icon Composer mask.
+
+Import CHD files directly for PlayStation, PlayStation 2 and Dreamcast. The
+system plug-ins use the pinned PCSX-ReARMed libchdr reader to inspect the disc
+metadata and ISO boot record. If a CD cannot be identified, select its system
+when prompted. The emulator reads the original CHD without an extraction step.
+Installing `chdman` enables extra generated-disc tests. The app does not need
+it at runtime.
+
+The first build downloads pinned [PCSX-ReARMed source](https://github.com/libretro/pcsx_rearmed/tree/e18c57469424764a191275868fa292da5899cb42)
+into DerivedData. The adapter uses the macOS interpreter and NEON renderer.
+It checks OpenEmu’s BIOS directory and can use built-in BIOS emulation.
+Import the CUE sheet alongside its data tracks. Use an M3U playlist for
+multiple discs. Two shared memory cards are stored in the core’s Battery
+Saves folder.
+
+Run `Scripts/test-arm64.sh` after building to load every bundled core and
+check the 18 system mappings. Generated programs exercise save-state round
+trips for PSP, PSX, NES, DS, N64, GameCube and Dreamcast. The PSP, PSX, NES and DS
+programs must also show a picture. With `chdman`, the Dreamcast CHD must
+draw too. Set `PS2_BIOS_DIR` to test both PS2 CD and DVD CHDs. Set `PS2_BIOS_DIR` and `PS2_GAME` to
+boot a PS2 game and check its picture and save states. Downloaded or imported cores must contain arm64 code.
+Intel-only cores in Application Support are skipped and left on disk.
+
+The script applies tracked patches from `Scripts/` inside the pinned
+submodules. They replace the retired ZIPFoundation development branch,
+check core architectures before registration, show a core's own reason when
+a game fails to load, and fix frame pacing for cores that draw with Metal. Git will show local
+changes in those submodules after building. Rerunning the script is safe.
+
+Releases
+--------
+
+Versions are `yyyymmdd.x.y`, set in `OpenEmu/OpenEmu-Info.plist`. Automatic
+update checks are off.
+
+With the release team signed in to Xcode, run `Scripts/release-arm64.sh`.
+It builds and tests the app, submits it to Apple for Developer ID signing
+and notarization, and checks the stapled ticket and Gatekeeper acceptance.
+Use `SKIP_BUILD=1` only to package an already tested build. Each run keeps
+its archive and logs in `build/release/<timestamp>/` and writes
+`dist/OpenEmu-ARM-<version>.dmg`.
