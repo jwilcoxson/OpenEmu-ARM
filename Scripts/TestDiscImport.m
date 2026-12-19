@@ -6,7 +6,8 @@ int main(int argc, char **argv)
         NSString *systems = @(argv[1]);
         NSDictionary *expected = @{@"psx.chd": @"PlayStation", @"ps2.chd": @"PlayStation 2",
                                    @"dvd.chd": @"PlayStation 2", @"dc.chd": @"Dreamcast",
-                                   @"psp.iso": @"PSP", @"psp.cso": @"PSP"};
+                                   @"psp.iso": @"PSP", @"psp.cso": @"PSP",
+                                   @"xbox.iso": @"Xbox", @"xbox.chd": @"Xbox"};
         for (NSString *name in [NSSet setWithArray:expected.allValues]) {
             NSBundle *bundle = [NSBundle bundleWithPath:[systems stringByAppendingPathComponent:
                 [name stringByAppendingPathExtension:@"oesystemplugin"]]];

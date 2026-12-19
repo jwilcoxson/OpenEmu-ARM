@@ -99,3 +99,7 @@ bootstrap = (root/'test.elf').read_bytes()[0x100:-40]
 dc[0x300:0x300+len(bootstrap)] = bootstrap
 dc[0x60:0x70] = b'1ST_READ.BIN    '
 compress('dc', dc)
+# An Xbox XISO: just the XDVDFS volume descriptor at sector 32, as a plain image and as a DVD CHD.
+xbox = bytearray(64 * sector)
+xbox[32 * sector:32 * sector + 20] = b'MICROSOFT*XBOX*MEDIA'
+compress('xbox', xbox, True)

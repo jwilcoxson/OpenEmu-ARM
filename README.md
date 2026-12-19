@@ -4,7 +4,7 @@ OpenEmu ARM
 OpenEmu ARM is an unofficial fork of [OpenEmu](https://github.com/OpenEmu/OpenEmu)
 for Apple silicon Macs. It is not made or endorsed by the OpenEmu team. The app
 is built for arm64 only, bundles one core per system, and adds PlayStation 2,
-Wii, PSP and CHD disc images. It keeps OpenEmu's library and settings folders,
+Wii, PSP, the original Xbox and CHD disc images. It keeps OpenEmu's library and settings folders,
 so it opens an existing OpenEmu library.
 
 Bundled cores:
@@ -24,9 +24,10 @@ Bundled cores:
 | GameCube and Wii | [Dolphin](https://github.com/libretro/dolphin) | GPL-2.0 or later |
 | Dreamcast | [Flycast](https://github.com/flyinghead/flycast) | GPL-2.0 |
 | Nintendo DS | [melonDS DS](https://github.com/JesseTG/melonds-ds) | GPL-3.0 |
+| Microsoft Xbox | [xemu](https://github.com/WizzardSK/xemu-libretro) (xemu-libretro) | GPL-2.0 |
 
-No BIOS or game files are included. PlayStation 2 needs a BIOS dumped from your
-own console: drag it onto the app window to add it.
+No BIOS or game files are included. PlayStation 2 and Xbox need a BIOS dumped
+from your own console: drag it onto the app window to add it.
 
 License
 -------
@@ -72,11 +73,28 @@ the texture OpenEmu displays. The first build takes a while. Put a PS2 BIOS
 dump in OpenEmu's BIOS folder; the core boots the first valid image there.
 Its recompilers also need `allow-jit`.
 
+The original Xbox runs on [xemu-libretro](https://github.com/WizzardSK/xemu-libretro),
+xemu with a libretro frontend. `Scripts/build-xemu.sh` downloads the pinned
+source, the MacPorts libraries xemu's own macOS build uses (glib, libepoxy,
+libslirp and a few more; fetched and signature-checked by xemu's
+`scripts/download-macos-libs.py`) and the Khronos Vulkan headers into
+DerivedData, builds the core, and bundles those libraries in the plug-in.
+QEMU's TCG translates the Xbox's x86 code with its arm64 backend, under
+`allow-jit`, and the NV2A GPU is drawn with OpenGL into OpenEmu's context
+(macOS has no Vulkan with the geometry shaders xemu's Vulkan renderer needs).
+The core and its libraries need macOS 14. `Scripts/build-xbox.sh` builds the
+Xbox system plug-in; `draw-controller.swift` beside it draws its controller
+artwork. Xbox games import as XISO (`.iso`, `.xiso`, as made by extract-xiso),
+full disc images or CHD. xemu needs the MCPX boot ROM `mcpx_1.0.bin` and the
+flash BIOS `Complex_4627.bin` in OpenEmu's BIOS folder; it writes a ready-made
+hard disk image (with game saves) and its EEPROM to the core's own
+Application Support folder the first time it runs.
+
 PSP games use the bundled PPSSPP core by default. Import ISO or CSO files.
 The core includes its runtime fonts, flash0 assets and compatibility database.
 The joystick artwork in `OpenEmu/Arcade.icon` uses the macOS Icon Composer mask.
 
-Import CHD files directly for PlayStation, PlayStation 2 and Dreamcast. The
+Import CHD files directly for PlayStation, PlayStation 2, Dreamcast and Xbox. The
 system plug-ins use the pinned PCSX-ReARMed libchdr reader to inspect the disc
 metadata and ISO boot record. If a CD cannot be identified, select its system
 when prompted. The emulator reads the original CHD without an extraction step.
@@ -91,8 +109,9 @@ multiple discs. Two shared memory cards are stored in the core’s Battery
 Saves folder.
 
 Run `Scripts/test-arm64.sh` after building to load every bundled core and
-check the 18 system mappings. Generated programs exercise save-state round
-trips for PSP, PSX, NES, DS, N64, GameCube and Dreamcast. The PSP, PSX, NES and DS
+check the 19 system mappings. Generated programs exercise save-state round
+trips for PSP, PSX, NES, DS, N64, GameCube, Dreamcast and Xbox (with
+placeholder firmware, which only starts the machine). The PSP, PSX, NES and DS
 programs must also show a picture. With `chdman`, the Dreamcast CHD must
 draw too. Set `PS2_BIOS_DIR` to test both PS2 CD and DVD CHDs. Set `PS2_BIOS_DIR` and `PS2_GAME` to
 boot a PS2 game and check its picture and save states. Downloaded or imported cores must contain arm64 code.

@@ -4,7 +4,7 @@
 #import <Foundation/Foundation.h>
 
 typedef NS_ENUM(int, OECHDSystem) {
-    OECHDInvalid, OECHDUnknown, OECHDPSX, OECHDPS2, OECHDDreamcast
+    OECHDInvalid, OECHDUnknown, OECHDPSX, OECHDPS2, OECHDDreamcast, OECHDXbox
 };
 
 #if __has_include(<libchdr/chd.h>)
@@ -77,8 +77,23 @@ static NSString *OECHDSystemConfig(chd_file *disc, void *buffer, BOOL *psxExe)
     return nil;
 }
 
+/// An original Xbox disc: the XDVDFS volume descriptor at sector 32 of the game partition, which
+/// starts at the image's beginning (XISO) or, on a full disc image, where xemu looks for it.
+static BOOL OECHDIsXbox(chd_file *disc, void *buffer)
+{
+    static const uint32_t partitions[] = {0, 0x18300000 / 2048, 0xFD90000 / 2048, 0x2080000 / 2048};
+    for (unsigned i = 0; i < sizeof(partitions) / sizeof(*partitions); ++i) {
+        const uint8_t *sector = OECHDSector(disc, buffer, partitions[i] + 32);
+        if (!sector) continue;
+        for (unsigned j = 0; j < 3; ++j)
+            if (!memcmp(sector + OECHDSectorStarts[j], "MICROSOFT*XBOX*MEDIA", 20)) return YES;
+    }
+    return NO;
+}
+
 static OECHDSystem OECHDIdentifyCD(chd_file *disc, void *buffer)
 {
+    if (OECHDIsXbox(disc, buffer)) return OECHDXbox;
     const uint8_t *sector = OECHDSector(disc, buffer, 0);
     if (!sector) return OECHDInvalid;
     for (unsigned i = 0; i < 3; ++i)
@@ -134,12 +149,12 @@ static OECHDSystem OECHDIdentify(NSURL *url)
     OECHDSystem result = OECHDInvalid;
     if (OECHDHasTag(disc, GDROM_TRACK_METADATA_TAG) || OECHDHasTag(disc, GDROM_OLD_METADATA_TAG))
         result = OECHDDreamcast;
-    else if (OECHDHasTag(disc, DVD_METADATA_TAG))
-        result = OECHDPS2;
     else if (h->unitbytes >= 2048 && h->hunkbytes && h->hunkbytes <= 16 * 1024 * 1024 &&
              h->hunkbytes % h->unitbytes == 0 && !OECHDHasTag(disc, HARD_DISK_METADATA_TAG)) {
         void *buffer = malloc(h->hunkbytes);
         if (buffer) result = OECHDIdentifyCD(disc, buffer);
+        // A DVD that is neither an Xbox disc nor a recognised CD layout is a PlayStation 2 DVD.
+        if (result == OECHDUnknown && OECHDHasTag(disc, DVD_METADATA_TAG)) result = OECHDPS2;
         free(buffer);
     }
     chd_close(disc);

@@ -28,11 +28,12 @@ core_list=(
     "mGBA|mGBA/mGBA.xcodeproj|mGBA"
 )
 # Cores built from upstream sources by their own scripts.
-script_cores=(PPSSPP PCSXReARMed ARMSX2 Mesen Mupen64PlusNext Dolphin Flycast melonDS)
+script_cores=(PPSSPP PCSXReARMed ARMSX2 Mesen Mupen64PlusNext Dolphin Flycast melonDS Xemu)
 
 # The systems those cores run. Everything else the scheme builds is left out of the app.
 systems=("Atari 2600" "NES" "SuperNES" "GameBoy" "GameBoy Advance" "Genesis" "Sega CD" "SegaMasterSystem"
-         "GameGear" "SG-1000" "PSP" "PlayStation" "PlayStation 2" "N64" "GameCube" "Wii" "Dreamcast" "NDS")
+         "GameGear" "SG-1000" "PSP" "PlayStation" "PlayStation 2" "N64" "GameCube" "Wii" "Dreamcast" "NDS"
+         "Xbox")
 # Systems the standard scheme leaves out (they ship only with the Experimental schemes).
 extra_systems=("Dreamcast" "PlayStation 2")
 
@@ -57,8 +58,10 @@ done
 DERIVED_DATA_PATH="$derived" Scripts/build-pcsx.sh
 DERIVED_DATA_PATH="$derived" Scripts/build-armsx2.sh
 DERIVED_DATA_PATH="$derived" Scripts/build-libretro.sh
+DERIVED_DATA_PATH="$derived" Scripts/build-xemu.sh
 fi
 DERIVED_DATA_PATH="$derived" Scripts/build-wii.sh
+DERIVED_DATA_PATH="$derived" Scripts/build-xbox.sh
 
 # Replace whatever the scheme copied in with exactly the lineup above.
 plugins="$app/Contents/PlugIns"

@@ -62,6 +62,16 @@ SMOKE_EXPECT_PICTURE=1 run_core Mesen nes test.nes
 SMOKE_EXPECT_PICTURE=1 run_core melonDS nds test.nds
 run_core Mupen64PlusNext n64 test.z64
 run_core Dolphin gc test.dol
+# Xbox: placeholder (zero-filled) boot ROM and flash BIOS can boot nothing, but xemu still builds the
+# whole machine, draws its NV2A output over OpenGL, saves and restores its state, and stops. A disc
+# image with only the XDVDFS volume descriptor stands in for a game.
+mkdir -p "$temp/xbox-bios" "$temp/Xemu"
+head -c 512 /dev/zero > "$temp/xbox-bios/mcpx_1.0.bin"
+head -c 262144 /dev/zero > "$temp/xbox-bios/Complex_4627.bin"
+python3 -I -c 'import sys; d = bytearray(0x20000); d[0x10000:0x10014] = b"MICROSOFT*XBOX*MEDIA"; open(sys.argv[1], "wb").write(d)' \
+    "$temp/content/test.xiso"
+SMOKE_EXPECT_PICTURE=1 "$temp/lrsmoke" "$app/Contents/PlugIns/Cores/Xemu.oecoreplugin" openemu.system.xbox \
+    "$temp/Xemu" "$temp/xbox-bios" "$temp/content/test.xiso" 3 2>/dev/null | tail -2
 if command -v chdman >/dev/null; then
     cp "$temp/PSX.EXE" "$temp/content/"
     python3 -I Scripts/make-disc-tests.py "$temp/content" > /dev/null
