@@ -144,9 +144,10 @@ frame alone cannot distinguish a firmware screen from a running game.
 The script applies tracked patches from `Scripts/` inside the pinned
 submodules. They replace the retired ZIPFoundation development branch,
 check core architectures before registration, show a core's own reason when
-a game fails to load, fix frame pacing for cores that draw with Metal, and load
-bundled plug-ins before the ones in Application Support. Git will show local
-changes in those submodules after building. Rerunning the script is safe.
+a game fails to load, fix frame pacing for cores that draw with Metal, load
+bundled plug-ins before the ones in Application Support, and read the keyboard
+without the Input Monitoring permission. Git will show local changes in those
+submodules after building. Rerunning the script is safe.
 
 Releases
 --------

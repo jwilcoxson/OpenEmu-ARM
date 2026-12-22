@@ -573,16 +573,6 @@
 
 "Ignore" = "忽略";
 
-"ALERT_INPUT_MONITORING_HEADLINE" = "OpenEmu 需要额外的权限";
-
-"ALERT_INPUT_MONITORING_PART1" = "为了将键盘用作输入设备，必须授予 OpenEmu 输入监控权限。";
-
-"ALERT_INPUT_MONITORING_PART2" = "切换权限也可能解决键盘输入问题。";
-
-"ALERT_INPUT_MONITORING_PART2_MONTEREY" = "移除并重新授予权限也可能解决键盘输入问题。";
-
-"Open System Preferences" = "打开系统偏好设置";
-
 "Moving the Game Library is not recommended" = "不建议移动游戏库";  //Message headline (attempted to change location of library)
 
 "ALERT_MOVE_LIBRARY_HTML" = "OpenEmu 游戏库包含一个数据库文件，如果将库移动到以下位置，该文件可能会损坏：<br><br><ul><li>由云同步软件（如 <b>iCloud Drive</b>）管理的文件夹</li><li>网络驱动器</li></ul><br>此外，<b>在多台计算机或用户之间共享同一个库</b>也可能导致损坏。这同样适用于将库移动到外部 USB 驱动器。";  // Message text (attempted to change location of library, HTML

@@ -447,39 +447,13 @@ class AppDelegate: NSObject {
     fileprivate func setUpHIDSupport() {
         // Set up OEBindingsController.
         _ = OEBindingsController.self
-        let dm = OEDeviceManager.shared
-        switch dm.accessType {
-        case .unknown:
-            dm.requestAccess()
-            
-        case .denied:
-            DispatchQueue.main.async {
-                self.showInputMonitoringPermissionsAlert()
+        
+        // Only this process receives key events, so pass them on to the games.
+        unhandledEventsMonitor = OEDeviceManager.shared.addUnhandledEventMonitorHandler { [weak self] _, event in
+            guard event.type == .keyboard else { return }
+            self?.documentController.documents.forEach {
+                ($0 as? OEGameDocument)?.didReceiveKeyboardEvent(event)
             }
-            
-        default:
-            break
-        }
-    }
-    
-    fileprivate func showInputMonitoringPermissionsAlert() {
-        #if DEBUG
-        if UserDefaults.standard.bool(forKey: "pleaseDoNotAnnoyMeWithThePermissionsAlertEveryTimeIRunThisAppFromXcode") {
-            return
-        }
-        #endif
-        let alert = OEAlert()
-        alert.messageText = NSLocalizedString("ALERT_INPUT_MONITORING_HEADLINE", comment:"Headline for Input Monitoring permissions")
-        var informativeText = NSLocalizedString("ALERT_INPUT_MONITORING_PART1", comment:"Message for Input Monitoring permissions")
-        informativeText += "\n\n"
-        informativeText += NSLocalizedString("ALERT_INPUT_MONITORING_PART2_MONTEREY", comment:"Message for Input Monitoring permissions")
-        alert.informativeText = informativeText
-        alert.defaultButtonTitle = NSLocalizedString("Open System Preferences", comment:"")
-        alert.alternateButtonTitle = NSLocalizedString("Ignore", comment: "")
-
-        let res = alert.runModal()
-        if res == .alertFirstButtonReturn {
-            NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent")!)
         }
     }
     

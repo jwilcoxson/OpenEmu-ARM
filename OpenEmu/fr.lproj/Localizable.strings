@@ -573,16 +573,6 @@
 
 "Ignore" = "Ignorer";
 
-"ALERT_INPUT_MONITORING_HEADLINE" = "OpenEmu nécessite des autorisations supplémentaires";
-
-"ALERT_INPUT_MONITORING_PART1" = "OpenEmu doit être autorisé dans Surveillance de l’entrée pour pouvoir utiliser le clavier comme périphérique d’entrée.";
-
-"ALERT_INPUT_MONITORING_PART2" = "Basculer l’autorisation peut également résoudre les problèmes de saisie clavier.";
-
-"ALERT_INPUT_MONITORING_PART2_MONTEREY" = "Supprimer et réaccorder l’autorisation peut également résoudre les problèmes de saisie clavier.";
-
-"Open System Preferences" = "Ouvrir Préférences Système";
-
 "Moving the Game Library is not recommended" = "Il n’est pas recommandé de déplacer des bibliothèques de jeux";  //Message headline (attempted to change location of library)
 
 "ALERT_MOVE_LIBRARY_HTML" = "La bibliothèque de jeux OpenEmu contient un fichier de base de données qui peut être corrompu si elle est déplacée aux emplacements suivants :<br><br><ul><li>Dossiers gérés par un logiciel de synchronisation de cloud (tel que <b>iCloud Drive</b>)</li><li>Lecteurs réseau</li></ul><br>De plus, <b>partager la même bibliothèque avec plusieurs ordinateurs ou utilisateurs</b> peut également la corrompre. Il en est de même si elle est déplacée sur un lecteur USB.";  // Message text (attempted to change location of library, HTML
