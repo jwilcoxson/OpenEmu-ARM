@@ -573,16 +573,6 @@
 
 "Ignore" = "Ignorieren";
 
-"ALERT_INPUT_MONITORING_HEADLINE" = "OpenEmu benötigt zusätzliche Rechte";
-
-"ALERT_INPUT_MONITORING_PART1" = "OpenEmu benötigt Input-Monitoring-Rechte, damit die Tastatur als Eingabegerät verwendet werden kann.";
-
-"ALERT_INPUT_MONITORING_PART2" = "Das Aus-/Abwählen der Berechtigung kann dabei helfen, Tastatureingabeprobleme zu beheben.";
-
-"ALERT_INPUT_MONITORING_PART2_MONTEREY" = "Das Entfernen und erneute Erteilen der Berechtigung kann dabei helfen, Tastatureingabeprobleme zu beheben.";
-
-"Open System Preferences" = "Systemeinstellungen öffnen";
-
 "Show" = "Anzeigen";
 
 "Moving the Game Library is not recommended" = "Das Bewegen der Mediathek wird nicht empfohlen";  //Message headline (attempted to change location of library)

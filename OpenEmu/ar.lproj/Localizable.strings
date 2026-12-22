@@ -618,16 +618,6 @@
 
 "Ignore" = "تجاهل";
 
-"ALERT_INPUT_MONITORING_HEADLINE" = "يتطلب OpenEmu أُذونات إضافية";
-
-"ALERT_INPUT_MONITORING_PART1" = "يجب منح OpenEmu الإذن لمراقبة الإدخال لاستخدام لوحة المفاتيح كجهاز إدخال.";
-
-"ALERT_INPUT_MONITORING_PART2" = "Toggling the permission may also resolve keyboard input issues.";//TODO
-
-"ALERT_INPUT_MONITORING_PART2_MONTEREY" = "إزالة الإذن وإعادة منحه قد تحل مشكلة إدخال لوحة المفاتيح أيضًا";
-
-"Open System Preferences" = "فتح إعدادات النظام";
-
 "Moving the Game Library is not recommended" = "لا ينصح بنقل مكان مكتبة الألعاب";  //Message headline (attempted to change location of library)
 
 "ALERT_MOVE_LIBRARY_HTML" = "تحتوي مكتبة البرنامج على ملف قاعدة بيانات والذي قد يتلف إذا نُقلت المكتبة للأماكن التالية: <br><br><ul><li> المجلدات المُدارة بواسطة برامج المزامنة السحابية (مثل <b>آيكلاود درايف</b>)</li><li>أجهزة الشبكة</li></ul><br> بالإضافة إلى أن مشاركة نفس المكتبة بين مستخدمين أو أجهزة متعددة قد يتلفها أيضًا. وهذا ينطبق أيًضًا على أجهزة تخزين يو إس بي الخاريجة.";  // Message text (attempted to change location of library, HTML

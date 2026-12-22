@@ -1,0 +1,216 @@
+diff --git a/OpenEmuSystem/OEDeviceManager.h b/OpenEmuSystem/OEDeviceManager.h
+index 6a78b80..c714a34 100644
+--- a/OpenEmuSystem/OEDeviceManager.h
++++ b/OpenEmuSystem/OEDeviceManager.h
+@@ -31,18 +31,6 @@
+ 
+ NS_ASSUME_NONNULL_BEGIN
+ 
+-typedef NS_ENUM(NSUInteger, OEDeviceAccessType)
+-{
+-    /*! User has granted permission to monitor keyboard device */
+-    OEDeviceAccessTypeGranted,
+-    
+-    /*! User has denied permission to monitor keyboard device */
+-    OEDeviceAccessTypeDenied,
+-    
+-    /*! User has not been asked permission to monitor keyboard device */
+-    OEDeviceAccessTypeUnknown,
+-};
+-
+ @class OEHIDEvent;
+ @class OEDeviceHandler;
+ 
+@@ -61,14 +49,11 @@ extern NSString *const OEDeviceManagerDeviceHandlerUserInfoKey;
+ @property(readonly) NSArray<OEDeviceHandler *> *deviceHandlers;
+ @property(readonly) NSArray<OEDeviceHandler *> *controllerDeviceHandlers;
+ @property(readonly) NSArray<OEDeviceHandler *> *keyboardDeviceHandlers;
+-@property(readonly) OEDeviceAccessType          accessType API_AVAILABLE(macosx(10.15)) API_UNAVAILABLE(ios, tvos, watchos);
+ 
+ - (void)startWiimoteSearch;
+ - (void)stopWiimoteSearch;
+ @property(readonly) BOOL isBluetoothEnabled;
+ 
+-- (BOOL)requestAccess API_AVAILABLE(macosx(10.15)) API_UNAVAILABLE(ios, tvos, watchos);
+-
+ // If the device has not yet been retrieved, this method will return an OEDeviceHandlerPlaceholder that must be resolved manually.
+ - (OEDeviceHandler *)deviceHandlerForUniqueIdentifier:(NSString *)uniqueIdentifier;
+ 
+diff --git a/OpenEmuSystem/OEDeviceManager.m b/OpenEmuSystem/OEDeviceManager.m
+index 9dffffa..099dd6b 100644
+--- a/OpenEmuSystem/OEDeviceManager.m
++++ b/OpenEmuSystem/OEDeviceManager.m
+@@ -101,6 +101,7 @@ @implementation OEDeviceManager {
+ 
+     id _keyEventMonitor;
+     id _modifierMaskMonitor;
++    NSMutableIndexSet *_pressedKeyCodes;
+ 
+     IOBluetoothDeviceInquiry *_inquiry;
+ 
+@@ -136,6 +137,8 @@ - (instancetype)init
+         _multiDeviceHandlers = [[NSMutableSet alloc] init];
+         _hidManager          = IOHIDManagerCreate(kCFAllocatorDefault, kIOHIDOptionsTypeNone);
+ 
++        _pressedKeyCodes = [NSMutableIndexSet indexSet];
++
+         _globalEventListeners = [NSHashTable weakObjectsHashTable];
+         _unhandledEventListeners = [NSHashTable weakObjectsHashTable];
+         _deviceHandlersToEventListeners = [NSMutableDictionary dictionary];
+@@ -147,29 +150,6 @@ - (instancetype)init
+     return self;
+ }
+ 
+-- (OEDeviceAccessType)accessType
+-{
+-    IOHIDAccessType accessType = IOHIDCheckAccess(kIOHIDRequestTypeListenEvent);
+-    switch (accessType)
+-    {
+-        case kIOHIDAccessTypeGranted:
+-            return OEDeviceAccessTypeGranted;
+-        
+-        case kIOHIDAccessTypeDenied:
+-            return OEDeviceAccessTypeDenied;
+-        
+-        case kIOHIDAccessTypeUnknown:
+-        default:
+-            return OEDeviceAccessTypeUnknown;
+-    }
+-}
+-
+-- (BOOL)requestAccess
+-{
+-    // Ask for approval
+-    return IOHIDRequestAccess(kIOHIDRequestTypeListenEvent);
+-}
+-
+ - (void)OE_setUpCallbacks
+ {
+     IOHIDManagerRegisterDeviceMatchingCallback(_hidManager, OEHandle_DeviceMatchingCallback, (__bridge void *)self);
+@@ -186,20 +166,6 @@ - (void)OE_setUpCallbacks
+         @ kIOHIDDeviceUsagePageKey : @(kHIDPage_GenericDesktop),
+         @ kIOHIDDeviceUsageKey     : @(kHIDUsage_GD_GamePad)
+     }];
+-    
+-    BOOL addKeyboard = YES;
+-    if (@available(macOS 10.15, *))
+-    {
+-        addKeyboard = self.accessType == OEDeviceAccessTypeGranted;
+-    }
+-    
+-    if (addKeyboard)
+-    {
+-        matchingTypes = [matchingTypes arrayByAddingObject:@{
+-            @ kIOHIDDeviceUsagePageKey : @(kHIDPage_GenericDesktop),
+-            @ kIOHIDDeviceUsageKey     : @(kHIDUsage_GD_Keyboard)
+-        }];
+-    }
+ 
+     IOHIDManagerSetDeviceMatchingMultiple(_hidManager, (__bridge CFArrayRef)matchingTypes);
+ 
+@@ -364,36 +330,34 @@ - (void)removeMonitor:(id)monitor;
+ 
+ #pragma mark - Keyboard management
+ 
++/* The keyboard is read from the events the app receives while it is active. Reading it as an HID device
++ * would also see keys typed in other apps, which requires the Input Monitoring permission.
++ */
+ - (void)OE_addKeyboardEventMonitor;
+ {
+-    _keyEventMonitor = [NSEvent addLocalMonitorForEventsMatchingMask:NSEventMaskKeyDown | NSEventMaskKeyUp handler:^ NSEvent * (NSEvent *anEvent) {
+-        /* Events with a process ID of 0 comes from the system, that is from the physical keyboard.
+-         * These events are already managed by their own device handler.
+-         * The events managed through this monitor are events coming from different applications.
+-         */
+-        if(CGEventGetIntegerValueField([anEvent CGEvent], kCGEventSourceUnixProcessID) == 0)
+-            return anEvent;
++    __weak __auto_type weakSelf = self;
+ 
+-        OEHIDEvent *event = [OEHIDEvent keyEventWithTimestamp:[anEvent timestamp] keyCode:[OEHIDEvent keyCodeForVirtualKey:[anEvent keyCode]] state:[anEvent type] == NSEventTypeKeyDown cookie:OEUndefinedCookie];
+-        [[OEDeviceManager sharedDeviceManager] deviceHandler:nil didReceiveEvent:event];
++    _keyEventMonitor = [NSEvent addLocalMonitorForEventsMatchingMask:NSEventMaskKeyDown | NSEventMaskKeyUp handler:^ NSEvent * (NSEvent *anEvent) {
++        if([anEvent type] == NSEventTypeKeyUp || ![anEvent isARepeat])
++            [weakSelf OE_setKeyCode:[OEHIDEvent keyCodeForVirtualKey:[anEvent keyCode]] isDown:[anEvent type] == NSEventTypeKeyDown timestamp:[anEvent timestamp]];
+ 
+         return anEvent;
+     }];
+ 
+     _modifierMaskMonitor =
+     [NSEvent addLocalMonitorForEventsMatchingMask:NSEventMaskFlagsChanged handler:^ NSEvent * (NSEvent *anEvent) {
+-        /* Events with a process ID of 0 comes from the system, that is from the physical keyboard.
+-         * These events are already managed by their own device handler.
+-         * The events managed through this monitor are events coming from different applications.
+-         */
+-        if(CGEventGetIntegerValueField([anEvent CGEvent], kCGEventSourceUnixProcessID) == 0)
+-            return anEvent;
+-
+         NSUInteger keyCode = [OEHIDEvent keyCodeForVirtualKey:[anEvent keyCode]];
+         NSUInteger keyMask = 0;
+ 
+         switch(keyCode) {
+-            case kHIDUsage_KeyboardCapsLock : keyMask = NSEventModifierFlagCapsLock; break;
++            case kHIDUsage_KeyboardCapsLock : {
++                // Caps Lock only reports being toggled, so each toggle counts as a short press.
++                [weakSelf OE_setKeyCode:keyCode isDown:YES timestamp:[anEvent timestamp]];
++                dispatch_after(dispatch_time(DISPATCH_TIME_NOW, 100 * NSEC_PER_MSEC), dispatch_get_main_queue(), ^{
++                    [weakSelf OE_setKeyCode:keyCode isDown:NO timestamp:[[NSProcessInfo processInfo] systemUptime]];
++                });
++                return anEvent;
++            }
+ 
+             case kHIDUsage_KeyboardLeftControl : keyMask = 0x0001; break;
+             case kHIDUsage_KeyboardLeftShift : keyMask = 0x0002; break;
+@@ -403,13 +367,40 @@ - (void)OE_addKeyboardEventMonitor;
+             case kHIDUsage_KeyboardLeftAlt : keyMask = 0x0020; break;
+             case kHIDUsage_KeyboardRightAlt : keyMask = 0x0040; break;
+             case kHIDUsage_KeyboardRightControl : keyMask = 0x2000; break;
++            case OEHIDUsage_KeyboardFunctionKey : keyMask = NSEventModifierFlagFunction; break;
++            default : return anEvent;
+         }
+ 
+-        OEHIDEvent *event = [OEHIDEvent keyEventWithTimestamp:[anEvent timestamp] keyCode:keyCode state:!!([anEvent modifierFlags] & keyMask) cookie:OEUndefinedCookie];
+-        [[OEDeviceManager sharedDeviceManager] deviceHandler:nil didReceiveEvent:event];
++        [weakSelf OE_setKeyCode:keyCode isDown:([anEvent modifierFlags] & keyMask) != 0 timestamp:[anEvent timestamp]];
+ 
+         return anEvent;
+     }];
++
++    // Key releases go elsewhere once another window or app has the keyboard, or a menu is open.
++    for(NSNotificationName name in @[ NSWindowDidResignKeyNotification, NSApplicationWillResignActiveNotification, NSMenuDidBeginTrackingNotification ])
++        [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(OE_releasePressedKeys:) name:name object:nil];
++}
++
++- (void)OE_setKeyCode:(NSUInteger)keyCode isDown:(BOOL)isDown timestamp:(NSTimeInterval)timestamp
++{
++    // Keys without an HID usage have key code 0.
++    if(keyCode == 0 || [_pressedKeyCodes containsIndex:keyCode] == isDown)
++        return;
++
++    if(isDown)
++        [_pressedKeyCodes addIndex:keyCode];
++    else
++        [_pressedKeyCodes removeIndex:keyCode];
++
++    OEHIDEvent *event = [OEHIDEvent keyEventWithTimestamp:timestamp keyCode:keyCode state:isDown ? OEHIDEventStateOn : OEHIDEventStateOff cookie:OEUndefinedCookie];
++    [self deviceHandler:nil didReceiveEvent:event];
++}
++
++- (void)OE_releasePressedKeys:(NSNotification *)notification
++{
++    [[_pressedKeyCodes copy] enumerateIndexesUsingBlock:^(NSUInteger keyCode, BOOL *stop) {
++        [self OE_setKeyCode:keyCode isDown:NO timestamp:[[NSProcessInfo processInfo] systemUptime]];
++    }];
+ }
+ 
+ #pragma mark - IOHIDDevice management
+@@ -700,6 +691,10 @@ static void OEHandle_DeviceMatchingCallback(void *inContext, IOReturn inResult,
+         return;
+     }
+     
++    // Opening a device that acts as a keyboard requires the Input Monitoring permission.
++    if(IOHIDDeviceConformsTo(inIOHIDDeviceRef, kHIDPage_GenericDesktop, kHIDUsage_GD_Keyboard))
++        return;
++
+     CFTypeRef locid = IOHIDDeviceGetProperty(inIOHIDDeviceRef, CFSTR(kIOHIDLocationIDKey));
+     CFTypeRef prodkey = IOHIDDeviceGetProperty(inIOHIDDeviceRef, CFSTR(kIOHIDProductKey));
+     CFTypeRef vid = IOHIDDeviceGetProperty(inIOHIDDeviceRef, CFSTR(kIOHIDVendorIDKey));

@@ -21,6 +21,8 @@ apply_patch_once OpenEmuKit load-error-reason
 apply_patch_once OpenEmuKit metal-core-pacing
 apply_patch_once OpenEmuKit gl-viewport
 apply_patch_once OpenEmuKit bundled-plugins-first
+apply_patch_once OpenEmuKit keyboard-events
+apply_patch_once OpenEmu-SDK keyboard-events-sdk
 
 # The app ships one core per system. Xcode cores: plug-in name, project, scheme.
 core_list=(

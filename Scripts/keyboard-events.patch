@@ -1,0 +1,87 @@
+diff --git a/Source/GameCoreManager.swift b/Source/GameCoreManager.swift
+index a661c91..caa043e 100644
+--- a/Source/GameCoreManager.swift
++++ b/Source/GameCoreManager.swift
+@@ -205,6 +205,10 @@ extension GameCoreManager: OEGameCoreHelper {
+         gameCoreHelper?.handleMouseEvent(event)
+     }
+     
++    public func handleKeyboardEvent(_ event: OEHIDEvent) {
++        gameCoreHelper?.handleKeyboardEvent(event)
++    }
++    
+     public func setHandleEvents(_ handleEvents: Bool) {
+         gameCoreHelper?.setHandleEvents(handleEvents)
+     }
+diff --git a/Source/OEGameCoreHelper.swift b/Source/OEGameCoreHelper.swift
+index 0bc4e80..f68fc96 100644
+--- a/Source/OEGameCoreHelper.swift
++++ b/Source/OEGameCoreHelper.swift
+@@ -79,6 +79,7 @@ import AudioToolbox
+     func insertFile(at url: URL, completionHandler block: @escaping (Bool, Error?) -> Void)
+     
+     func handleMouseEvent(_ event: OEEvent)
++    func handleKeyboardEvent(_ event: OEHIDEvent)
+     func setHandleEvents(_ handleEvents: Bool)
+     func setHandleKeyboardEvents(_ handleKeyboardEvents: Bool)
+     func systemBindingsDidSetEvent(_ event: OEHIDEvent, forBinding bindingDescription: OEBindingDescription, playerNumber: UInt)
+diff --git a/Source/OpenEmuHelperApp.swift b/Source/OpenEmuHelperApp.swift
+index 6150502..49c606e 100644
+--- a/Source/OpenEmuHelperApp.swift
++++ b/Source/OpenEmuHelperApp.swift
+@@ -297,7 +297,8 @@ extension OSLog {
+             guard
+                 let self = self,
+                 self._handleEvents,
+-                self._handleKeyboardEvents || event.type != .keyboard
++                // The host app sends these; see handleKeyboardEvent(_:).
++                event.type != .keyboard
+             else { return }
+             
+             self._systemResponder.handle(event)
+@@ -525,6 +526,14 @@ extension OSLog {
+         }
+     }
+     
++    public func handleKeyboardEvent(_ event: OEHIDEvent) {
++        // Releases always count, so that no key stays pressed when the game loses the keyboard.
++        guard event.hasOffState || (_handleEvents && _handleKeyboardEvents) else { return }
++        DispatchQueue.main.async {
++            self._systemResponder?.handle(event)
++        }
++    }
++    
+     public func setHandleEvents(_ handleEvents: Bool) {
+         _handleEvents = handleEvents
+     }
+diff --git a/Source/OpenEmuXPCHelperApp.swift b/Source/OpenEmuXPCHelperApp.swift
+index 049e594..e001c12 100644
+--- a/Source/OpenEmuXPCHelperApp.swift
++++ b/Source/OpenEmuXPCHelperApp.swift
+@@ -69,7 +69,8 @@ import os.log
+             mainListener.resume()
+             self.mainListener = mainListener
+             
+-            setup()
++            // Start looking for controllers now, so they are ready when the game is.
++            _ = OEDeviceManager.shared
+             
+             CFRunLoopRun()
+             _Exit(EXIT_SUCCESS)
+@@ -79,16 +80,6 @@ import os.log
+         }
+     }
+     
+-    private func setup() {
+-        let dm = OEDeviceManager.shared
+-        if #available(macOS 10.15, *) {
+-            if dm.accessType != .granted {
+-                dm.requestAccess()
+-                os_log(.info, log: .helper, "Input monitoring failed: Access Denied")
+-            }
+-        }
+-    }
+-    
+     func terminate() {
+         os_log(.debug, log: .helper, "Terminating helper")
+         CFRunLoopStop(CFRunLoopGetMain())

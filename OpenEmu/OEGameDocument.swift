@@ -1834,6 +1834,10 @@ extension OEGameDocument {
         gameCoreManager?.handleMouseEvent(event)
     }
     
+    func didReceiveKeyboardEvent(_ event: OEHIDEvent) {
+        gameCoreManager?.handleKeyboardEvent(event)
+    }
+    
     func updateBackingScaleFactor(_ newScaleFactor: CGFloat) {
         gameCoreManager?.setBackingScaleFactor(newScaleFactor)
     }

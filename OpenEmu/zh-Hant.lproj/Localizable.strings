@@ -573,16 +573,6 @@
 
 "Ignore" = "忽略";
 
-"ALERT_INPUT_MONITORING_HEADLINE" = "OpenEmu 需要額外的許可權";
-
-"ALERT_INPUT_MONITORING_PART1" = "OpenEmu 必須被授予輸入監控許可權才能將鍵盤用作輸入設備。";
-
-"ALERT_INPUT_MONITORING_PART2" = "切換許可權還可以解決鍵盤輸入問題。";
-
-"ALERT_INPUT_MONITORING_PART2_MONTEREY" = "刪除並重新授予許可權也可以解決鍵盤輸入問題。";
-
-"Open System Preferences" = "打開「系統設定」";
-
 "Moving the Game Library is not recommended" = "不建議移動遊戲庫";  //Message headline (attempted to change location of library)
 
 "ALERT_MOVE_LIBRARY_HTML" = "OpenEmu 遊戲庫包含一個資料庫檔，若將遊戲庫移動至以下位置，該檔可能會損壞:<br><br><ul><li>雲同步軟體管理的檔案夾 (如 <b>iCloud Drive</b>)</li><li>網路磁碟</li></ul><br>此外，<b>在多台電腦或用戶之間共用同一遊戲庫</b>也可能造成毀損。這也適用於將遊戲庫移動到外接 USB 碟。";  // Message text (attempted to change location of library, HTML

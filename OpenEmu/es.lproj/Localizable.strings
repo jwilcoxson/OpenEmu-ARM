@@ -573,16 +573,6 @@
 
 "Ignore" = "Ignorar";
 
-"ALERT_INPUT_MONITORING_HEADLINE" = "OpenEmu necesita permisos adicionales";
-
-"ALERT_INPUT_MONITORING_PART1" = "Debe ser concedido a OpenEmu el permiso de monitorización de entrada para usar el teclado como un dispositivo de entrada.";
-
-"ALERT_INPUT_MONITORING_PART2" = "Cambiar el permiso también puede resolver problemas de entrada de teclado.";
-
-"ALERT_INPUT_MONITORING_PART2_MONTEREY" = "Removing and re-granting the permission may also resolve keyboard input issues."; // TODO
-
-"Open System Preferences" = "Abrir Preferencias del Sistema";
-
 "Show" = "Mostrar";
 
 "Moving the Game Library is not recommended" = "No se recomienda mover la biblioteca de juegos";

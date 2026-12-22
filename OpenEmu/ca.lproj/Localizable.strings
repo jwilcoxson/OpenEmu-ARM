@@ -573,16 +573,6 @@
 
 "Ignore" = "Ignora";
 
-"ALERT_INPUT_MONITORING_HEADLINE" = "L'OpenEmu necessita permisos addicionals";
-
-"ALERT_INPUT_MONITORING_PART1" = "L'OpenEmu ha de tenir concedit el permís de monitorització d'entrada per poder utilitzar el teclat com a dispositiu d'entrada.";
-
-"ALERT_INPUT_MONITORING_PART2" = "Commutar el permís també pot resoldre problemes del teclat.";
-
-"ALERT_INPUT_MONITORING_PART2_MONTEREY" = "Eliminar i tornar a concedir el permís també pot resoldre problemes del teclat.";
-
-"Open System Preferences" = "Obre les preferències del sistema";
-
 "Moving the Game Library is not recommended" = "No es recomana moure la biblioteca dels jocs";  //Message headline (attempted to change location of library)
 
 "ALERT_MOVE_LIBRARY_HTML" = "La biblioteca dels jocs de l'OpenEmu conté un fitxer de base de dades que podria corrompre's si la biblioteca es mou als següents llocs:<br><br><ul><li>Carpetes gestionades per programari de sincronització en el núvol (com ara <b>iCloud Drive</b>)</li><li>Unitats de xarxa</li></ul><br>A més, <b>compartir la mateixa biblioteca entre diversos ordinadors o usuaris</b> també pot corrompre-la. Això també s'aplica a moure la biblioteca a unitats USB externes.";  // Message text (attempted to change location of library, HTML

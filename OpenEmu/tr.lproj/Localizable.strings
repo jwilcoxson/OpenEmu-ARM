@@ -573,16 +573,6 @@
 
 "Ignore" = "Yoksay";
 
-"ALERT_INPUT_MONITORING_HEADLINE" = "OpenEmu ek izinler gerektirir";
-
-"ALERT_INPUT_MONITORING_PART1" = "Klavyeyi bir giriş aygıtı olarak kullanmak için OpenEmu'ya Giriş İzleme izni verilmelidir.";
-
-"ALERT_INPUT_MONITORING_PART2" = "İznin değiştirilmesi klavye girişi sorunlarını da çözebilir.";
-
-"ALERT_INPUT_MONITORING_PART2_MONTEREY" = "İznin kaldırılması ve yeniden verilmesi de klavye girişi sorunlarını çözebilir.";
-
-"Open System Preferences" = "Sistem tercihlerini aç";
-
 "Moving the Game Library is not recommended" = "Oyun kütüphanesini taşımanız önerilmez";  //Message headline (attempted to change location of library)
 
 "ALERT_MOVE_LIBRARY_HTML" = "OpenEmu Oyun Kütüphanesi, kütüphane aşağıdaki konumlara taşınırsa bozulabilecek bir veritabanı dosyası içerir:<br><br><ul><li>bulut senkronizasyon sistemlerindeki dosyalar (tıpkı <b>iCloud Drive</b>)</li><li>Network klasörleri</li></ul><br>Ek olarak, <b>aynı kütüphaneyi birkaç bilgisayar ya da kullanıcının kullanması</b> da bozabilir. Bu aynı zamanda kütüphanenin harici USB sürücülere taşınması için de geçerlidir.";  // Message text (attempted to change location of library, HTML
