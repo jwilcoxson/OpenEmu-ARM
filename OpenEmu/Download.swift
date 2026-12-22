@@ -43,7 +43,6 @@ class Download: NSObject {
     
     private var url: URL
     private var downloadSession: URLSession?
-    private var waitSemaphore = DispatchSemaphore(value: 0)
     
     init(url: URL) {
         self.url = url
@@ -76,14 +75,7 @@ class Download: NSObject {
         downloadSession?.invalidateAndCancel()
     }
     
-    func waitUntilCompleted() {
-        _ = waitSemaphore.wait(timeout: .distantFuture)
-    }
-    
     private func callCompletionHandler() {
-        
-        waitSemaphore.signal()
-        
         completionHandler?(destination, error)
         
         // Make sure we only call the completion handler once

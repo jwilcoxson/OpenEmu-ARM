@@ -25,7 +25,6 @@
  */
 
 #import "OEVersionMigrationController.h"
-@import Sparkle.SUStandardVersionComparator;
 #import <objc/message.h>
 
 #import "OEDBImageMigrationPolicy.h"
@@ -67,8 +66,6 @@
 
 @implementation OEVersionMigrationController
 
-@synthesize versionComparator;
-
 static OEVersionMigrationController *sDefaultMigrationController = nil;
 
 + (id)defaultMigrationController
@@ -85,9 +82,7 @@ static OEVersionMigrationController *sDefaultMigrationController = nil;
     if(self != nil)
     {
         DLog();
-        [self setVersionComparator:[SUStandardVersionComparator defaultComparator]];
-        
-        // We'll cheat here and rely on Sparkle's key
+        // Builds that bundled Sparkle set this key on their first launch
         isFirstRun  = ![[NSUserDefaults standardUserDefaults] boolForKey:@"SUHasLaunchedBefore"];
         lastVersion = [[[NSUserDefaults standardUserDefaults] objectForKey:@"OEMigrationLastVersion"] copy];
     }
@@ -128,7 +123,7 @@ static OEVersionMigrationController *sDefaultMigrationController = nil;
     
     // if it's not the first run, and there's no most recent version, then it's a pre-1.0.0b5 upgrade
     // if the current version has a higher version than the most recent version, then it's an upgrade
-    if(mostRecentVersion == nil || [[self versionComparator] compareVersion:mostRecentVersion toVersion:currentVersion] == NSOrderedAscending)
+    if(mostRecentVersion == nil || [mostRecentVersion compare:currentVersion options:NSNumericSearch] == NSOrderedAscending)
         [self migrateFromVersion:mostRecentVersion toVersion:currentVersion error:nil];
 }
 
@@ -273,8 +268,8 @@ static OEVersionMigrationController *sDefaultMigrationController = nil;
         // @"1.0.0b4", @"1.0.0b5", @"1.0.0"
         // Don't need to migrate, migrator is too young and has already run
         
-        if([self.versionComparator compareVersion:mostRecentVersion toVersion:migratorVersion] != NSOrderedDescending ||
-           [self.versionComparator compareVersion:currentVersion    toVersion:migratorVersion] != NSOrderedAscending)
+        if([mostRecentVersion compare:migratorVersion options:NSNumericSearch] != NSOrderedDescending ||
+           [currentVersion compare:migratorVersion options:NSNumericSearch] != NSOrderedAscending)
         {
             NSArray *allMigrators = [migrators objectForKey:migratorVersion];
             NSLog(@"Running migrators from %@ to %@",mostRecentVersion, migratorVersion);
@@ -318,7 +313,7 @@ static OEVersionMigrationController *sDefaultMigrationController = nil;
     NSArray *allVersions = [[migrators allKeys] sortedArrayUsingComparator:
                             ^ NSComparisonResult (id oldVersion, id newVersion)
                             {
-                                return [[self versionComparator] compareVersion:oldVersion toVersion:newVersion];
+                                return [oldVersion compare:newVersion options:NSNumericSearch];
                             }];
     
     if(!allVersions) allVersions = [NSArray array];
@@ -337,7 +332,7 @@ static OEVersionMigrationController *sDefaultMigrationController = nil;
     BOOL breakOut = NO;
     for(NSString *migratorArrayKey in allVersions)
     { 
-        switch([[self versionComparator] compareVersion:version toVersion:migratorArrayKey])
+        switch([version compare:migratorArrayKey options:NSNumericSearch])
         {
             case NSOrderedSame :
                 migratorsForVersion = [migrators objectForKey:migratorArrayKey];

@@ -16,5 +16,4 @@
 #import "OEAudioDeviceManager.h"
 
 #import "NSDocument+OEAdditions.h"
-#import "AppKit+ApplePrivate.h"
 #import "XADArchive+OE.h"

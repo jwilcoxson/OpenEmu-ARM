@@ -32,12 +32,6 @@ class OEDBCollection: OEDBItem {
     @NSManaged var name: String
     @NSManaged var games: Set<OEDBGame>
     
-    // MARK: - Data Model Relationships
-    @objc // OEGameCollectionViewController
-    var mutableGames: NSMutableSet {
-        mutableSetValue(forKeyPath: #keyPath(games))
-    }
-    
     override class var entityName: String { "Collection" }
 }
 

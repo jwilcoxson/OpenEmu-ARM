@@ -13,8 +13,6 @@
 
 "Add" = "Add";
 
-"Add a Wiimote…" = "Add a Wiimote…";
-
 "Add Cheat…" = "Add Cheat…";
 
 "Add Cheat" = "Add Cheat";
@@ -26,8 +24,6 @@
 "Add to Library…" = "Add to Library…";
 
 "All Games" = "All Games";
-
-"All Homebrew" = "All Homebrew";
 
 "Already in library:" = "Already in library:";
 
@@ -61,10 +57,6 @@
 
 "Auto Save State" = "Auto Save State";
 
-"Bluetooth must be enabled to pair a Wii controller." = "Bluetooth must be enabled to pair a Wii controller.";
-
-"Bluetooth Not Enabled" = "Bluetooth Not Enabled";
-
 "Cancel Cover Art Download" = "Cancel Cover Art Download";
 
 "Cancel" = "Cancel";
@@ -92,8 +84,6 @@
 "Configure Shader…" = "Configure Shader…";
 
 "Console" = "Console";
-
-"Consoles" = "Consoles";
 
 "Consolidate Files…" = "Consolidate Files…";
 
@@ -127,8 +117,6 @@
 
 "Could not move library data!" = "Could not move library data!";
 
-"Couldn't load %@ plugin" = "Couldn’t load %@ plugin";
-
 "Create a personal game selection. To add to a collection, select a game from your console library and drag it to ’%@’ in the sidebar." = "Create a personal game selection. To add to a collection, select a game from your console library and drag it to “%@” in the sidebar.";
 
 "Create Library…" = "Create Library…";
@@ -150,8 +138,6 @@
 "Delete Save States" = "Delete Save States";
 
 "Delete Save" = "Delete Save";
-
-"Delete Saves" = "Delete Saves";
 
 "Delete Screenshot" = "Delete Screenshot";
 
@@ -231,8 +217,6 @@
 
 "Homebrew Games" = "Homebrew Games";
 
-"If there is a red button on the back battery cover, press it.\nIf not, hold down buttons ①+②." = "If there is a red button on the back battery cover, press it.\nIf not, hold down buttons ①+②.";
-
 "If you change the core you current progress will be lost and save states will not work anymore." = "If you change the core you current progress will be lost and save states will not work anymore.";
 
 "In order to emulate some systems, BIOS files are needed due to increasing complexity of the hardware and software of modern gaming consoles. Please read our %@ for more information." = "In order to emulate some systems, BIOS files are needed due to increasing complexity of the hardware and software of modern gaming consoles. Please read our %@ for more information.";
@@ -265,15 +249,9 @@
 
 "Low Controller Battery" = "Low Controller Battery";
 
-"Make sure your internet connection is active and download a suitable core." = "Make sure your internet connection is active and download a suitable core.";
-
-"Make your Wiimote discoverable" = "Make your Wiimote discoverable";
-
 "Missing Core" = "Missing Core";
 
 "Missing referenced file:" = "Missing referenced file:";
-
-"Move to Trash" = "Move to Trash";
 
 "Moving Library…" = "Moving Library…";
 
@@ -286,10 +264,6 @@
 "New Collection from Selection" = "New Collection from Selection";
 
 "New Collection" = "New Collection";
-
-"New Folder" = "New Folder";
-
-"New Smart Collection" = "New Smart Collection";
 
 "No available controllers" = "No available controllers";
 
@@ -313,15 +287,7 @@
 
 "OK" = "OK";
 
-"Only files in the OpenEmu Library folder will be moved to the Trash." = "Only files in the OpenEmu Library folder will be moved to the Trash.";
-
-"Open Collection" = "Open Collection";
-
-"Open Library" = "Open Library";
-
 "OpenEmu could not find a Core to launch the game" = "OpenEmu could not find a Core to launch the game";
-
-"OpenEmu includes a save state feature that allows you to continue playing exactly where you left off." = "OpenEmu includes a save state feature that allows you to continue playing exactly where you left off.";
 
 "OpenEmu needs a library to continue. You may choose an existing OpenEmu library or create a new one" = "OpenEmu needs a library to continue. You may choose an existing OpenEmu library or create a new one";
 
@@ -338,10 +304,6 @@
 "Play" = "Play";
 
 "Play Game" = "Play Game";
-
-"Play Games (Caution)" = "Play Games (Caution)";
-
-"Play Save Games" = "Play Save Games";
 
 "Play Save State" = "Play Save State";
 
@@ -405,8 +367,6 @@
 
 "Scanner Paused" = "Scanner Paused";
 
-"Scanning Directory" = "Scanning Directory";
-
 "Screenshots" = "Screenshots";
 
 "Search" = "Search";
@@ -442,8 +402,6 @@
 "Some migrations failed to complete properly" = "Some migrations failed to complete properly";
 
 "Special thanks to everyone that made\nOpenEmu possible. To find out more\nabout our contributors, emulator cores,\ndocumentation, licenses and to issue\nbugs please visit us on our GitHub." = "Special thanks to everyone that made\nOpenEmu possible. To find out more\nabout our contributors, emulator cores,\ndocumentation, licenses and to issue\nbugs please visit us on our GitHub.";
-
-"Start Scanning" = "Start Scanning";
 
 "Quit Game" = "Quit Game";
 
@@ -491,15 +449,11 @@
 
 "Toggle Fullscreen" = "Toggle Fullscreen";
 
-"Trash downloaded Files" = "Trash downloaded Files";
-
 "Unexpected error:" = "Unexpected error:";
 
 "Unmute Audio" = "Unmute Audio";
 
 "Update" = "Update";
-
-"Updating Library" = "Updating Library";
 
 "User guide on BIOS files" = "User guide on BIOS files";
 
@@ -516,8 +470,6 @@
 "Won't be able to recognize it as special save state…" = "Won’t be able to recognize it as special save state…";
 
 "Would you like to continue your last game?" = "Would you like to continue your last game?";
-
-"Would you like to save your game before you quit?" = "Would you like to save your game before you quit?";
 
 "Yes" = "Yes";
 
@@ -583,8 +535,6 @@
 
 "Last Played" = "Last Played";
 
-"Save Games" = "Save Games";
-
 "Play Count" = "Play Count";
 
 "Play Time" = "Play Time";
@@ -608,20 +558,6 @@
 "Increase Grid Size" = "Increase Grid Size";
 
 "The emulator could not load ROM." = "The emulator could not load the ROM.";
-
-"To assign a new key or button to %@, press this button, then press the desired key or button on your keyboard or gamepad." = "To assign a new key or button to %@, press this button, then press the desired key or button on your keyboard or gamepad."; // Controls preferences, accessibility help
-
-"Changed button for %1$@ to %2$@." = "Changed button for %1$@ to %2$@."; // Controls preferences, accessibility notification (“Changed button for Up to W.”)
-
-"Not assigned" = "Not assigned"; // Controls preferences, accessibility title (key is not mapped, “empty”)
-
-"OpenEmu could not download required data from the internet" = "OpenEmu could not download required data from the internet";  // Setup Assistant
-
-"An error occurred while preparing the setup assistant. (%@) Make sure you are connected to the internet and try again." = "An error occurred while preparing the setup assistant. (%@) Make sure you are connected to the internet and try again.";  // Setup Assistant
-
-"Retry" = "Retry";
-
-"Downloading core list..." = "Downloading core list…";
 
 "The %@ core has quit unexpectedly" = "The %@ core has quit unexpectedly";
 
@@ -650,10 +586,6 @@
 "Paste parameters" = "Paste parameters"; // undo action: Paste parameter values
 
 "Parameters" = "Parameters"; // Window title: Shader parameters customisation window
-
-"New Shader Preset" = "New Shader Preset"; // Window title: Used to specify the name of a new shader preset
-
-"Rename Shader Preset" = "Rename Shader Preset"; // Window title: Used to rename an existing shader preset
 
 "A name is required." = "A name is required."; // warning: Displayed when user enters a zero-length shader preset name
 

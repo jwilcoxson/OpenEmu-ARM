@@ -396,62 +396,6 @@ final class OELibraryDatabase: NSObject {
         return collection
     }
     
-    func addNewSmartCollection(_ name: String?) -> OEDBSmartCollection {
-        let context = mainThreadContext
-        
-        let name = name ?? {
-            var name = NSLocalizedString("New Smart Collection", comment: "")
-            
-            let entityDescription = NSEntityDescription.entity(forEntityName: "AbstractCollection", in: context)
-            let request = NSFetchRequest<NSFetchRequestResult>()
-            request.entity = entityDescription
-            request.fetchLimit = 1
-            
-            var numberSuffix = 0
-            let baseName = name
-            while (try? context.count(for: request)) != 0 {
-                numberSuffix += 1
-                name = "\(baseName) \(numberSuffix)"
-                request.predicate = NSPredicate(format: "name == %@", name)
-            }
-            return name
-        }()
-        
-        let collection = OEDBSmartCollection.createObject(in: context)
-        collection.name = name
-        collection.save()
-        
-        return collection
-    }
-    
-    func addNewCollectionFolder(_ name: String?) -> OEDBCollectionFolder {
-        let context = mainThreadContext
-        
-        let name = name ?? {
-            var name = NSLocalizedString("New Folder", comment: "")
-            
-            let entityDescription = NSEntityDescription.entity(forEntityName: "AbstractCollection", in: context)
-            let request = NSFetchRequest<NSFetchRequestResult>()
-            request.entity = entityDescription
-            request.fetchLimit = 1
-            
-            var numberSuffix = 0
-            let baseName = name
-            while (try? context.count(for: request)) != 0 {
-                numberSuffix += 1
-                name = "\(baseName) \(numberSuffix)"
-                request.predicate = NSPredicate(format: "name == %@", name)
-            }
-            return name
-        }()
-        
-        let collection = OEDBCollectionFolder.createObject(in: context)
-        collection.name = name
-        collection.save()
-        
-        return collection
-    }
-    
     // MARK: - Folders
     
     var databaseFolderURL: URL {

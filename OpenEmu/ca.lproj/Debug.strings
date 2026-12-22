@@ -13,8 +13,6 @@
 
 "Reset main window size" = "Restableix la mida de la finestra principal";
 
-"Show game titles instead of rom names" = "Mostra el nom dels jocs en comptes del nom dels ROMs";
-
 "Manually choose system on import" = "Selecciona el sistema manualment durant la importació";
 
 "Show autosave states in save state category" = "Mostra les partides desades automàticament a la categoria de les partides desades";
@@ -44,8 +42,6 @@
 "Controls Setup" = "Configuració dels controls";
 
 "Select first field after setting the last" = "Seleccioneu el primer camp després de selecionar l'últim";
-
-"Draw button mask above image" = "Dibuixa la màscara del botó a sobre de la imatge";
 
 "Log HID Events" = "Registra els esdeveniments del dispositiu d'interfície humana";
 
@@ -87,13 +83,7 @@
 
 "Threshold for analog controls bound to buttons:" = "Llindar de la vinculació dels controls\nanalògics amb els botons:";
 
-"Range: %@ to %@" = "Interval: %@ a %@";  // Range indicator tooltip for numeric text boxes in the Debug Preferences
-
-"Default Value: %@" = "Valor per defecte: %@";  // Default value tooltip format in the Debug Preferences
-
 "Checked" = "Marcat";  // Default value tooltip for checkboxes: checked default
-
-"Unchecked" = "Desmarcat";  // Default value tooltip for checkboxes: unchecked default
 
 "Shaders" = "Shaders";
 

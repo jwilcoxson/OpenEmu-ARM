@@ -45,8 +45,6 @@
 
 "2" = "2";
 
-"2/6 Mode" = "2/6-modus";
-
 "3" = "3";
 
 "4" = "4";
@@ -69,27 +67,13 @@
 
 "B" = "B";
 
-"Bottom Left Action" = "Onderste linker actie";
-
-"Bottom Right Action" = "Onderste rechter actie";
-
 "Button 1" = "Knop 1";
 
 "Button 1/Start" = "Knop 1/start";
 
 "Button 2" = "Knop 2";
 
-"Button 3" = "Knop 3";
-
-"Button 4" = "Knop 4";
-
-"Button 5" = "Knop 5";
-
-"Button 6" = "Knop 6";
-
 "C" = "C";
-
-"Change Disk Side" = "Wissel schijf van kant";
 
 "Clear" = "Clear";
 
@@ -104,12 +88,6 @@
 "Enter" = "Enter";
 
 "Fire" = "Vuur";
-
-"Fire 1" = "Vuur 1";
-
-"Fire 2" = "Vuur 2";
-
-"Insert Coin" = "Muntstuk inwerpen";
 
 "Jump" = "Jump";   // TODO
 
@@ -129,8 +107,6 @@
 
 "Left" = "Links";
 
-"Left Action" = "Linker actie";
-
 "Left Trigger" = "Linker trigger";
 
 "Lid" = "Lid";
@@ -145,13 +121,7 @@
 
 "Option" = "Optie";
 
-"Option 1" = "Optie 1";
-
-"Option 2" = "Optie 2";
-
 "P" = "P";
-
-"Player Start" = "Speler start";
 
 "Power" = "Power";
 
@@ -171,8 +141,6 @@
 
 "Right" = "Rechts";
 
-"Right Action" = "Rechter actie";
-
 "Right Trigger" = "Rechter trigger";
 
 "Run" = "Uitvoeren";
@@ -187,13 +155,9 @@
 
 "Start" = "Start";
 
-"Swap Joysticks" = "Swap Joysticks";   // TODO
-
 "TV Black & White" = "Zwart-wittelevisie";
 
 "TV Color" = "Kleurentelevisie";
-
-"Top Action" = "Bovenste actie";
 
 "Trigger L" = "Trigger L";   // TODO
 
@@ -203,23 +167,7 @@
 
 "X" = "X";
 
-"X1 Up" = "X1 omhoog";
-
-"X2 Right" = "X2 rechts";
-
-"X3 Down" = "X3 omlaag";
-
-"X4 Left" = "X4 omhoog";
-
 "Y" = "Y";
-
-"Y1 Up" = "Y1 omhoog";
-
-"Y2 Right" = "Y2 rechts";
-
-"Y3 Down" = "Y3 omlaag";
-
-"Y4 Left" = "Y4 links";
 
 "Z" = "Z";
 

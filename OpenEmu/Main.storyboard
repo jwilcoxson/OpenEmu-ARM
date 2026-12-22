@@ -152,33 +152,6 @@
                                                 <action selector="newCollection:" target="-1" id="1154"/>
                                             </connections>
                                         </menuItem>
-                                        <menuItem title="New Collection Folder" tag="103" hidden="YES" id="984">
-                                            <modifierMask key="keyEquivalentModifierMask"/>
-                                            <userDefinedRuntimeAttributes>
-                                                <userDefinedRuntimeAttribute type="boolean" keyPath="localizeTitle" value="YES"/>
-                                            </userDefinedRuntimeAttributes>
-                                            <connections>
-                                                <action selector="newCollectionFolder:" target="-1" id="1155"/>
-                                            </connections>
-                                        </menuItem>
-                                        <menuItem title="New Smart Collection…" tag="104" hidden="YES" keyEquivalent="n" id="983">
-                                            <modifierMask key="keyEquivalentModifierMask" option="YES" command="YES"/>
-                                            <userDefinedRuntimeAttributes>
-                                                <userDefinedRuntimeAttribute type="boolean" keyPath="localizeTitle" value="YES"/>
-                                            </userDefinedRuntimeAttributes>
-                                            <connections>
-                                                <action selector="newSmartCollection:" target="-1" id="1156"/>
-                                            </connections>
-                                        </menuItem>
-                                        <menuItem title="Edit Smart Collection" tag="105" hidden="YES" id="982">
-                                            <modifierMask key="keyEquivalentModifierMask"/>
-                                            <userDefinedRuntimeAttributes>
-                                                <userDefinedRuntimeAttribute type="boolean" keyPath="localizeTitle" value="YES"/>
-                                            </userDefinedRuntimeAttributes>
-                                            <connections>
-                                                <action selector="editSmartCollection:" target="-1" id="1157"/>
-                                            </connections>
-                                        </menuItem>
                                         <menuItem title="Close Window" keyEquivalent="w" id="995">
                                             <userDefinedRuntimeAttributes>
                                                 <userDefinedRuntimeAttribute type="boolean" keyPath="localizeTitle" value="YES"/>

@@ -28,21 +28,6 @@ import Foundation
 
 extension NSDocumentController {
     
-    var currentGameDocument: OEGameDocument? {
-        
-        if let document = currentDocument as? OEGameDocument {
-            return document
-        }
-        
-        for document in NSApplication.shared.orderedDocuments {
-            if let document = document as? OEGameDocument {
-                return document
-            }
-        }
-        
-        return nil
-    }
-    
     @objc(openGameDocumentWithGame:display:fullScreen:completionHandler:)
     func openGameDocument(with game: OEDBGame, display displayDocument: Bool, fullScreen: Bool, completionHandler: @escaping (OEGameDocument?, Error?) -> Void) {
         fatalError("Method must be implemented by a subclass.")

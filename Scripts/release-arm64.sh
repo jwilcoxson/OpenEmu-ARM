@@ -59,8 +59,8 @@ cat > "$work/core-runner.entitlements" <<PLIST
 <key>com.apple.security.cs.allow-jit</key><true/>
 </dict></plist>
 PLIST
-# Re-sign inside out so each signature seals its already signed contents. Sparkle's helpers keep
-# their own entitlements; get-task-allow is removed everywhere (notarization rejects it).
+# Re-sign inside out so each signature seals its already signed contents. Each keeps
+# its own entitlements; get-task-allow is removed everywhere (notarization rejects it).
 sign() {
     local target=$1 ents=$work/current.entitlements
     if codesign -d --entitlements - --xml "$target" > "$ents" 2>/dev/null && [[ -s $ents ]]; then

@@ -24,7 +24,6 @@
 
 import Foundation
 import OpenEmuKit
-import Sparkle.SUStandardVersionComparator
 import OSLog
 
 final class CoreUpdater: NSObject {
@@ -112,7 +111,7 @@ final class CoreUpdater: NSObject {
                        let url = URL(string: fileURL),
                        let version = enclosure.attribute(forName: "sparkle:version")?.stringValue,
                        let minOSVersion = item.elements(forName: "sparkle:minimumSystemVersion").first?.stringValue,
-                       SUStandardVersionComparator.default.compareVersion(version, toVersion: plugin.version) == .orderedDescending
+                       version.compare(plugin.version, options: .numeric) == .orderedDescending
                     {
                         let item = CoreAppcastItem(url: url, version: version, minOSVersion: minOSVersion)
                         if item.isSupported {
@@ -388,7 +387,7 @@ struct CoreAppcastItem {
     }
     
     var isSupported: Bool {
-        return SUStandardVersionComparator.default.compareVersion(minimumSystemVersion, toVersion: Self.osVersionString) != .orderedDescending
+        return minimumSystemVersion.compare(Self.osVersionString, options: .numeric) != .orderedDescending
     }
     
     private static let osVersionString: String = {

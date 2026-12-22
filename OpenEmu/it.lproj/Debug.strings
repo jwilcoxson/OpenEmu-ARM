@@ -13,8 +13,6 @@
 
 "Reset main window size" = "Reimposta dimensioni finestra principale";
 
-"Show game titles instead of rom names" = "Mostra titoli dei giochi al posto dei nomi delle ROM";
-
 "Manually choose system on import" = "Scegli manualmente un sistema quando importi un gioco";
 
 "Show autosave states in save state category" = "Mostra i salvataggi emulazione automatici nella cat. Salvataggi";  // shortening of "categoria" to make the line fit
@@ -44,8 +42,6 @@
 "Controls Setup" = "Opzioni pannello controlli";
 
 "Select first field after setting the last" = "Seleziona il primo campo dopo aver impostato l'ultimo";
-
-"Draw button mask above image" = "Mostra la maschera dei pulsanti sull'immagine";
 
 "Log HID Events" = "Attiva log eventi HID";
 
@@ -87,13 +83,7 @@
 
 "Threshold for analog controls bound to buttons:" = "Sensibilità pulsanti\nassociati a controlli analogici:";
 
-"Range: %@ to %@" = "Intervallo valido: %@ ÷ %@";  // Range indicator tooltip for numeric text boxes in the Debug Preferences
-
-"Default Value: %@" = "Valore predefinito: %@";  // Default value tooltip format in the Debug Preferences
-
 "Checked" = "selezionato";  // Default value tooltip for checkboxes: checked default
-
-"Unchecked" = "deselezionato";  // Default value tooltip for checkboxes: unchecked default
 
 "Shaders" = "Shader";
 

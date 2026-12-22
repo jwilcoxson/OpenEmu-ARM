@@ -28,8 +28,6 @@
 // Prefix header for all source files of the 'OpenEmu' target in the 'OpenEmu' project
 //
 
-#define OECoreDataMainThreadAssertion() NSAssert([NSThread isMainThread], @"Only call on main thread!")
-
 #pragma mark Debug Logging
 
 #ifdef DEBUG_PRINT

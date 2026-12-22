@@ -13,8 +13,6 @@
 
 "Reset main window size" = "重置主窗口大小";
 
-"Show game titles instead of rom names" = "显示游戏标题而不是 ROM 名";
-
 "Manually choose system on import" = "导入时手动选择系统";
 
 "Show autosave states in save state category" = "在保存状态分类中显示自动保存状态";
@@ -44,8 +42,6 @@
 "Controls Setup" = "控制键设置";
 
 "Select first field after setting the last" = "设置完最后一项后选择第一项";
-
-"Draw button mask above image" = "在图像上绘制按钮蒙版";
 
 "Log HID Events" = "记录 HID 事件";
 
@@ -87,13 +83,7 @@
 
 "Threshold for analog controls bound to buttons:" = "模拟控件绑定到按钮的阈值：";
 
-"Range: %@ to %@" = "范围：%@ 到 %@";  // Range indicator tooltip for numeric text boxes in the Debug Preferences
-
-"Default Value: %@" = "默认值：%@";  // Default value tooltip format in the Debug Preferences
-
 "Checked" = "已勾选";  // Default value tooltip for checkboxes: checked default
-
-"Unchecked" = "未勾选";  // Default value tooltip for checkboxes: unchecked default
 
 "Shaders" = "着色器";
 

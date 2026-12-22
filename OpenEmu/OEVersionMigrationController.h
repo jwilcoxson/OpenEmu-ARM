@@ -25,7 +25,6 @@
  */
 
 @import Cocoa;
-@import Sparkle.SUVersionComparisonProtocol;
 
 #define OEVersionMigrationErrorDomain @"OEVersionMigrationErrorDomain"
 #define OEVersionMigrationFailureErrorsKey @"OEVersionMigrationFailureErrorsKey"
@@ -38,8 +37,6 @@
     BOOL                     isFirstRun;
     BOOL                     isRunning;
 }
-
-@property(weak) id<SUVersionComparison> versionComparator;
 
 @property(class, readonly) OEVersionMigrationController *defaultMigrationController;
 

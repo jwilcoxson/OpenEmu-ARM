@@ -60,8 +60,6 @@
 
 "Reset main window size" = "إعادة تعيين حجم النافذة الرئيسية";
 
-"Show game titles instead of rom names" = "أظهر اسم اللعبة بدل اسم الـROM";
-
 "Manually choose system on import" = "اختيار النظام يدويًا عند الاستيراد";
 
 "Show autosave states in save state category" = "إظهار حالات الحفظ التلقائي في قسم حالات الحفظ";
@@ -91,8 +89,6 @@
 "Controls Setup" = "تهيئة التحكم";
 
 "Select first field after setting the last" = "Select first field after setting the last";//TODO
-
-"Draw button mask above image" = "Draw button mask above image";//TODO
 
 "Log HID Events" = "Log HID Events";//TODO
 
@@ -134,13 +130,7 @@
 
 "Threshold for analog controls bound to buttons:" = "Threshold for analog controls\nbound to buttons:";//TODO
 
-"Range: %@ to %@" = "Range: %@ to %@";//TODO  // Range indicator tooltip for numeric text boxes in the Debug Preferences
-
-"Default Value: %@" = "القيمة الافتراضية: %@";  // Default value tooltip format in the Debug Preferences
-
 "Checked" = "محدد";  // Default value tooltip for checkboxes: checked default
-
-"Unchecked" = "غير محدد";  // Default value tooltip for checkboxes: unchecked default
 
 "Shaders" = "Shaders";//TODO
 

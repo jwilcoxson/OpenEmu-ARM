@@ -13,8 +13,6 @@
 
 "Add" = "Добавить";
 
-"Add a Wiimote…" = "Добавить Wiimote…";
-
 "Add Cheat…" = "Добавить Чит-код…";
 
 "Add Cheat" = "Добавить Чит-код";
@@ -26,8 +24,6 @@
 "Add to Library…" = "Добавить в библиотеку…";
 
 "All Games" = "Все игры";
-
-"All Homebrew" = "Все Homebrew";
 
 "Already in library:" = "Уже в библиотеке:";
 
@@ -61,10 +57,6 @@
 
 "Auto Save State" = "Автоматическое сохранение состояния";
 
-"Bluetooth must be enabled to pair a Wii controller." = "Bluetooth должен быть включен для создания пары с контроллером Wii.";
-
-"Bluetooth Not Enabled" = "Bluetooth не включен";
-
 "Cancel Cover Art Download" = "Отменить загрузку обложки";
 
 "Cancel" = "Отменить";
@@ -92,8 +84,6 @@
 "Configure Shader…" = "Настроить шейдер…";
 
 "Console" = "Консоль";
-
-"Consoles" = "Консоли";
 
 "Consolidate Files…" = "Консолидировать файлы…";
 
@@ -127,8 +117,6 @@
 
 "Could not move library data!" = "Не удалось переместить данные из библиотеки!";
 
-"Couldn't load %@ plugin" = "Не удалось загрузить плагин: %@";
-
 "Create a personal game selection. To add to a collection, select a game from your console library and drag it to ’%@’ in the sidebar." = "Создайте свой набор игр. Чтобы добавить игры в коллекцию, выберите игру из вашей библиотеки консолей и перетащите ’%@’ на левую панель.";
 
 "Create Library…" = "Создать библиотеку…";
@@ -150,8 +138,6 @@
 "Delete Save States" = "Удалить сохраненные состояния";
 
 "Delete Save" = "Удалить сохранение";
-
-"Delete Saves" = "Удалить сохранения";
 
 "Delete Screenshot" = "Удалить снимок экрана";
 
@@ -231,8 +217,6 @@
 
 "Homebrew Games" = "Homebrew-игры";
 
-"If there is a red button on the back battery cover, press it.\nIf not, hold down buttons ①+②." = "Если есть красная кнопка на задней крышке аккумулятора, нажмите ее.\nЕсли ее нет, зажмите кнопки ①+②.";
-
 "If you change the core you current progress will be lost and save states will not work anymore." = "Если вы измените ядро, то ваш текущий прогресс будет потерян и сохраненные состояния не будут работать.";
 
 "In order to emulate some systems, BIOS files are needed due to increasing complexity of the hardware and software of modern gaming consoles. Please read our %@ for more information." = "Для того, чтобы эмулировать некоторые системы, необходимы файлы BIOS в связи с увеличением сложности аппаратных средств и программного обеспечения современных игровых консолей. Для получения дополнительной информации, прочтите %@.";
@@ -265,15 +249,9 @@
 
 "Low Controller Battery" = "Низкий уровень заряда батареи контроллера";
 
-"Make sure your internet connection is active and download a suitable core." = "Убедитесь что вам доступно соединение с интернетом и скачайте необходимое ядро.";
-
-"Make your Wiimote discoverable" = "Убедитесь, что Wiimote доступен";
-
 "Missing Core" = "Ядро не найдено";
 
 "Missing referenced file:" = "Отсутствует файл по ссылке:";
-
-"Move to Trash" = "Переместить в корзину";
 
 "Moving Library…" = "Перемещение библиотеки…";
 
@@ -286,10 +264,6 @@
 "New Collection from Selection" = "Новая коллекция из выбранного";
 
 "New Collection" = "Новая коллекция";
-
-"New Folder" = "Новая папка";
-
-"New Smart Collection" = "Новая смарт-коллекция";
 
 "No available controllers" = "Нет доступных контроллеров";
 
@@ -313,15 +287,7 @@
 
 "OK" = "ОК";
 
-"Only files in the OpenEmu Library folder will be moved to the Trash." = "Только файлы из папки библиотеки OpenEmu будут перемещены в корзину.";
-
-"Open Collection" = "Открыть коллекцию";
-
-"Open Library" = "Открыть библиотеку";
-
 "OpenEmu could not find a Core to launch the game" = "OpenEmu не может найти подходящее ядро для запуска игры";
-
-"OpenEmu includes a save state feature that allows you to continue playing exactly where you left off." = "OpenEmu включает в себя возможность сохранения игр, благодаря которой вы можете продолжать играть именно там, где вы остановились";
 
 "OpenEmu needs a library to continue. You may choose an existing OpenEmu library or create a new one" = "OpenEmu необходима библиотека для продолжения. Вы можете выбрать существующую библиотеку OpenEmu или создать новую";
 
@@ -338,10 +304,6 @@
 "Play" = "Играть";
 
 "Play Game" = "Запустить игру";
-
-"Play Games (Caution)" = "Запустить игры (Внимание)";
-
-"Play Save Games" = "Запустить сохранение";
 
 "Play Save State" = "Запустить сохраненное состояние";
 
@@ -405,8 +367,6 @@
 
 "Scanner Paused" = "Сканер приостановлен";
 
-"Scanning Directory" = "Сканируется директория";
-
 "Screenshots" = "Снимки экрана";
 
 "Search" = "Поиск";
@@ -442,8 +402,6 @@
 "Some migrations failed to complete properly" = "Не удалось применить некоторые миграции";
 
 "Special thanks to everyone that made\nOpenEmu possible. To find out more\nabout our contributors, emulator cores,\ndocumentation, licenses and to issue\nbugs please visit us on our GitHub." = "Большое спасибо всем, кто сделал\nOpenEmu возможным. Чтобы узнать больше\nо наших контрибьюторах, ядрах эмуляции,\nдокументации, лицензиях, и для сообщений\nоб ошибках, посетите наш GitHub.";
-
-"Start Scanning" = "Начать сканирование";
 
 "Quit Game" = "Выйти из игры";
 
@@ -491,15 +449,11 @@
 
 "Toggle Fullscreen" = "Полный экран";
 
-"Trash downloaded Files" = "Переместить в корзину скаченные файлы";
-
 "Unexpected error:" = "Неожиданная ошибка:";
 
 "Unmute Audio" = "Включить звук";
 
 "Update" = "Обновить";
-
-"Updating Library" = "Обновление библиотеки";
 
 "User guide on BIOS files" = "Руководство пользователя по файлам BIOS";
 
@@ -516,8 +470,6 @@
 "Won't be able to recognize it as special save state…" = "Невозможно распознать в качестве сохраненного состояния…";
 
 "Would you like to continue your last game?" = "Вы хотите продолжить последнюю запущенную игру?";
-
-"Would you like to save your game before you quit?" = "Вы хотите сохранить игру перед выходом?";
 
 "Yes" = "Да";
 
@@ -583,8 +535,6 @@
 
 "Last Played" = "Последний запуск";
 
-"Save Games" = "Сохранения";
-
 "Play Count" = "Количество запусков";
 
 "Play Time" = "Время игры";
@@ -608,20 +558,6 @@
 "Increase Grid Size" = "Увеличить размер сетки";
 
 "The emulator could not load ROM." = "Эмулятор не может загрузить ROM.";
-
-"To assign a new key or button to %@, press this button, then press the desired key or button on your keyboard or gamepad." = "Чтобы назначить новую кнопку для %@, нажмите эту кнопку, затем нажмите нужную кнопку на вашей клавиатуре или геймпаде."; // Controls preferences, accessibility help
-
-"Changed button for %1$@ to %2$@." = "Кнопка для %1$@ изменена на %2$@."; // Controls preferences, accessibility notification (“Changed button for Up to W.”)
-
-"Not assigned" = "Не назначено"; // Controls preferences, accessibility title (key is not mapped, “empty”)
-
-"OpenEmu could not download required data from the internet" = "OpenEmu не может скачать необходимые данные из интернета";  // Setup Assistant
-
-"An error occurred while preparing the setup assistant. (%@) Make sure you are connected to the internet and try again." = "При подготовке ассистента настройки произошла ошибка. (%@) Убедитесь, что вы подключены к интернету, и попробуйте ещё раз.";  // Setup Assistant
-
-"Retry" = "Повторить попытку";
-
-"Downloading core list..." = "Скачиваю список ядер...";
 
 "The %@ core has quit unexpectedly" = "Ядро %@ неожиданно завершилось";
 
@@ -650,10 +586,6 @@
 "Paste parameters" = "Вставить параметры"; // undo action: Paste parameter values
 
 "Parameters" = "Параметры"; // Window title: Shader parameters customisation window
-
-"New Shader Preset" = "Новый Пресет Шейдеров"; // Window title: Used to specify the name of a new shader preset
-
-"Rename Shader Preset" = "Переименовать Пресет Шейдеров"; // Window title: Used to rename an existing shader preset
 
 "A name is required." = "Необходимо указать название."; // warning: Displayed when user enters a zero-length shader preset name
 

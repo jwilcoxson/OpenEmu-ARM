@@ -41,6 +41,9 @@ not be sold or used commercially, so OpenEmu ARM is free and non-commercial. The
 source for every release, including the pinned core revisions and the patches
 in `Scripts/`, is in this repository.
 
+Archive import uses prebuilt XADMaster and UniversalDetector frameworks (LGPL-2.1).
+Their source is pinned in `Vendor/`, which is not part of the build.
+
 Building for Apple silicon
 --------------------------
 

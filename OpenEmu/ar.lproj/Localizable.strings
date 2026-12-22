@@ -60,8 +60,6 @@
 
 "Add" = "أضف";
 
-"Add a Wiimote…" = "أضف Wiimote…";
-
 "Add Cheat…" = "إضافة شفرات غش…";
 
 "Add Cheat" = "أضف الغش";
@@ -73,8 +71,6 @@
 "Add to Library…" = "أضف إلى مكتبة…";
 
 "All Games" = "جميع الألعاب";
-
-"All Homebrew" = "جميع الـ Homebrew";
 
 "Already in library:" = "موجودة بالفعل في المكتبة:";
 
@@ -108,10 +104,6 @@
 
 "Auto Save State" = "حفظ حالة تلقائي";
 
-"Bluetooth must be enabled to pair a Wii controller." = "يجب تمكين بلوتوث لإقران وحدة تحكم Wii.";
-
-"Bluetooth Not Enabled" = "البلوتوث غير مفعل";
-
 "Cancel Cover Art Download" = "ألغي تنزيل الغلاف";
 
 "Cancel" = "إلغاء";
@@ -139,8 +131,6 @@
 "Configure Shader…" = "اضبط مرشِح الفيديو…";
 
 "Console" = "جهاز ألعاب";
-
-"Consoles" = "أجهزة اللعب";
 
 "Consolidate Files…" = "توطيد الملفات…";
 
@@ -174,8 +164,6 @@
 
 "Could not move library data!" = "تعذر نقل بيانات المكتبة!";
 
-"Couldn't load %@ plugin" = "تعذر تحميل إضافة %@";
-
 "Create a personal game selection. To add to a collection, select a game from your console library and drag it to ’%@’ in the sidebar." = "قم بإنشاء مجموعة ألعابك الشخصية المختارة. للإضافة إلى المجموعة ، حدد لعبة من مكتبة جهاز ألعاب واسحبها إلى ’%@’ في الشريط الجانبي.";
 
 "Create Library…" = "إنشاء مكتبة…";
@@ -197,8 +185,6 @@
 "Delete Save States" = "حذف حالات الحفظ";
 
 "Delete Save" = "حذف الحفظ";
-
-"Delete Saves" = "حذف المحفوظات";
 
 "Delete Screenshot" = "حذف لقطة الشاشة";
 
@@ -278,8 +264,6 @@
 
 "Homebrew Games" = "ألعاب Homebrew";
 
-"If there is a red button on the back battery cover, press it.\nIf not, hold down buttons ①+②." = "إذا كان هناك زر أحمر على غطاء البطارية الخلفي ، فاضغط عليه. \n وإذا لم يكن كذلك ، اضغط مطولاً على الأزرار ① + ②.";//UNTESTED
-
 "If you change the core you current progress will be lost and save states will not work anymore." = "إذا قمت بتغيير النواة ، فسيتم فقد التقدم الحالي ولن تعمل حالات الحفظ بعد الآن.";
 
 "In order to emulate some systems, BIOS files are needed due to increasing complexity of the hardware and software of modern gaming consoles. Please read our %@ for more information." = "لمحاكاة بعض الأنظمة سنحتاج إلى ملفات الـBIOS، نظرًا لزيادة تعقيد برمجيات و عتاد أجهزة الألعاب الحديثة. \tالرجاء قراءة %@ الخاص بنا لمزيدٍ من المعلومات .";
@@ -312,15 +296,9 @@
 
 "Low Controller Battery" = "بطارية وحدة التحكم منخفضة";
 
-"Make sure your internet connection is active and download a suitable core." = "تأكد من أن اتصالك بالإنترنت نشط وقم بتنزيل نواة مناسبة.";
-
-"Make your Wiimote discoverable" = "اجعل Wiimote الخاص بك قابلاً للاكتشاف";
-
 "Missing Core" = "نواة مفقودة";
 
 "Missing referenced file:" = "ملف مرجعي مفقود:";//UNTESTED
-
-"Move to Trash" = "انقل إلى سلة المهملات";
 
 "Moving Library…" = "نقل المكتبة…";
 
@@ -333,10 +311,6 @@
 "New Collection from Selection" = "مجموعة جديدة من التحديد";
 
 "New Collection" = "مجموعة جديدة";
-
-"New Folder" = "مجلد جديد";
-
-"New Smart Collection" = "مجموعة ذكية جديدة";
 
 "No available controllers" = "لايوجد وحدات تحكم متوفرة";
 
@@ -360,15 +334,7 @@
 
 "OK" = "حسنًا";
 
-"Only files in the OpenEmu Library folder will be moved to the Trash." = "الملفات الموجودة في مكتبة OpenEmu فقط هي ما سيتم نقلها إالى سلة المهملات.";
-
-"Open Collection" = "افتح مجموعة";
-
-"Open Library" = "افتح مكتبة";
-
 "OpenEmu could not find a Core to launch the game" = "OpenEmu لم يجد نواة لتشغيل اللعبة";
-
-"OpenEmu includes a save state feature that allows you to continue playing exactly where you left off." = "لدى OpenEmu ميزة حفظ الحالة التي تسمح لك بمواصلة اللعب من حيث توقفت بالضبط.";
 
 "OpenEmu needs a library to continue. You may choose an existing OpenEmu library or create a new one" = "يحتاج OpenEmu إلى مكتبة للمتابعة. يمكنك اختيار مكتبة OpenEmu موجودة بالفعل أو إنشاء مكتبة جديدة";
 
@@ -385,10 +351,6 @@
 "Play" = "لعب";
 
 "Play Game" = "لعب اللعبة";
-
-"Play Games (Caution)" = "لعب الألعاب (تنبيه)";
-
-"Play Save Games" = "العب حفظ الألعاب";
 
 "Play Save State" = "تشغيل حالة حفظ";
 
@@ -452,8 +414,6 @@
 
 "Scanner Paused" = "الماسح متوقف مؤقتًا";
 
-"Scanning Directory" = "مجلد المسح";
-
 "Screenshots" = "لقطات الشاشة";
 
 "Search" = "بحث";
@@ -487,8 +447,6 @@
 "Some migrations failed to complete properly" = "لم تكتمل بعض عمليات الترحيل بشكل صحيح";
 
 "Special thanks to everyone that made\nOpenEmu possible. To find out more\nabout our contributors, emulator cores,\ndocumentation, licenses and to issue\nbugs please visit us on our GitHub." = "شكر خاص لكل من جعل من OpenEmu ممكنًا.\n لمزيدٍ من المعلومات عن المساهمين، وأنوية المحاكاة، والتراخيص، \n وللإبلاغ عن الأخطاء تفضل بزيارتنا على موقع GitHub";
-
-"Start Scanning" = "بدأ المسح";
 
 "Quit Game" = "الخروج من اللعبة";
 
@@ -536,15 +494,11 @@
 
 "Toggle Fullscreen" = "التبديل إلى وضع ملء الشاشة";
 
-"Trash downloaded Files" = "الملفات التي تم تنزيلها من المهملات";
-
 "Unexpected error:" = "خطأ غير متوقع:";
 
 "Unmute Audio" = "إلغاء كتم الصوت";
 
 "Update" = "تحديث";
-
-"Updating Library" = "تحديث المكتبة";
 
 "User guide on BIOS files" = "دليل المستخدم لملفات الـBIOS";
 
@@ -561,8 +515,6 @@
 "Won't be able to recognize it as special save state…" = "لن تكون قادرًا على التعرف عليها كحالة حفظ خاصة…";
 
 "Would you like to continue your last game?" = "هل تريد الاستمرار من حيث توقفت؟";
-
-"Would you like to save your game before you quit?" = "هل تريد حفظ اللعبة قبل المغادرة؟";
 
 "Yes" = "نعم";
 
@@ -628,8 +580,6 @@
 
 "Last Played" = "آخر مرة لُعبت";
 
-"Save Games" = "حفظ الألعاب";
-
 "Play Count" = "مرات اللعب";
 
 "Play Time" = "وقت اللعب";
@@ -653,20 +603,6 @@
 "Increase Grid Size" = "زيادة حجم الشبكة";//UNTESTED
 
 "The emulator could not load ROM." = "تعذر على المحاكي تحميل ملف الـROM";//UNTESTED
-
-"To assign a new key or button to %@, press this button, then press the desired key or button on your keyboard or gamepad." = "لِتَعْيينِ مُفْتاحٍ أو زِرٍ جديدٍ لـ%@، اضْغَطْ عَلَى هَذَا الزِر، ثُمَ اضْغَطْ عَلَى المُفْتَاحِ أوِ الزِرِ المَرْغوبِ في وِحْدَةِ التَحَكُمِ أو لَوْحةِ المَفَاتِيحِ خَاصَتُكْ. "; // Controls preferences, accessibility help
-
-"Changed button for %1$@ to %2$@." = "لِتَغْيير زِرِ الـ%1$@ لـ%2$@."; // Controls preferences, accessibility notification (“Changed button for Up to W.”)
-
-"Not assigned" = "لَمْ يَتِمْ تَعْيينُه"; // Controls preferences, accessibility title (key is not mapped, “empty”)
-
-"OpenEmu could not download required data from the internet" = "تعذر على OpenEmu تحميل البيانات المطلوبة من الإنترنت";//UNTESTED  // Setup Assistant
-
-"An error occurred while preparing the setup assistant. (%@) Make sure you are connected to the internet and try again." = "حدث خطأ أثناء القيام بتحضير مساعد التنصيب. (%@) تأكد من كونك متصلًا بالشبكة ثم حاول مجددًا";//TODO  // Setup Assistant
-
-"Retry" = "أعد المحاولة";
-
-"Downloading core list..." = "Downloading core list…";//TODO
 
 "The %@ core has quit unexpectedly" = "توقفت نواة %@ عن العمل بشكلٍ مُفاجئ";//UNTESTED
 

@@ -45,8 +45,6 @@
 
 "2" = "2";
 
-"2/6 Mode" = "Mode 2/6";
-
 "3" = "3";
 
 "4" = "4";
@@ -69,27 +67,13 @@
 
 "B" = "B";
 
-"Bottom Left Action" = "Action inf. gauche";
-
-"Bottom Right Action" = "Action inf. droite";
-
 "Button 1" = "Bouton 1";
 
 "Button 1/Start" = "Bouton 1/Start";
 
 "Button 2" = "Bouton 2";
 
-"Button 3" = "Bouton 3";
-
-"Button 4" = "Bouton 4";
-
-"Button 5" = "Bouton 5";
-
-"Button 6" = "Bouton 6";
-
 "C" = "C";
-
-"Change Disk Side" = "Changer face disque";
 
 "Clear" = "Clear";
 
@@ -104,12 +88,6 @@
 "Enter" = "Enter";
 
 "Fire" = "Feu";
-
-"Fire 1" = "Feu 1";
-
-"Fire 2" = "Feu 2";
-
-"Insert Coin" = "Insérer pièce";
 
 "Jump" = "Sauter";
 
@@ -129,8 +107,6 @@
 
 "Left" = "Gauche";
 
-"Left Action" = "Action gauche";
-
 "Left Trigger" = "Gâchette gauche";
 
 "Lid" = "Ouvrir/fermer";
@@ -145,13 +121,7 @@
 
 "Option" = "Option";
 
-"Option 1" = "Option 1";
-
-"Option 2" = "Option 2";
-
 "P" = "P";
-
-"Player Start" = "Player Start";
 
 "Power" = "Power";
 
@@ -171,8 +141,6 @@
 
 "Right" = "Droite";
 
-"Right Action" = "Action droite";
-
 "Right Trigger" = "Gâchette droite";
 
 "Run" = "Run";
@@ -187,13 +155,9 @@
 
 "Start" = "Start";
 
-"Swap Joysticks" = "Échanger joysticks";
-
 "TV Black & White" = "TV noir et blanc";
 
 "TV Color" = "TV en couleurs";
-
-"Top Action" = "Action sup.";
 
 "Trigger L" = "Gâchette L";
 
@@ -203,23 +167,7 @@
 
 "X" = "X";
 
-"X1 Up" = "X1 haut";
-
-"X2 Right" = "X2 droite";
-
-"X3 Down" = "X3 bas";
-
-"X4 Left" = "X4 gauche";
-
 "Y" = "Y";
-
-"Y1 Up" = "Y1 haut";
-
-"Y2 Right" = "Y2 droite";
-
-"Y3 Down" = "Y3 bas";
-
-"Y4 Left" = "Y4 gauche";
 
 "Z" = "Z";
 

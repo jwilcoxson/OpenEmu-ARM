@@ -40,8 +40,6 @@ script_cores=(PPSSPP PCSXReARMed ARMSX2 Mesen Mupen64PlusNext Dolphin Flycast me
 systems=("Atari 2600" "NES" "SuperNES" "GameBoy" "GameBoy Advance" "Genesis" "Sega CD" "SegaMasterSystem"
          "GameGear" "SG-1000" "PSP" "PlayStation" "PlayStation 2" "N64" "GameCube" "Wii" "Dreamcast" "NDS"
          "Xbox" "Sega 32X" "Saturn" "Virtual Boy")
-# Systems the standard scheme leaves out (they ship only with the Experimental schemes).
-extra_systems=("Dreamcast" "PlayStation 2")
 
 # Redirect legacy post-build installs away from the developer's Library.
 mkdir -p "$derived/Library/Frameworks"
@@ -49,12 +47,9 @@ DERIVED_DATA_PATH="$derived" Scripts/build-pcsx.sh --archive-only
 chd=("OE_CHD_HEADERS=\"$derived/pcsx_rearmed/deps/libchdr/include\"" "OE_CHD_LINK=\"$derived/pcsx_rearmed/libpcsx.a\" -lz")
 settings=(-configuration Release -arch arm64 ARCHS=arm64 ONLY_ACTIVE_ARCH=NO -derivedDataPath "$derived"
           MACOSX_DEPLOYMENT_TARGET=27.0 CODE_SIGN_IDENTITY=- USER_LIBRARY_DIR="$derived/Library")
+# Start from an empty bundle: Xcode leaves behind files the project no longer copies in.
+rm -rf "$app"
 xcodebuild -workspace OpenEmu.xcworkspace -scheme "$scheme" "${settings[@]}" "${chd[@]}"
-system_targets=()
-for system in "${extra_systems[@]}"; do system_targets+=(-target "$system"); done
-xcodebuild -project OpenEmu/OpenEmu.xcodeproj "${system_targets[@]}" "${chd[@]}" -configuration Release ARCHS=arm64 \
-    ONLY_ACTIVE_ARCH=NO MACOSX_DEPLOYMENT_TARGET=27.0 CODE_SIGN_IDENTITY=- \
-    SYMROOT="$derived/Build/Products" OBJROOT="$derived/Build/Intermediates.noindex"
 # SKIP_CORES=1 reuses cores already built into DerivedData (e.g. for a second scheme).
 if [[ ${SKIP_CORES:-0} != 1 ]]; then
 for entry in "${core_list[@]}"; do

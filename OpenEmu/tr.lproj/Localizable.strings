@@ -13,8 +13,6 @@
 
 "Add" = "Ekle";
 
-"Add a Wiimote…" = "Wiimote ekle…";
-
 "Add Cheat…" = "Hile ekle";
 
 "Add Cheat" = "Hile ekle";
@@ -26,8 +24,6 @@
 "Add to Library…" = "Kütüphaneye Ekle…";
 
 "All Games" = "Tüm Oyunlar";
-
-"All Homebrew" = "Tüm Homebrew";
 
 "Already in library:" = "Zaten Kütüphanede:";
 
@@ -61,10 +57,6 @@
 
 "Auto Save State" = "Otomatik durum kaydı";
 
-"Bluetooth must be enabled to pair a Wii controller." = "Wii kontrolcüsü bağlamak için bluetooth aktif olmalı.";
-
-"Bluetooth Not Enabled" = "Bluetooth Aktif değil";
-
 "Cancel Cover Art Download" = "Kapak resmi indirmesini iptal et";
 
 "Cancel" = "İptal";
@@ -92,8 +84,6 @@
 "Configure Shader…" = "Gölgeleri Ayarla…";
 
 "Console" = "Konsol";
-
-"Consoles" = "Konsollar";
 
 "Consolidate Files…" = "Dosyaları birleştirin…";
 
@@ -127,8 +117,6 @@
 
 "Could not move library data!" = "Kütüphane verisi yer değiştiremiyor";
 
-"Couldn't load %@ plugin" = "%@ plugini yüklenemiyor";
-
 "Create a personal game selection. To add to a collection, select a game from your console library and drag it to ’%@’ in the sidebar." = "Kişisel bir oyun seçimi yapın. Koleksiyone eklemek için konsol kütüphanenizden bir oyun seçin ve yan bardaki “%@” sürükleyin";
 
 "Create Library…" = "Kütüphane Yarat…";
@@ -150,8 +138,6 @@
 "Delete Save States" = "Kayıt durumunu sil";
 
 "Delete Save" = "Kaydı Sil";
-
-"Delete Saves" = "Kayıtları Sil";
 
 "Delete Screenshot" = "Ekran Görüntüsünü Sil";
 
@@ -231,8 +217,6 @@
 
 "Homebrew Games" = "Homebrew Oyunları";
 
-"If there is a red button on the back battery cover, press it.\nIf not, hold down buttons ①+②." = "Arka batarya kapağınızda kırmızı bir buton varsa ona basın.\nEğer yoksa, ①+② butonlarını basılı tutun.";
-
 "If you change the core you current progress will be lost and save states will not work anymore." = "Eğer çekirdeği değiştirirseniz şu an ki işlemleriniz kaybolur ve kayıt durumlarınız artık çalışmaz.";
 
 "In order to emulate some systems, BIOS files are needed due to increasing complexity of the hardware and software of modern gaming consoles. Please read our %@ for more information." = "Bazı sistemleri taklit etmek için, modern oyun konsollarının donanım ve yazılımının artan karmaşıklığı nedeniyle BIOS dosyalarına ihtiyaç vardır. Daha fazla bilgi için lütfen %@ sayfamızı okuyun.";
@@ -265,15 +249,9 @@
 
 "Low Controller Battery" = "Kontrolcü bataryası düşük";
 
-"Make sure your internet connection is active and download a suitable core." = "İnternet bağlantınızın aktif ve uygun çekirdekleri indirdiğinize emin olun.";
-
-"Make your Wiimote discoverable" = "Wiimote'unuzu keşfedilebilir yapın ";
-
 "Missing Core" = "Kayıp Çekirdek";
 
 "Missing referenced file:" = "Kayıp referans dosyası:";
-
-"Move to Trash" = "Çöpe at";
 
 "Moving Library…" = "Kütüphane Taşınıyor…";
 
@@ -286,10 +264,6 @@
 "New Collection from Selection" = "Seçimlerden yeni koleksiyon";
 
 "New Collection" = "Yeni koleksiyon";
-
-"New Folder" = "Yeni Klasöt";
-
-"New Smart Collection" = "Yeni Akıllı Koleksiyon";
 
 "No available controllers" = "Uygun kontrolcü yok";
 
@@ -313,15 +287,7 @@
 
 "OK" = "TMM";
 
-"Only files in the OpenEmu Library folder will be moved to the Trash." = "Sadece OpenEmu kütüphanesindeki dosyalar çöp kutusuna taşınacaktır";
-
-"Open Collection" = "Koleksiyonları Aç";
-
-"Open Library" = "Kütüphaneyi Aç";
-
 "OpenEmu could not find a Core to launch the game" = "OpenEmu oyunu başlatmak için çekirdek bulamadı";
-
-"OpenEmu includes a save state feature that allows you to continue playing exactly where you left off." = "OpenEmu oyuna tam bıraktığınız yerden devam etmenizi sağlayan kayıt durumları özelliğine sahiptir.";
 
 "OpenEmu needs a library to continue. You may choose an existing OpenEmu library or create a new one" = "OpenEmu devam etmek için kütüphaneye ihtiyaç duyuyor. Var olan bir OpenEmu kütüphanesini seçebilir ya da yeni bir tane yaratabilirsiniz";
 
@@ -338,10 +304,6 @@
 "Play" = "Oyna";
 
 "Play Game" = "Oyunu Oyna";
-
-"Play Games (Caution)" = "Oyunu Oyna (Dikkat)";
-
-"Play Save Games" = "Kayıt Oyna";
 
 "Play Save State" = "Kayıt Durumu Oyna";
 
@@ -405,8 +367,6 @@
 
 "Scanner Paused" = "Tarayıcı Durduruldu";
 
-"Scanning Directory" = "Dizin Taranıyor";
-
 "Screenshots" = "Ekran Görüntüleri";
 
 "Search" = "Ara";
@@ -442,8 +402,6 @@
 "Some migrations failed to complete properly" = "Bazı taşımalar tam olarak tamamlana";
 
 "Special thanks to everyone that made\nOpenEmu possible. To find out more\nabout our contributors, emulator cores,\ndocumentation, licenses and to issue\nbugs please visit us on our GitHub." = "OpenEmuyu mümkün kılan\nHerkese teşekkürler. Katkıda bulunanlar için\n, emulator çekirdekleri,\ndökümantasyon, lisanslar ve sorunlar\n ve hatalar için GitHub sayfamızı ziyaret.";
-
-"Start Scanning" = "Taramaya başla";
 
 "Quit Game" = "Oyundan Çık";
 
@@ -491,15 +449,11 @@
 
 "Toggle Fullscreen" = "Tam Ekran yap";
 
-"Trash downloaded Files" = "Yüklenmiş dosyaları sil";
-
 "Unexpected error:" = "Beklenmeyen hata:";
 
 "Unmute Audio" = "Sesi aç";
 
 "Update" = "Güncelle";
-
-"Updating Library" = "Kütüphane güncelleniyor";
 
 "User guide on BIOS files" = "BIOS dosyalarından kullanıcı rehberi";
 
@@ -516,8 +470,6 @@
 "Won't be able to recognize it as special save state…" = "Özel kayıt durumu hatırlanamaz…";
 
 "Would you like to continue your last game?" = "Son oyununuzdan devam etmek ister misiniz?";
-
-"Would you like to save your game before you quit?" = "Çıkmadan önce oyununuzu kaydetmek ister misiniz?";
 
 "Yes" = "Evet";
 
@@ -583,8 +535,6 @@
 
 "Last Played" = "Son Oynanan";
 
-"Save Games" = "Oyunları Kaydet";
-
 "Play Count" = "Oynama Sayısı";
 
 "Play Time" = "Oynama Süresi";
@@ -608,20 +558,6 @@
 "Increase Grid Size" = "Izgara boyutunu büyüt";
 
 "The emulator could not load ROM." = "Emülatör ROM yükleyemedi.";
-
-"To assign a new key or button to %@, press this button, then press the desired key or button on your keyboard or gamepad." = "Yeni bir tuş ya da buton atamak için %@, tuşuna basın, sonrasına atamak istediğiniz tuşa klavye ya da kontrolcü üzerinden basın."; // Controls preferences, accessibility help
-
-"Changed button for %1$@ to %2$@." = "Buton %1$@, %2$@ ile değiştirildi."; // Controls preferences, accessibility notification (“Changed button for Up to W.”)
-
-"Not assigned" = "Görevlendirilmedi"; // Controls preferences, accessibility title (key is not mapped, “empty”)
-
-"OpenEmu could not download required data from the internet" = "Gerekli datayı internetten indiremedi";  // Setup Assistant
-
-"An error occurred while preparing the setup assistant. (%@) Make sure you are connected to the internet and try again." = "Kurulum asistanı hazırlanırken bir hata meydana geldi. (%@) Lütfen internete bağlı olduğunuzdan emin olup tekrar deneyin.";  // Setup Assistant
-
-"Retry" = "Tekrar dene";
-
-"Downloading core list..." = "Çekirdek listesi indiriliyor…";
 
 "The %@ core has quit unexpectedly" = "%@ çekirdeği beklenmeyen şekilde kapatıldı";
 
@@ -650,10 +586,6 @@
 "Paste parameters" = "Parametreleri Yapıştır"; // undo action: Paste parameter values
 
 "Parameters" = "Parametreler"; // Window title: Shader parameters customisation window
-
-"New Shader Preset" = "Yeni Gölge Ön Ayarı"; // Window title: Used to specify the name of a new shader preset
-
-"Rename Shader Preset" = "Gölge ön ayarını yeniden isimlendir"; // Window title: Used to rename an existing shader preset
 
 "A name is required." = "İsim gereklidir."; // warning: Displayed when user enters a zero-length shader preset name
 
