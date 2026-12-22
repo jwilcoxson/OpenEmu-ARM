@@ -168,11 +168,24 @@ final class OEDBSaveState: OEDBItem {
                 temporaryURL = makeTempURL(i)
                 i += 1
             } while FileManager.default.fileExists(atPath: temporaryURL.path)
-            try? FileManager.default.copyItem(at: bundleURL, to: temporaryURL)
+            do {
+                try FileManager.default.copyItem(at: bundleURL, to: temporaryURL)
+            } catch {
+                DLog("SaveState \(bundleURL) could not be copied for import!")
+                DLog("\(error)")
+                return nil
+            }
             
             standardizedURL = temporaryURL.standardized
         } else {
             standardizedURL = bundleURL.standardized
+        }
+        
+        // Remove the temporary copy if the import fails; the original bundle is left alone.
+        func removeTemporaryCopy() {
+            if copyFlag {
+                try? FileManager.default.removeItem(at: standardizedURL)
+            }
         }
         
         let state = createObject(in: context)
@@ -182,12 +195,14 @@ final class OEDBSaveState: OEDBItem {
         if !state.readFromDisk() {
             DLog("SaveState \(bundleURL) seems invalid after further inspection!")
             state.delete()
+            removeTemporaryCopy()
             return nil
         }
         
         if !state.moveToDefaultLocation() {
             DLog("SaveState \(bundleURL) could not be moved!")
             state.delete()
+            removeTemporaryCopy()
             return nil
         }
         
@@ -422,7 +437,7 @@ final class OEDBSaveState: OEDBItem {
             return false
         }
         if (try? infoPlistURL.checkResourceIsReachable()) != true {
-            DLog("info.plist missing: \(dataFileURL.path)")
+            DLog("info.plist missing: \(infoPlistURL.path)")
             return false
         }
         return true
