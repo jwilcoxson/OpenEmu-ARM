@@ -25,20 +25,6 @@
 import Cocoa
 import OpenEmuSystem
 
-extension OEDBRom {
-    
-    // OEGameCollectionViewController
-    @objc(consolidateFilesWithError:)
-    func _consolidateFiles(error: NSErrorPointer) -> Bool {
-        do {
-            return try consolidateFiles()
-        } catch let err as NSError {
-            error?.pointee = err
-            return false
-        }
-    }
-}
-
 @objc
 final class OEDBRom: OEDBItem {
     
@@ -198,12 +184,6 @@ final class OEDBRom: OEDBItem {
         let predicate = NSPredicate(format: "name beginswith[c] %@", OEDBSaveState.autosaveName)
         
         return saveStates.filter { predicate.evaluate(with: $0) }.first
-    }
-    
-    var quickSaveStates: [OEDBSaveState] {
-        let predicate = NSPredicate(format: "name beginswith[c] %@", OEDBSaveState.quicksaveName)
-        
-        return saveStates.filter { predicate.evaluate(with: $0) }
     }
     
     func quickSaveState(inSlot num: Int) -> OEDBSaveState? {

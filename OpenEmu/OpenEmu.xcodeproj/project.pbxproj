@@ -7,62 +7,14 @@
 	objects = {
 
 /* Begin PBXAggregateTarget section */
-		011FD36125267910006D7C05 /* Build Experimental SystemPlugins */ = {
-			isa = PBXAggregateTarget;
-			buildConfigurationList = 011FD36225267910006D7C05 /* Build configuration list for PBXAggregateTarget "Build Experimental SystemPlugins" */;
-			buildPhases = (
-			);
-			dependencies = (
-				011FD36A25267932006D7C05 /* PBXTargetDependency */,
-				011FD36C25267956006D7C05 /* PBXTargetDependency */,
-			);
-			name = "Build Experimental SystemPlugins";
-			productName = "Build Experimental SystemPlugins";
-		};
-		01607FC525388361006FCBC8 /* Build & Copy Experimental SystemPlugins */ = {
-			isa = PBXAggregateTarget;
-			buildConfigurationList = 01607FD825388361006FCBC8 /* Build configuration list for PBXAggregateTarget "Build & Copy Experimental SystemPlugins" */;
-			buildPhases = (
-				01607FCC25388361006FCBC8 /* CopyFiles */,
-				01607FD725388361006FCBC8 /* Update Info.plist File Types */,
-			);
-			dependencies = (
-				01607FC625388361006FCBC8 /* PBXTargetDependency */,
-				01607FC825388361006FCBC8 /* PBXTargetDependency */,
-				01607FCA25388361006FCBC8 /* PBXTargetDependency */,
-			);
-			name = "Build & Copy Experimental SystemPlugins";
-			productName = "Build SystemPlugins";
-		};
-		37C802FF101564A300356EF3 /* Build & Copy OpenEmuBase */ = {
-			isa = PBXAggregateTarget;
-			buildConfigurationList = 37C80315101564C000356EF3 /* Build configuration list for PBXAggregateTarget "Build & Copy OpenEmuBase" */;
-			buildPhases = (
-				37C80308101564B000356EF3 /* ShellScript */,
-			);
-			dependencies = (
-			);
-			name = "Build & Copy OpenEmuBase";
-			productName = "Build & Copy OpenEmuBase";
-		};
-		82C9C96F0F080C7F0071460B /* Distribution */ = {
-			isa = PBXAggregateTarget;
-			buildConfigurationList = 82C9C97C0F080C810071460B /* Build configuration list for PBXAggregateTarget "Distribution" */;
-			buildPhases = (
-				82CAFBAA0FEDAA1C00CCDC7E /* CopyFiles */,
-			);
-			dependencies = (
-				82C9C97E0F080C920071460B /* PBXTargetDependency */,
-			);
-			name = Distribution;
-			productName = Disribution;
-		};
 		83F37141140BB166005A7353 /* Build SystemPlugins */ = {
 			isa = PBXAggregateTarget;
 			buildConfigurationList = 83F37144140BB166005A7353 /* Build configuration list for PBXAggregateTarget "Build SystemPlugins" */;
 			buildPhases = (
 			);
 			dependencies = (
+				011FD36A25267932006D7C05 /* PBXTargetDependency */,
+				011FD36C25267956006D7C05 /* PBXTargetDependency */,
 				87F077B023B68C64001FFC9B /* PBXTargetDependency */,
 				873A363E1FE233BA0004D81D /* PBXTargetDependency */,
 				87BD9E1D1C2A661A006722DF /* PBXTargetDependency */,
@@ -85,31 +37,14 @@
 			name = "Build SystemPlugins";
 			productName = "Build SystemPlugins";
 		};
-		94EBBCD7183F422500743756 /* Build & Copy Experimental & Alpha SystemPlugins */ = {
-			isa = PBXAggregateTarget;
-			buildConfigurationList = 94EBBCF4183F422500743756 /* Build configuration list for PBXAggregateTarget "Build & Copy Experimental & Alpha SystemPlugins" */;
-			buildPhases = (
-				94EBBCFB183F42CE00743756 /* CopyFiles */,
-				0121480E2537D541007F3C84 /* Update Info.plist File Types */,
-			);
-			dependencies = (
-				012148262537D7FD007F3C84 /* PBXTargetDependency */,
-				01853AC523C0FB5F00619549 /* PBXTargetDependency */,
-				011FD37A252679CB006D7C05 /* PBXTargetDependency */,
-			);
-			name = "Build & Copy Experimental & Alpha SystemPlugins";
-			productName = "Build SystemPlugins";
-		};
 /* End PBXAggregateTarget section */
 
 /* Begin PBXBuildFile section */
 		010EDCA31CE628490020417C /* LibraryController.xib in Resources */ = {isa = PBXBuildFile; fileRef = 010EDCA21CE628490020417C /* LibraryController.xib */; };
 		012148082537C6D6007F3C84 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 012148072537C6D6007F3C84 /* main.swift */; };
 		012FE6591CE51D4100716960 /* LibraryToolbarDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 012FE6581CE51D4100716960 /* LibraryToolbarDelegate.swift */; };
-		015BFEB725266DFC0025139F /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 015BFEB625266DFC0025139F /* main.swift */; };
 		016F9D2624DC88F6001DD1D2 /* OpenEmuSystem.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C6D120C417112E1300E868A8 /* OpenEmuSystem.framework */; };
 		0519A89F25AA4CD800D71C21 /* ShaderControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0519A89E25AA4CD800D71C21 /* ShaderControl.swift */; };
-		052B92D4226EE66C00701431 /* libc++.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 052B92D2226EE5FA00701431 /* libc++.tbd */; };
 		052EA5BC2357941100DEC2A3 /* NSBitmapImageRep+OEAdditions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 052EA5BB2357941100DEC2A3 /* NSBitmapImageRep+OEAdditions.swift */; };
 		0544B68323D1355500F63D61 /* LibraryController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0544B68223D1355400F63D61 /* LibraryController.swift */; };
 		0547FD9A24E77695005C1FFC /* OpenEmuKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0533EA5C24CDF9070095146E /* OpenEmuKit.framework */; };
@@ -120,7 +55,6 @@
 		0557CB1B22A781B60037175F /* OEShadersModel+OpenEmu.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0557CB1A22A781B60037175F /* OEShadersModel+OpenEmu.swift */; };
 		0571307F259A8859001CB13A /* AppMover.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0571307E259A8859001CB13A /* AppMover.swift */; };
 		0572A40E2877F92300AC32F8 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0572A4082877F5F400AC32F8 /* main.swift */; };
-		058B557D27AF240A00EE0E47 /* OrderedCollections in Frameworks */ = {isa = PBXBuildFile; productRef = 058B557C27AF240A00EE0E47 /* OrderedCollections */; };
 		05A002D423DE1006007F0DB7 /* UserDefaults+OEAdditions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05A002D323DE1006007F0DB7 /* UserDefaults+OEAdditions.swift */; };
 		05B753A023330EB60063BD73 /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 05B753A123330EB60063BD73 /* Main.storyboard */; };
 		05D828D324E9849200BB975E /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 05D828D224E9849200BB975E /* main.swift */; };
@@ -136,16 +70,13 @@
 		14F6A926168180D00071386D /* GameWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14F6A925168180CF0071386D /* GameWindowController.swift */; };
 		1BFC26D0116C1CA300B95689 /* OpenEmuHelperApp in Resources */ = {isa = PBXBuildFile; fileRef = 1BEF2A9411682A530090F72B /* OpenEmuHelperApp */; };
 		1E2F3DBB10DEAB4C0019AA84 /* OEVersionMigrationController.m in Sources */ = {isa = PBXBuildFile; fileRef = 1E2F3DBA10DEAB4C0019AA84 /* OEVersionMigrationController.m */; };
-		3887A8051024D2BC000FC4CF /* GenerateThumbnailForURL.m in Sources */ = {isa = PBXBuildFile; fileRef = 3887A8021024D2BC000FC4CF /* GenerateThumbnailForURL.m */; };
-		3887A8061024D2BC000FC4CF /* GeneratePreviewForURL.m in Sources */ = {isa = PBXBuildFile; fileRef = 3887A8031024D2BC000FC4CF /* GeneratePreviewForURL.m */; };
-		3887A8071024D2BC000FC4CF /* main.c in Sources */ = {isa = PBXBuildFile; fileRef = 3887A8041024D2BC000FC4CF /* main.c */; };
 		3DB744AB1BD8BA9E00C23E74 /* OpenEmuSystem.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C6D120C417112E1300E868A8 /* OpenEmuSystem.framework */; };
 		3DB744BD1BD8BAB200C23E74 /* OEPS2SystemController.m in Sources */ = {isa = PBXBuildFile; fileRef = 3DB744781BD8B95300C23E74 /* OEPS2SystemController.m */; };
 		3DB744BF1BD8BAB200C23E74 /* OEPS2SystemResponder.m in Sources */ = {isa = PBXBuildFile; fileRef = 3DB7447A1BD8B95300C23E74 /* OEPS2SystemResponder.m */; };
 		3DB744C51BD8BACD00C23E74 /* Controller-Mappings.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3DB744831BD8B9DE00C23E74 /* Controller-Mappings.plist */; };
 		3DB744C61BD8BACD00C23E74 /* Controller-Preferences.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3DB744841BD8B9DE00C23E74 /* Controller-Preferences.plist */; };
 		3DB744C71BD8BACD00C23E74 /* Keyboard-Mappings.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3DB744851BD8B9DE00C23E74 /* Keyboard-Mappings.plist */; };
-		3DB744CE1BD8BB0B00C23E74 /* PlayStation 2.oesystemplugin in CopyFiles */ = {isa = PBXBuildFile; fileRef = 3DB744BA1BD8BA9E00C23E74 /* PlayStation 2.oesystemplugin */; };
+		3DB744CE1BD8BB0B00C23E74 /* PlayStation 2.oesystemplugin in Copy System Plugins to App Plugins */ = {isa = PBXBuildFile; fileRef = 3DB744BA1BD8BA9E00C23E74 /* PlayStation 2.oesystemplugin */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		53439A9A13B92C97005C0CC8 /* OEDBAllGamesCollection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53439A9313B92C97005C0CC8 /* OEDBAllGamesCollection.swift */; };
 		556CEBF01BCE173B00F00EAA /* Graphics.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 556CEBEF1BCE173B00F00EAA /* Graphics.xcassets */; };
 		873A36421FE233E00004D81D /* Saturn.oesystemplugin in Copy System Plugins to App Plugins */ = {isa = PBXBuildFile; fileRef = 94A224D31707556D00098DA0 /* Saturn.oesystemplugin */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
@@ -177,7 +108,6 @@
 		5A575DFD1E92D23600491B0D /* Cheats.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A575DFC1E92D23600491B0D /* Cheats.swift */; };
 		5A79F7951C15F542003124D5 /* PreferencesWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A79F7941C15F542003124D5 /* PreferencesWindowController.swift */; };
 		5A9606D21C0A5A570089B494 /* NSManagedObjectContext+LibraryDatabase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A9606D11C0A5A570089B494 /* NSManagedObjectContext+LibraryDatabase.swift */; };
-		5A9606D41C0A63740089B494 /* NSMutableDictionary+Pop.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A9606D31C0A63740089B494 /* NSMutableDictionary+Pop.swift */; };
 		5A9606D61C0A7C9D0089B494 /* NSWindow+FullScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A9606D51C0A7C9D0089B494 /* NSWindow+FullScreen.swift */; };
 		5A9606DC1C0A84BC0089B494 /* LibraryToolbar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A9606DB1C0A84BC0089B494 /* LibraryToolbar.swift */; };
 		5A9606E41C0BA85F0089B494 /* NSURL+LibraryAdditions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A9606E31C0BA85F0089B494 /* NSURL+LibraryAdditions.swift */; };
@@ -185,7 +115,6 @@
 		5AC349311D89E4EB0089B26F /* NSDocumentController+Additions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AC349301D89E4EB0089B26F /* NSDocumentController+Additions.swift */; };
 		5AC349331D89EB7B0089B26F /* GameIntegralScalingDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AC349321D89EB7B0089B26F /* GameIntegralScalingDelegate.swift */; };
 		8227756B1489471A00B19E27 /* OEGGSystemResponder.m in Sources */ = {isa = PBXBuildFile; fileRef = 8227755C1489471A00B19E27 /* OEGGSystemResponder.m */; };
-		82DD29DB12369F1100B58A8F /* KeyboardUsages.plist in Resources */ = {isa = PBXBuildFile; fileRef = 82DD29DA12369F1100B58A8F /* KeyboardUsages.plist */; };
 		82DE4B62102655D5007184EB /* XADMaster.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 82DE4AEF1026533E007184EB /* XADMaster.framework */; };
 		82DE4B63102655DA007184EB /* UniversalDetector.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 82DE4AEE1026533E007184EB /* UniversalDetector.framework */; };
 		82DE4B7F102655FC007184EB /* XADMaster.framework in Copy Frameworks to App Frameworks */ = {isa = PBXBuildFile; fileRef = 82DE4AEF1026533E007184EB /* XADMaster.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
@@ -193,7 +122,6 @@
 		8301557B1456BF7A0093D681 /* GameViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8301557A1456BF7A0093D681 /* GameViewController.swift */; };
 		8306CD101BD3AC180025BC6C /* LibraryGamesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8306CD0E1BD3AC180025BC6C /* LibraryGamesViewController.swift */; };
 		83096F0314E98FC000F7EBC2 /* FileManager+Hashing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83096F0214E98FC000F7EBC2 /* FileManager+Hashing.swift */; };
-		8309A77F166CE52D0013AD4A /* OESaveStateQLPlugin.qlgenerator in Copy SaveState QL Generator */ = {isa = PBXBuildFile; fileRef = 3887A7F61024D1F9000FC4CF /* OESaveStateQLPlugin.qlgenerator */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		8314A98C155410EF00DF13B5 /* OEDBItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8314A98B155410EF00DF13B5 /* OEDBItem.swift */; };
 		83199722142741790068C865 /* ROMImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83199721142741790068C865 /* ROMImporter.swift */; };
 		832AB28C18649B550022DFB0 /* 1.0 Beta 4 to 1.0.xcmappingmodel in Sources */ = {isa = PBXBuildFile; fileRef = 832AB28B18649B550022DFB0 /* 1.0 Beta 4 to 1.0.xcmappingmodel */; };
@@ -228,21 +156,18 @@
 		87DF05271BCE302F0060E2C2 /* Keyboard-Mappings.plist in Resources */ = {isa = PBXBuildFile; fileRef = 87DF05131BCE302F0060E2C2 /* Keyboard-Mappings.plist */; };
 		87DF05281BCE302F0060E2C2 /* OEDCSystemController.m in Sources */ = {isa = PBXBuildFile; fileRef = 87DF05151BCE302F0060E2C2 /* OEDCSystemController.m */; };
 		87DF05291BCE302F0060E2C2 /* OEDCSystemResponder.m in Sources */ = {isa = PBXBuildFile; fileRef = 87DF05171BCE302F0060E2C2 /* OEDCSystemResponder.m */; };
-		87DF05411BCE3CEA0060E2C2 /* Dreamcast.oesystemplugin in CopyFiles */ = {isa = PBXBuildFile; fileRef = 87DF04FE1BCE2D100060E2C2 /* Dreamcast.oesystemplugin */; };
+		87DF05411BCE3CEA0060E2C2 /* Dreamcast.oesystemplugin in Copy System Plugins to App Plugins */ = {isa = PBXBuildFile; fileRef = 87DF04FE1BCE2D100060E2C2 /* Dreamcast.oesystemplugin */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		87F077B423B68D02001FFC9B /* GameCube.oesystemplugin in Copy System Plugins to App Plugins */ = {isa = PBXBuildFile; fileRef = 94CEB26D17A84809005A2107 /* GameCube.oesystemplugin */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 		8F057160254E7EA5003B36FD /* MainMenu.strings in Resources */ = {isa = PBXBuildFile; fileRef = 8F057162254E7EA5003B36FD /* MainMenu.strings */; };
 		8F071F391C25534E007B76DA /* Preferences.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8F071F381C25534E007B76DA /* Preferences.xib */; };
 		8F071F3B1C255362007B76DA /* Credits.rtf in Resources */ = {isa = PBXBuildFile; fileRef = 8F071F3A1C255362007B76DA /* Credits.rtf */; };
 		8F0C1C252A09E01A00343B6C /* BundleResourcesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F0C1C242A09E01A00343B6C /* BundleResourcesTests.swift */; };
-		8F2543FA2714C274003FC137 /* Finite in Frameworks */ = {isa = PBXBuildFile; productRef = 8F2543F92714C274003FC137 /* Finite */; };
 		8F3062DB251A897F00BDFF1F /* OESearchField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F3062DA251A897E00BDFF1F /* OESearchField.swift */; };
 		8F3A184E2860B5D9008A7AC9 /* OELibraryDatabase+Moving.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F3A184D2860B5D9008A7AC9 /* OELibraryDatabase+Moving.swift */; };
 		8F4198B025B68B7500A7F0BE /* OELibraryDatabase+Maintenance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F4198AF25B68B7500A7F0BE /* OELibraryDatabase+Maintenance.swift */; };
 		8F419A0325B6C7AE00A7F0BE /* OEAppearance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F419A0225B6C7AE00A7F0BE /* OEAppearance.swift */; };
-		8F44DEB526DFD07200893A18 /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = 8F44DEB426DFD07200893A18 /* Sparkle */; };
 		8F49E25A2A1A9A6500365A9B /* ImportFailureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F49E2592A1A9A6500365A9B /* ImportFailureTests.swift */; };
 		8F4AEAC1273594E6005C6246 /* OpenVGDB.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F4AEAC0273594E6005C6246 /* OpenVGDB.swift */; };
-		8F4BDF7B1CE4AB25007DCB86 /* libz.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 8F4BDF7A1CE4AB25007DCB86 /* libz.tbd */; };
 		8F4BDF7D1CE4AB34007DCB86 /* libsqlite3.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 8F4BDF7C1CE4AB34007DCB86 /* libsqlite3.tbd */; };
 		8F4BDF801CE4ACC6007DCB86 /* libz.tbd in Frameworks */ = {isa = PBXBuildFile; fileRef = 8F4BDF7A1CE4AB25007DCB86 /* libz.tbd */; };
 		8F580207283AFE5E0021465F /* ArchiveHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F580206283AFE5E0021465F /* ArchiveHelper.swift */; };
@@ -252,8 +177,6 @@
 		8F93FDDA27374F2000B59F3E /* GameInfoHelperTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F93FDD927374F2000B59F3E /* GameInfoHelperTests.swift */; };
 		8F93FDE02737506900B59F3E /* ROMImporterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F93FDDF2737506900B59F3E /* ROMImporterTests.swift */; };
 		8F9410C0273A0167004C47CC /* CoreUpdater.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8375E14E1477FC0D0018DA1F /* CoreUpdater.swift */; };
-		8F94DEC1250EC701003A1F33 /* ThumbnailProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F94DEC0250EC701003A1F33 /* ThumbnailProvider.swift */; };
-		8F94DED4250ED838003A1F33 /* PreviewViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F94DED3250ED838003A1F33 /* PreviewViewController.swift */; };
 		8FA87C5A2725F25500B65986 /* SQLiteDatabase.swift in Sources */ = {isa = PBXBuildFile; fileRef = 836BC9561853815A00B6AF26 /* SQLiteDatabase.swift */; };
 		8FAD320225B31FB100323020 /* URL+OEAdditions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FAD320125B31FB000323020 /* URL+OEAdditions.swift */; };
 		8FB8A29526E296BD00F2B626 /* SidebarItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8306CD1F1BD3AC3D0025BC6C /* SidebarItem.swift */; };
@@ -386,13 +309,6 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		011FD35F2526785D006D7C05 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 2A37F4A9FDCFA73011CA2CEA /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 83F37141140BB166005A7353;
-			remoteInfo = "Build SystemPlugins";
-		};
 		011FD36925267932006D7C05 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 2A37F4A9FDCFA73011CA2CEA /* Project object */;
@@ -407,61 +323,12 @@
 			remoteGlobalIDString = 87DF04FD1BCE2D100060E2C2;
 			remoteInfo = Dreamcast;
 		};
-		011FD379252679CB006D7C05 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 2A37F4A9FDCFA73011CA2CEA /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 011FD36125267910006D7C05;
-			remoteInfo = "Build Experimental SystemPlugins";
-		};
-		011FD37B252679E9006D7C05 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 2A37F4A9FDCFA73011CA2CEA /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 011FD36125267910006D7C05;
-			remoteInfo = "Build Experimental SystemPlugins";
-		};
 		012148232537D7F2007F3C84 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 2A37F4A9FDCFA73011CA2CEA /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 012148042537C6D6007F3C84;
 			remoteInfo = OESystemPluginPostInstall;
-		};
-		012148252537D7FD007F3C84 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 2A37F4A9FDCFA73011CA2CEA /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 012148042537C6D6007F3C84;
-			remoteInfo = OESystemPluginPostInstall;
-		};
-		01607FC725388361006FCBC8 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 2A37F4A9FDCFA73011CA2CEA /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 012148042537C6D6007F3C84;
-			remoteInfo = OESystemPluginPostInstall;
-		};
-		01607FC925388361006FCBC8 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 2A37F4A9FDCFA73011CA2CEA /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 8D15AC270486D014006FF6A4;
-			remoteInfo = OpenEmu;
-		};
-		01607FCB25388361006FCBC8 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 2A37F4A9FDCFA73011CA2CEA /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 011FD36125267910006D7C05;
-			remoteInfo = "Build Experimental SystemPlugins";
-		};
-		01853AC423C0FB5F00619549 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 2A37F4A9FDCFA73011CA2CEA /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 8D15AC270486D014006FF6A4;
-			remoteInfo = OpenEmu;
 		};
 		0547FE1D24E86D9F005C1FFC /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -504,20 +371,6 @@
 			proxyType = 1;
 			remoteGlobalIDString = C671180E136368330034379A;
 			remoteInfo = SegaMasterSystem;
-		};
-		82C9C97D0F080C920071460B /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 2A37F4A9FDCFA73011CA2CEA /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 8D15AC270486D014006FF6A4;
-			remoteInfo = OpenEmu;
-		};
-		8309A780166CE6360013AD4A /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 2A37F4A9FDCFA73011CA2CEA /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 3887A7F51024D1F9000FC4CF;
-			remoteInfo = OESaveStateQLPlugin;
 		};
 		83F37148140BB177005A7353 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -603,20 +456,6 @@
 			remoteGlobalIDString = 94CEB26C17A84809005A2107;
 			remoteInfo = GameCube;
 		};
-		8F94DEC4250EC701003A1F33 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 2A37F4A9FDCFA73011CA2CEA /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 8F94DEB9250EC701003A1F33;
-			remoteInfo = OpenEmuQLThumbnail;
-		};
-		8F94DEDA250ED838003A1F33 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 2A37F4A9FDCFA73011CA2CEA /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 8F94DECE250ED838003A1F33;
-			remoteInfo = OpenEmuQLPreview;
-		};
 		94454F2D178B49E4006C057B /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 2A37F4A9FDCFA73011CA2CEA /* Project object */;
@@ -648,24 +487,6 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
-		015BFEB225266DFC0025139F /* CopyFiles */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = /usr/share/man/man1/;
-			dstSubfolderSpec = 0;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 1;
-		};
-		01607FCC25388361006FCBC8 /* CopyFiles */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = OpenEmu.app/Contents/PlugIns/Systems;
-			dstSubfolderSpec = 16;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		0547FDDB24E8614C005C1FFC /* Copy Auxilliary Executables */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
@@ -704,42 +525,14 @@
 			name = "Copy Frameworks to App Frameworks";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		82CAFBAA0FEDAA1C00CCDC7E /* CopyFiles */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "";
-			dstSubfolderSpec = 16;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		8309A77E166CE51E0013AD4A /* Copy SaveState QL Generator */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = Contents/Library/QuickLook;
-			dstSubfolderSpec = 1;
-			files = (
-				8309A77F166CE52D0013AD4A /* OESaveStateQLPlugin.qlgenerator in Copy SaveState QL Generator */,
-			);
-			name = "Copy SaveState QL Generator";
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		8F94DEC7250EC701003A1F33 /* Embed Foundation Extensions */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "";
-			dstSubfolderSpec = 13;
-			files = (
-			);
-			name = "Embed Foundation Extensions";
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		948E540C1571D739002D26E0 /* Copy System Plugins to App Plugins */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
 			dstPath = Systems;
 			dstSubfolderSpec = 13;
 			files = (
+				3DB744CE1BD8BB0B00C23E74 /* PlayStation 2.oesystemplugin in Copy System Plugins to App Plugins */,
+				87DF05411BCE3CEA0060E2C2 /* Dreamcast.oesystemplugin in Copy System Plugins to App Plugins */,
 				87F077B423B68D02001FFC9B /* GameCube.oesystemplugin in Copy System Plugins to App Plugins */,
 				873A36421FE233E00004D81D /* Saturn.oesystemplugin in Copy System Plugins to App Plugins */,
 				87BD9E301C2A675A006722DF /* PlayStation.oesystemplugin in Copy System Plugins to App Plugins */,
@@ -762,17 +555,6 @@
 			name = "Copy System Plugins to App Plugins";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		94EBBCFB183F42CE00743756 /* CopyFiles */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = OpenEmu.app/Contents/PlugIns/Systems;
-			dstSubfolderSpec = 16;
-			files = (
-				3DB744CE1BD8BB0B00C23E74 /* PlayStation 2.oesystemplugin in CopyFiles */,
-				87DF05411BCE3CEA0060E2C2 /* Dreamcast.oesystemplugin in CopyFiles */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
@@ -780,7 +562,6 @@
 		012148052537C6D6007F3C84 /* OESystemPluginPostInstall */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = OESystemPluginPostInstall; sourceTree = BUILT_PRODUCTS_DIR; };
 		012148072537C6D6007F3C84 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
 		012FE6581CE51D4100716960 /* LibraryToolbarDelegate.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LibraryToolbarDelegate.swift; sourceTree = "<group>"; };
-		015BFEB425266DFC0025139F /* OEControlLabelsGenerator */ = {isa = PBXFileReference; explicitFileType = "compiled.mach-o.executable"; includeInIndex = 0; path = OEControlLabelsGenerator; sourceTree = BUILT_PRODUCTS_DIR; };
 		015BFEB625266DFC0025139F /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
 		0162C81A1AFACDE0003536F4 /* it */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = it; path = it.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		0162C81B1AFACDE1003536F4 /* it */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = it; path = it.lproj/Localizable.strings; sourceTree = "<group>"; };
@@ -788,7 +569,6 @@
 		01B035531C090E9900BA80E2 /* ru */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		01B035541C090E9900BA80E2 /* ru */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/Localizable.strings; sourceTree = "<group>"; };
 		01B035551C090E9A00BA80E2 /* ru */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = ru; path = ru.lproj/ControlLabels.strings; sourceTree = "<group>"; };
-		01D6F3D125269F1400E8404B /* AppKit+ApplePrivate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "AppKit+ApplePrivate.h"; sourceTree = "<group>"; };
 		0519A89E25AA4CD800D71C21 /* ShaderControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShaderControl.swift; sourceTree = "<group>"; };
 		052B92D2226EE5FA00701431 /* libc++.tbd */ = {isa = PBXFileReference; lastKnownFileType = "sourcecode.text-based-dylib-definition"; name = "libc++.tbd"; path = "usr/lib/libc++.tbd"; sourceTree = SDKROOT; };
 		052EA5BB2357941100DEC2A3 /* NSBitmapImageRep+OEAdditions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "NSBitmapImageRep+OEAdditions.swift"; sourceTree = "<group>"; };
@@ -832,7 +612,6 @@
 		1E2F3DB910DEAB4C0019AA84 /* OEVersionMigrationController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OEVersionMigrationController.h; sourceTree = "<group>"; };
 		1E2F3DBA10DEAB4C0019AA84 /* OEVersionMigrationController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OEVersionMigrationController.m; sourceTree = "<group>"; };
 		32DBCF750370BD2300C91783 /* OpenEmu_Prefix.pch */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OpenEmu_Prefix.pch; sourceTree = "<group>"; };
-		3887A7F61024D1F9000FC4CF /* OESaveStateQLPlugin.qlgenerator */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OESaveStateQLPlugin.qlgenerator; sourceTree = BUILT_PRODUCTS_DIR; };
 		3887A8021024D2BC000FC4CF /* GenerateThumbnailForURL.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GenerateThumbnailForURL.m; sourceTree = "<group>"; };
 		3887A8031024D2BC000FC4CF /* GeneratePreviewForURL.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GeneratePreviewForURL.m; sourceTree = "<group>"; };
 		3887A8041024D2BC000FC4CF /* main.c */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.c; path = main.c; sourceTree = "<group>"; };
@@ -899,7 +678,6 @@
 		5A575DFC1E92D23600491B0D /* Cheats.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Cheats.swift; sourceTree = "<group>"; };
 		5A79F7941C15F542003124D5 /* PreferencesWindowController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PreferencesWindowController.swift; sourceTree = "<group>"; };
 		5A9606D11C0A5A570089B494 /* NSManagedObjectContext+LibraryDatabase.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "NSManagedObjectContext+LibraryDatabase.swift"; sourceTree = "<group>"; };
-		5A9606D31C0A63740089B494 /* NSMutableDictionary+Pop.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "NSMutableDictionary+Pop.swift"; sourceTree = "<group>"; };
 		5A9606D51C0A7C9D0089B494 /* NSWindow+FullScreen.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "NSWindow+FullScreen.swift"; sourceTree = "<group>"; };
 		5A9606DB1C0A84BC0089B494 /* LibraryToolbar.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LibraryToolbar.swift; sourceTree = "<group>"; };
 		5A9606E31C0BA85F0089B494 /* NSURL+LibraryAdditions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "NSURL+LibraryAdditions.swift"; sourceTree = "<group>"; };
@@ -925,7 +703,6 @@
 		82BBE7BB21D961A1006CD402 /* zh-Hant */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/InfoPlist.strings"; sourceTree = "<group>"; };
 		82BBE7BC21D961A2006CD402 /* zh-Hant */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/Localizable.strings"; sourceTree = "<group>"; };
 		82BBE7BD21D961A2006CD402 /* zh-Hant */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = "zh-Hant"; path = "zh-Hant.lproj/ControlLabels.strings"; sourceTree = "<group>"; };
-		82DD29DA12369F1100B58A8F /* KeyboardUsages.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = KeyboardUsages.plist; sourceTree = "<group>"; };
 		82DE4AEE1026533E007184EB /* UniversalDetector.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = UniversalDetector.framework; sourceTree = "<group>"; };
 		82DE4AEF1026533E007184EB /* XADMaster.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = XADMaster.framework; sourceTree = "<group>"; };
 		8301557A1456BF7A0093D681 /* GameViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GameViewController.swift; sourceTree = "<group>"; };
@@ -966,7 +743,6 @@
 		83B04E3E1968610F00CB985E /* en */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		83B04E401968610F00CB985E /* en */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; xcLanguageSpecificationIdentifier = xcode.lang.simpleColoring; };
 		83BC345D1516455F00F05A2B /* OEAlert+Additions.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "OEAlert+Additions.swift"; sourceTree = "<group>"; };
-		83C68ECF14483579000F720A /* OEAlert.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OEAlert.h; sourceTree = "<group>"; };
 		83C68ED014483579000F720A /* OEAlert.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OEAlert.swift; sourceTree = "<group>"; };
 		83C6C1DA190536CC00DD7B13 /* OEDBImageMigrationPolicy.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OEDBImageMigrationPolicy.h; sourceTree = "<group>"; };
 		83C6C1DB190536CC00DD7B13 /* OEDBImageMigrationPolicy.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OEDBImageMigrationPolicy.m; sourceTree = "<group>"; };
@@ -1020,11 +796,9 @@
 		8F93FDD827374F1F00B59F3E /* OpenEmuTests-Bridging-Header.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "OpenEmuTests-Bridging-Header.h"; sourceTree = "<group>"; };
 		8F93FDD927374F2000B59F3E /* GameInfoHelperTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameInfoHelperTests.swift; sourceTree = "<group>"; };
 		8F93FDDF2737506900B59F3E /* ROMImporterTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ROMImporterTests.swift; sourceTree = "<group>"; };
-		8F94DEBA250EC701003A1F33 /* OpenEmuQLThumbnail.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = OpenEmuQLThumbnail.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		8F94DEC0250EC701003A1F33 /* ThumbnailProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ThumbnailProvider.swift; sourceTree = "<group>"; };
 		8F94DEC2250EC701003A1F33 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		8F94DEC3250EC701003A1F33 /* OpenEmuQLThumbnail.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = OpenEmuQLThumbnail.entitlements; sourceTree = "<group>"; };
-		8F94DECF250ED838003A1F33 /* OpenEmuQLPreview.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = OpenEmuQLPreview.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		8F94DED3250ED838003A1F33 /* PreviewViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PreviewViewController.swift; sourceTree = "<group>"; };
 		8F94DED8250ED838003A1F33 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		8F94DED9250ED838003A1F33 /* OpenEmuQLPreview.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = OpenEmuQLPreview.entitlements; sourceTree = "<group>"; };
@@ -1153,7 +927,6 @@
 		94D7E8E115073E3800FBDD85 /* OENDSSystemResponder.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OENDSSystemResponder.m; sourceTree = "<group>"; };
 		94D7E8E215073E3800FBDD85 /* OENDSSystemResponderClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OENDSSystemResponderClient.h; sourceTree = "<group>"; };
 		94E6C303166DB15900082F27 /* Controller-Mappings.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Controller-Mappings.plist"; sourceTree = "<group>"; };
-		C60CDDD611780DF100EB472F /* OpenGL Format Table.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = "OpenGL Format Table.txt"; sourceTree = "<group>"; };
 		C6252DAA14E752E300350A13 /* Controller-Preferences.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Controller-Preferences.plist"; sourceTree = "<group>"; };
 		C6252DB114E7566600350A13 /* Controller-Preferences.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Controller-Preferences.plist"; sourceTree = "<group>"; };
 		C6252DB314E7572C00350A13 /* Controller-Preferences.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Controller-Preferences.plist"; sourceTree = "<group>"; };
@@ -1229,13 +1002,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		015BFEB125266DFC0025139F /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		0547FE1124E86D9F005C1FFC /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -1270,13 +1036,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		3887A7F41024D1F9000FC4CF /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		3DB744A91BD8BA9E00C23E74 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -1306,31 +1065,12 @@
 			buildActionMask = 2147483647;
 			files = (
 				05F5BAED228662D3004D713C /* OpenEmuShaders.framework in Frameworks */,
-				052B92D4226EE66C00701431 /* libc++.tbd in Frameworks */,
-				058B557D27AF240A00EE0E47 /* OrderedCollections in Frameworks */,
 				8F4BDF7D1CE4AB34007DCB86 /* libsqlite3.tbd in Frameworks */,
 				C6D120C517112E1300E868A8 /* OpenEmuBase.framework in Frameworks */,
 				C6D120C617112E1300E868A8 /* OpenEmuSystem.framework in Frameworks */,
-				8F4BDF7B1CE4AB25007DCB86 /* libz.tbd in Frameworks */,
-				8F44DEB526DFD07200893A18 /* Sparkle in Frameworks */,
-				8F2543FA2714C274003FC137 /* Finite in Frameworks */,
 				0547FD9C24E7769E005C1FFC /* OpenEmuKit.framework in Frameworks */,
 				82DE4B63102655DA007184EB /* UniversalDetector.framework in Frameworks */,
 				82DE4B62102655D5007184EB /* XADMaster.framework in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		8F94DEB7250EC701003A1F33 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		8F94DECC250ED838003A1F33 /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1495,7 +1235,6 @@
 			children = (
 				94AE2C0F17B07D450018DFBB /* cheats-database.xml */,
 				8F071F3A1C255362007B76DA /* Credits.rtf */,
-				C60CDDD611780DF100EB472F /* OpenGL Format Table.txt */,
 				83338C2117A281C7007E32E9 /* secret.mp3 */,
 			);
 			path = "Other Assets";
@@ -1622,7 +1361,6 @@
 			isa = PBXGroup;
 			children = (
 				8D15AC370486D014006FF6A4 /* OpenEmu.app */,
-				3887A7F61024D1F9000FC4CF /* OESaveStateQLPlugin.qlgenerator */,
 				1BEF2A9411682A530090F72B /* OpenEmuHelperApp */,
 				C671180F136368330034379A /* SegaMasterSystem.oesystemplugin */,
 				C64BB08D136478E600C1AB23 /* NES.oesystemplugin */,
@@ -1645,11 +1383,8 @@
 				87DF04FE1BCE2D100060E2C2 /* Dreamcast.oesystemplugin */,
 				3DB744BA1BD8BA9E00C23E74 /* PlayStation 2.oesystemplugin */,
 				0547FE1424E86D9F005C1FFC /* broker.xpc */,
-				015BFEB425266DFC0025139F /* OEControlLabelsGenerator */,
 				05DB72A12532681B0098459D /* OpenEmuTests.xctest */,
 				012148052537C6D6007F3C84 /* OESystemPluginPostInstall */,
-				8F94DEBA250EC701003A1F33 /* OpenEmuQLThumbnail.appex */,
-				8F94DECF250ED838003A1F33 /* OpenEmuQLPreview.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -1681,7 +1416,6 @@
 		1BEF34741168F8640090F72B /* PLists */ = {
 			isa = PBXGroup;
 			children = (
-				82DD29DA12369F1100B58A8F /* KeyboardUsages.plist */,
 				825CC280148C13750063A9B5 /* OpenEmu-Info.plist */,
 				C6F696BF1648F64B00B243DB /* Controller-Database.plist */,
 			);
@@ -1700,9 +1434,7 @@
 				C67DBF4217DBE859006AF087 /* NSDocument+OEAdditions.m */,
 				5AC349301D89E4EB0089B26F /* NSDocumentController+Additions.swift */,
 				83096F0214E98FC000F7EBC2 /* FileManager+Hashing.swift */,
-				01D6F3D125269F1400E8404B /* AppKit+ApplePrivate.h */,
 				5A9606D11C0A5A570089B494 /* NSManagedObjectContext+LibraryDatabase.swift */,
-				5A9606D31C0A63740089B494 /* NSMutableDictionary+Pop.swift */,
 				5A9606E31C0BA85F0089B494 /* NSURL+LibraryAdditions.swift */,
 				5A9606D51C0A7C9D0089B494 /* NSWindow+FullScreen.swift */,
 				8FAD320125B31FB000323020 /* URL+OEAdditions.swift */,
@@ -1851,7 +1583,6 @@
 		53439A8613B92BEB005C0CC8 /* Alert */ = {
 			isa = PBXGroup;
 			children = (
-				83C68ECF14483579000F720A /* OEAlert.h */,
 				83C68ED014483579000F720A /* OEAlert.swift */,
 				83BC345D1516455F00F05A2B /* OEAlert+Additions.swift */,
 				83F4DE1214DFF9C200A82E36 /* InputLimitFormatter.swift */,
@@ -2613,16 +2344,6 @@
 		};
 /* End PBXGroup section */
 
-/* Begin PBXHeadersBuildPhase section */
-		3887AAED1024DDD6000FC4CF /* Headers */ = {
-			isa = PBXHeadersBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXHeadersBuildPhase section */
-
 /* Begin PBXNativeTarget section */
 		012148042537C6D6007F3C84 /* OESystemPluginPostInstall */ = {
 			isa = PBXNativeTarget;
@@ -2638,25 +2359,6 @@
 			name = OESystemPluginPostInstall;
 			productName = OESystemPluginPostInstall;
 			productReference = 012148052537C6D6007F3C84 /* OESystemPluginPostInstall */;
-			productType = "com.apple.product-type.tool";
-		};
-		015BFEB325266DFC0025139F /* OEControlLabelsGenerator */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 015BFEBA25266DFC0025139F /* Build configuration list for PBXNativeTarget "OEControlLabelsGenerator" */;
-			buildPhases = (
-				015BFEB025266DFC0025139F /* Sources */,
-				015BFEB125266DFC0025139F /* Frameworks */,
-				015BFEB225266DFC0025139F /* CopyFiles */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-				011FD3602526785D006D7C05 /* PBXTargetDependency */,
-				011FD37C252679E9006D7C05 /* PBXTargetDependency */,
-			);
-			name = OEControlLabelsGenerator;
-			productName = ControlLabelsStringsExtractor;
-			productReference = 015BFEB425266DFC0025139F /* OEControlLabelsGenerator */;
 			productType = "com.apple.product-type.tool";
 		};
 		0547FE1324E86D9F005C1FFC /* broker */ = {
@@ -2727,24 +2429,6 @@
 			productReference = 1BEF2A9411682A530090F72B /* OpenEmuHelperApp */;
 			productType = "com.apple.product-type.tool";
 		};
-		3887A7F51024D1F9000FC4CF /* OESaveStateQLPlugin */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 3887A7FB1024D1FA000FC4CF /* Build configuration list for PBXNativeTarget "OESaveStateQLPlugin" */;
-			buildPhases = (
-				3887AAED1024DDD6000FC4CF /* Headers */,
-				3887A7F21024D1F9000FC4CF /* Resources */,
-				3887A7F31024D1F9000FC4CF /* Sources */,
-				3887A7F41024D1F9000FC4CF /* Frameworks */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			name = OESaveStateQLPlugin;
-			productName = OESaveStateQLPlugin;
-			productReference = 3887A7F61024D1F9000FC4CF /* OESaveStateQLPlugin.qlgenerator */;
-			productType = "com.apple.product-type.bundle";
-		};
 		3DB744A51BD8BA9E00C23E74 /* PlayStation 2 */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 3DB744B71BD8BA9E00C23E74 /* Build configuration list for PBXNativeTarget "PlayStation 2" */;
@@ -2805,10 +2489,8 @@
 				8D15AC330486D014006FF6A4 /* Frameworks */,
 				828ED4F00E7D98F60059F397 /* Copy Frameworks to App Frameworks */,
 				948E540C1571D739002D26E0 /* Copy System Plugins to App Plugins */,
-				8309A77E166CE51E0013AD4A /* Copy SaveState QL Generator */,
 				0547FDDB24E8614C005C1FFC /* Copy Auxilliary Executables */,
 				0547FE1F24E86D9F005C1FFC /* Embed XPC Services */,
-				8F94DEC7250EC701003A1F33 /* Embed Foundation Extensions */,
 				0121480D2537D48C007F3C84 /* Update Info.plist File Types */,
 				8FA5FB93283C5E7D00CC11A8 /* Update Info.plist Build Version */,
 			);
@@ -2816,61 +2498,19 @@
 			);
 			dependencies = (
 				012148242537D7F2007F3C84 /* PBXTargetDependency */,
-				8309A781166CE6360013AD4A /* PBXTargetDependency */,
 				3DAA589A14464890001C09A8 /* PBXTargetDependency */,
 				1B6A25021430F8FB009F1CE1 /* PBXTargetDependency */,
 				0547FE1E24E86D9F005C1FFC /* PBXTargetDependency */,
-				8F94DEC5250EC701003A1F33 /* PBXTargetDependency */,
-				8F94DEDB250ED838003A1F33 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				0E51F7AA2F00000000000001 /* UI */,
 				0E51F7AA2F00000000000002 /* Models */,
 			);
 			name = OpenEmu;
-			packageProductDependencies = (
-				8F44DEB426DFD07200893A18 /* Sparkle */,
-				8F2543F92714C274003FC137 /* Finite */,
-				058B557C27AF240A00EE0E47 /* OrderedCollections */,
-			);
 			productInstallPath = "$(HOME)/Applications";
 			productName = OpenEmu;
 			productReference = 8D15AC370486D014006FF6A4 /* OpenEmu.app */;
 			productType = "com.apple.product-type.application";
-		};
-		8F94DEB9250EC701003A1F33 /* OpenEmuQLThumbnail */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 8F94DECA250EC701003A1F33 /* Build configuration list for PBXNativeTarget "OpenEmuQLThumbnail" */;
-			buildPhases = (
-				8F94DEB6250EC701003A1F33 /* Sources */,
-				8F94DEB7250EC701003A1F33 /* Frameworks */,
-				8F94DEB8250EC701003A1F33 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			name = OpenEmuQLThumbnail;
-			productName = OpenEmuQLThumbnail;
-			productReference = 8F94DEBA250EC701003A1F33 /* OpenEmuQLThumbnail.appex */;
-			productType = "com.apple.product-type.app-extension";
-		};
-		8F94DECE250ED838003A1F33 /* OpenEmuQLPreview */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = 8F94DEDD250ED838003A1F33 /* Build configuration list for PBXNativeTarget "OpenEmuQLPreview" */;
-			buildPhases = (
-				8F94DECB250ED838003A1F33 /* Sources */,
-				8F94DECC250ED838003A1F33 /* Frameworks */,
-				8F94DECD250ED838003A1F33 /* Resources */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			name = OpenEmuQLPreview;
-			productName = OpenEmuQLPreview;
-			productReference = 8F94DECF250ED838003A1F33 /* OpenEmuQLPreview.appex */;
-			productType = "com.apple.product-type.app-extension";
 		};
 		94454EB317860E1D006C057B /* PSP */ = {
 			isa = PBXNativeTarget;
@@ -3153,13 +2793,7 @@
 				LastSwiftUpdateCheck = 1340;
 				LastUpgradeCheck = 1320;
 				TargetAttributes = {
-					011FD36125267910006D7C05 = {
-						CreatedOnToolsVersion = 11.3.1;
-					};
 					012148042537C6D6007F3C84 = {
-						CreatedOnToolsVersion = 11.3.1;
-					};
-					015BFEB325266DFC0025139F = {
 						CreatedOnToolsVersion = 11.3.1;
 					};
 					0547FE1324E86D9F005C1FFC = {
@@ -3176,12 +2810,6 @@
 					};
 					8D15AC270486D014006FF6A4 = {
 						LastSwiftMigration = 1020;
-					};
-					8F94DEB9250EC701003A1F33 = {
-						CreatedOnToolsVersion = 12.0;
-					};
-					8F94DECE250ED838003A1F33 = {
-						CreatedOnToolsVersion = 12.0;
 					};
 				};
 			};
@@ -3209,21 +2837,12 @@
 				tr,
 			);
 			mainGroup = 2A37F4AAFDCFA73011CA2CEA /* OpenEmu */;
-			packageReferences = (
-				8F44DEB326DFD07200893A18 /* XCRemoteSwiftPackageReference "Sparkle" */,
-				8F2543F82714C273003FC137 /* XCRemoteSwiftPackageReference "Finite" */,
-				058B557B27AF240A00EE0E47 /* XCRemoteSwiftPackageReference "swift-collections" */,
-				8F7C2953288A2D7C00A16C09 /* XCRemoteSwiftPackageReference "ZIPFoundation" */,
-			);
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
 				8D15AC270486D014006FF6A4 /* OpenEmu */,
 				1BEF2A9311682A530090F72B /* OpenEmuHelperApp */,
 				0547FE1324E86D9F005C1FFC /* broker */,
-				8F94DEB9250EC701003A1F33 /* OpenEmuQLThumbnail */,
-				8F94DECE250ED838003A1F33 /* OpenEmuQLPreview */,
-				3887A7F51024D1F9000FC4CF /* OESaveStateQLPlugin */,
 				94A224A21707543600098DA0 /* Atari 2600 */,
 				87DF04FD1BCE2D100060E2C2 /* Dreamcast */,
 				C6B947AE1364ECA600A425F0 /* GameBoy */,
@@ -3244,13 +2863,7 @@
 				94A22472170753E100098DA0 /* SG-1000 */,
 				C6480FC013648F670094FA33 /* SuperNES */,
 				94A224821707541E00098DA0 /* Virtual Boy */,
-				82C9C96F0F080C7F0071460B /* Distribution */,
-				37C802FF101564A300356EF3 /* Build & Copy OpenEmuBase */,
 				83F37141140BB166005A7353 /* Build SystemPlugins */,
-				011FD36125267910006D7C05 /* Build Experimental SystemPlugins */,
-				94EBBCD7183F422500743756 /* Build & Copy Experimental & Alpha SystemPlugins */,
-				01607FC525388361006FCBC8 /* Build & Copy Experimental SystemPlugins */,
-				015BFEB325266DFC0025139F /* OEControlLabelsGenerator */,
 				05DB72A02532681B0098459D /* OpenEmuTests */,
 				012148042537C6D6007F3C84 /* OESystemPluginPostInstall */,
 			);
@@ -3279,13 +2892,6 @@
 				C6252DB214E7566600350A13 /* Controller-Preferences.plist in Resources */,
 				C6AF2850164E46AC00681A06 /* Keyboard-Mappings.plist in Resources */,
 				94E6C304166DB15900082F27 /* Controller-Mappings.plist in Resources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		3887A7F21024D1F9000FC4CF /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3326,7 +2932,6 @@
 				05E4400B22991527009E6D27 /* Shaders in Resources */,
 				8FBAE60C254BA0D300446C3B /* OEControls.strings in Resources */,
 				1BFC26D0116C1CA300B95689 /* OpenEmuHelperApp in Resources */,
-				82DD29DB12369F1100B58A8F /* KeyboardUsages.plist in Resources */,
 				8F057160254E7EA5003B36FD /* MainMenu.strings in Resources */,
 				8F071F3B1C255362007B76DA /* Credits.rtf in Resources */,
 				83DEF7C1196C403400C7DF57 /* ControlLabels.strings in Resources */,
@@ -3342,20 +2947,6 @@
 				83B04E411968610F00CB985E /* InfoPlist.strings in Resources */,
 				83338C2217A281C7007E32E9 /* secret.mp3 in Resources */,
 				94AE2C1017B07D450018DFBB /* cheats-database.xml in Resources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		8F94DEB8250EC701003A1F33 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		8F94DECD250ED838003A1F33 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3543,59 +3134,6 @@
 			shellPath = /bin/sh;
 			shellScript = "\"${BUILT_PRODUCTS_DIR}/OESystemPluginPostInstall\" \"${BUILT_PRODUCTS_DIR}/OpenEmu.app\"\n";
 		};
-		0121480E2537D541007F3C84 /* Update Info.plist File Types */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"$(BUILT_PRODUCTS_DIR)/OESystemPluginPostInstall",
-				"$(BUILT_PRODUCTS_DIR)/OpenEmu.app/Contents/Info.plist",
-			);
-			name = "Update Info.plist File Types";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${BUILT_PRODUCTS_DIR}/OESystemPluginPostInstall\" \"${BUILT_PRODUCTS_DIR}/OpenEmu.app\"\n";
-		};
-		01607FD725388361006FCBC8 /* Update Info.plist File Types */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"$(BUILT_PRODUCTS_DIR)/OESystemPluginPostInstall",
-				"$(BUILT_PRODUCTS_DIR)/OpenEmu.app/Contents/Info.plist",
-			);
-			name = "Update Info.plist File Types";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${BUILT_PRODUCTS_DIR}/OESystemPluginPostInstall\" \"${BUILT_PRODUCTS_DIR}/OpenEmu.app\"\n";
-		};
-		37C80308101564B000356EF3 /* ShellScript */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputPaths = (
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "rm -rf \"$USER_LIBRARY_DIR/Frameworks/OpenEmuBase.framework\"\ncp -R \"$BUILT_PRODUCTS_DIR/OpenEmuBase.framework\" \"$USER_LIBRARY_DIR/Frameworks/OpenEmuBase.framework\"\n";
-		};
 		8FA5FB93283C5E7D00CC11A8 /* Update Info.plist Build Version */ = {
 			isa = PBXShellScriptBuildPhase;
 			alwaysOutOfDate = 1;
@@ -3624,14 +3162,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				012148082537C6D6007F3C84 /* main.swift in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		015BFEB025266DFC0025139F /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				015BFEB725266DFC0025139F /* main.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3668,16 +3198,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				0572A40E2877F92300AC32F8 /* main.swift in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		3887A7F31024D1F9000FC4CF /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				3887A8051024D2BC000FC4CF /* GenerateThumbnailForURL.m in Sources */,
-				3887A8061024D2BC000FC4CF /* GeneratePreviewForURL.m in Sources */,
-				3887A8071024D2BC000FC4CF /* main.c in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3795,23 +3315,6 @@
 				8F4AEAC1273594E6005C6246 /* OpenVGDB.swift in Sources */,
 				5A9606D61C0A7C9D0089B494 /* NSWindow+FullScreen.swift in Sources */,
 				C67DBF4317DBE859006AF087 /* NSDocument+OEAdditions.m in Sources */,
-				5A9606D41C0A63740089B494 /* NSMutableDictionary+Pop.swift in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		8F94DEB6250EC701003A1F33 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				8F94DEC1250EC701003A1F33 /* ThumbnailProvider.swift in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		8F94DECB250ED838003A1F33 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				8F94DED4250ED838003A1F33 /* PreviewViewController.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3959,11 +3462,6 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		011FD3602526785D006D7C05 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 83F37141140BB166005A7353 /* Build SystemPlugins */;
-			targetProxy = 011FD35F2526785D006D7C05 /* PBXContainerItemProxy */;
-		};
 		011FD36A25267932006D7C05 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 3DB744A51BD8BA9E00C23E74 /* PlayStation 2 */;
@@ -3974,45 +3472,10 @@
 			target = 87DF04FD1BCE2D100060E2C2 /* Dreamcast */;
 			targetProxy = 011FD36B25267956006D7C05 /* PBXContainerItemProxy */;
 		};
-		011FD37A252679CB006D7C05 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 011FD36125267910006D7C05 /* Build Experimental SystemPlugins */;
-			targetProxy = 011FD379252679CB006D7C05 /* PBXContainerItemProxy */;
-		};
-		011FD37C252679E9006D7C05 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 011FD36125267910006D7C05 /* Build Experimental SystemPlugins */;
-			targetProxy = 011FD37B252679E9006D7C05 /* PBXContainerItemProxy */;
-		};
 		012148242537D7F2007F3C84 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 012148042537C6D6007F3C84 /* OESystemPluginPostInstall */;
 			targetProxy = 012148232537D7F2007F3C84 /* PBXContainerItemProxy */;
-		};
-		012148262537D7FD007F3C84 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 012148042537C6D6007F3C84 /* OESystemPluginPostInstall */;
-			targetProxy = 012148252537D7FD007F3C84 /* PBXContainerItemProxy */;
-		};
-		01607FC625388361006FCBC8 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 012148042537C6D6007F3C84 /* OESystemPluginPostInstall */;
-			targetProxy = 01607FC725388361006FCBC8 /* PBXContainerItemProxy */;
-		};
-		01607FC825388361006FCBC8 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 8D15AC270486D014006FF6A4 /* OpenEmu */;
-			targetProxy = 01607FC925388361006FCBC8 /* PBXContainerItemProxy */;
-		};
-		01607FCA25388361006FCBC8 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 011FD36125267910006D7C05 /* Build Experimental SystemPlugins */;
-			targetProxy = 01607FCB25388361006FCBC8 /* PBXContainerItemProxy */;
-		};
-		01853AC523C0FB5F00619549 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 8D15AC270486D014006FF6A4 /* OpenEmu */;
-			targetProxy = 01853AC423C0FB5F00619549 /* PBXContainerItemProxy */;
 		};
 		0547FE1E24E86D9F005C1FFC /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -4043,16 +3506,6 @@
 			isa = PBXTargetDependency;
 			target = C671180E136368330034379A /* SegaMasterSystem */;
 			targetProxy = 8291C4DF148958F500A72540 /* PBXContainerItemProxy */;
-		};
-		82C9C97E0F080C920071460B /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 8D15AC270486D014006FF6A4 /* OpenEmu */;
-			targetProxy = 82C9C97D0F080C920071460B /* PBXContainerItemProxy */;
-		};
-		8309A781166CE6360013AD4A /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 3887A7F51024D1F9000FC4CF /* OESaveStateQLPlugin */;
-			targetProxy = 8309A780166CE6360013AD4A /* PBXContainerItemProxy */;
 		};
 		83F37149140BB177005A7353 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -4113,16 +3566,6 @@
 			isa = PBXTargetDependency;
 			target = 94CEB26C17A84809005A2107 /* GameCube */;
 			targetProxy = 87F077AF23B68C64001FFC9B /* PBXContainerItemProxy */;
-		};
-		8F94DEC5250EC701003A1F33 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 8F94DEB9250EC701003A1F33 /* OpenEmuQLThumbnail */;
-			targetProxy = 8F94DEC4250EC701003A1F33 /* PBXContainerItemProxy */;
-		};
-		8F94DEDB250ED838003A1F33 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 8F94DECE250ED838003A1F33 /* OpenEmuQLPreview */;
-			targetProxy = 8F94DEDA250ED838003A1F33 /* PBXContainerItemProxy */;
 		};
 		94454F2E178B49E4006C057B /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -4282,20 +3725,6 @@
 /* End PBXVariantGroup section */
 
 /* Begin XCBuildConfiguration section */
-		011FD36325267910006D7C05 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				PRODUCT_NAME = "$(TARGET_NAME)";
-			};
-			name = Debug;
-		};
-		011FD36425267910006D7C05 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				PRODUCT_NAME = "$(TARGET_NAME)";
-			};
-			name = Release;
-		};
 		012148092537C6D6007F3C84 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -4339,62 +3768,6 @@
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SWIFT_VERSION = 5.0;
-			};
-			name = Release;
-		};
-		015BFEB825266DFC0025139F /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
-				CLANG_CXX_LIBRARY = "libc++";
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CODE_SIGN_IDENTITY = "-";
-				CODE_SIGN_STYLE = Automatic;
-				GCC_C_LANGUAGE_STANDARD = gnu11;
-				GCC_DYNAMIC_NO_PIC = NO;
-				GCC_PREPROCESSOR_DEFINITIONS = (
-					"DEBUG=1",
-					"$(inherited)",
-				);
-				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
-				MTL_FAST_MATH = YES;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
-				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-				SWIFT_VERSION = 5.0;
-			};
-			name = Debug;
-		};
-		015BFEB925266DFC0025139F /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
-				CLANG_CXX_LIBRARY = "libc++";
-				CLANG_ENABLE_OBJC_WEAK = YES;
-				CODE_SIGN_IDENTITY = "-";
-				CODE_SIGN_STYLE = Automatic;
-				COPY_PHASE_STRIP = NO;
-				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
-				ENABLE_NS_ASSERTIONS = NO;
-				GCC_C_LANGUAGE_STANDARD = gnu11;
-				MTL_ENABLE_DEBUG_INFO = NO;
-				MTL_FAST_MATH = YES;
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_VERSION = 5.0;
-			};
-			name = Release;
-		};
-		01607FD925388361006FCBC8 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				PRODUCT_NAME = "$(TARGET_NAME)";
-			};
-			name = Debug;
-		};
-		01607FDA25388361006FCBC8 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				PRODUCT_NAME = "$(TARGET_NAME)";
 			};
 			name = Release;
 		};
@@ -4622,40 +3995,6 @@
 			};
 			name = Release;
 		};
-		37C80302101564A300356EF3 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				PRODUCT_NAME = "Build & Copy OpenEmuBase";
-			};
-			name = Debug;
-		};
-		37C80303101564A300356EF3 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				PRODUCT_NAME = "Build & Copy OpenEmuBase";
-			};
-			name = Release;
-		};
-		3887A7F81024D1FA000FC4CF /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				INFOPLIST_FILE = "OpenEmuQLGenerator/OESaveStateQLPlugin-Info.plist";
-				PRODUCT_BUNDLE_IDENTIFIER = org.openemu.savestategenerator;
-				PRODUCT_NAME = OESaveStateQLPlugin;
-				WRAPPER_EXTENSION = qlgenerator;
-			};
-			name = Debug;
-		};
-		3887A7F91024D1FA000FC4CF /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				INFOPLIST_FILE = "OpenEmuQLGenerator/OESaveStateQLPlugin-Info.plist";
-				PRODUCT_BUNDLE_IDENTIFIER = org.openemu.savestategenerator;
-				PRODUCT_NAME = OESaveStateQLPlugin;
-				WRAPPER_EXTENSION = qlgenerator;
-			};
-			name = Release;
-		};
 		3DB744B81BD8BA9E00C23E74 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -4700,24 +4039,6 @@
 			};
 			name = Release;
 		};
-		82C9C9700F080C800071460B /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				COPY_PHASE_STRIP = YES;
-				PRODUCT_NAME = Disribution;
-				VALIDATE_PRODUCT = NO;
-			};
-			name = Debug;
-		};
-		82C9C9710F080C800071460B /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				COPY_PHASE_STRIP = YES;
-				PRODUCT_NAME = Disribution;
-				VALIDATE_PRODUCT = NO;
-			};
-			name = Release;
-		};
 		83F37142140BB166005A7353 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -4753,62 +4074,6 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "org.openemu.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				WRAPPER_EXTENSION = oesystemplugin;
-			};
-			name = Release;
-		};
-		8F94DEC8250EC701003A1F33 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 8F22764629D301FC001FB9F8 /* Config.xcconfig */;
-			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = OpenEmuQLThumbnail/OpenEmuQLThumbnail.entitlements;
-				ENABLE_HARDENED_RUNTIME = YES;
-				INFOPLIST_FILE = OpenEmuQLThumbnail/Info.plist;
-				MACOSX_DEPLOYMENT_TARGET = 27.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "org.openemu.OpenEmu.$(PRODUCT_NAME:identifier)";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_VERSION = 5.0;
-			};
-			name = Debug;
-		};
-		8F94DEC9250EC701003A1F33 /* Release */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 8F22764629D301FC001FB9F8 /* Config.xcconfig */;
-			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = OpenEmuQLThumbnail/OpenEmuQLThumbnail.entitlements;
-				ENABLE_HARDENED_RUNTIME = YES;
-				INFOPLIST_FILE = OpenEmuQLThumbnail/Info.plist;
-				MACOSX_DEPLOYMENT_TARGET = 27.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "org.openemu.OpenEmu.$(PRODUCT_NAME:identifier)";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_VERSION = 5.0;
-			};
-			name = Release;
-		};
-		8F94DEDE250ED838003A1F33 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 8F22764629D301FC001FB9F8 /* Config.xcconfig */;
-			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = OpenEmuQLPreview/OpenEmuQLPreview.entitlements;
-				ENABLE_HARDENED_RUNTIME = YES;
-				INFOPLIST_FILE = OpenEmuQLPreview/Info.plist;
-				MACOSX_DEPLOYMENT_TARGET = 27.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "org.openemu.OpenEmu.$(PRODUCT_NAME:identifier)";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_VERSION = 5.0;
-			};
-			name = Debug;
-		};
-		8F94DEDF250ED838003A1F33 /* Release */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = 8F22764629D301FC001FB9F8 /* Config.xcconfig */;
-			buildSettings = {
-				CODE_SIGN_ENTITLEMENTS = OpenEmuQLPreview/OpenEmuQLPreview.entitlements;
-				ENABLE_HARDENED_RUNTIME = YES;
-				INFOPLIST_FILE = OpenEmuQLPreview/Info.plist;
-				MACOSX_DEPLOYMENT_TARGET = 27.0;
-				PRODUCT_BUNDLE_IDENTIFIER = "org.openemu.OpenEmu.$(PRODUCT_NAME:identifier)";
-				PRODUCT_NAME = "$(TARGET_NAME)";
-				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
 		};
@@ -5017,20 +4282,6 @@
 				PRODUCT_BUNDLE_IDENTIFIER = "org.openemu.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				WRAPPER_EXTENSION = oesystemplugin;
-			};
-			name = Release;
-		};
-		94EBBCF5183F422500743756 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				PRODUCT_NAME = "Build & Copy Experimental SystemPlugins";
-			};
-			name = Debug;
-		};
-		94EBBCF6183F422500743756 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				PRODUCT_NAME = "Build & Copy Experimental SystemPlugins";
 			};
 			name = Release;
 		};
@@ -5365,38 +4616,11 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		011FD36225267910006D7C05 /* Build configuration list for PBXAggregateTarget "Build Experimental SystemPlugins" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				011FD36325267910006D7C05 /* Debug */,
-				011FD36425267910006D7C05 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 		0121480B2537C6D6007F3C84 /* Build configuration list for PBXNativeTarget "OESystemPluginPostInstall" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				012148092537C6D6007F3C84 /* Debug */,
 				0121480A2537C6D6007F3C84 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		015BFEBA25266DFC0025139F /* Build configuration list for PBXNativeTarget "OEControlLabelsGenerator" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				015BFEB825266DFC0025139F /* Debug */,
-				015BFEB925266DFC0025139F /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		01607FD825388361006FCBC8 /* Build configuration list for PBXAggregateTarget "Build & Copy Experimental SystemPlugins" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				01607FD925388361006FCBC8 /* Debug */,
-				01607FDA25388361006FCBC8 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -5437,24 +4661,6 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		37C80315101564C000356EF3 /* Build configuration list for PBXAggregateTarget "Build & Copy OpenEmuBase" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				37C80302101564A300356EF3 /* Debug */,
-				37C80303101564A300356EF3 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		3887A7FB1024D1FA000FC4CF /* Build configuration list for PBXNativeTarget "OESaveStateQLPlugin" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				3887A7F81024D1FA000FC4CF /* Debug */,
-				3887A7F91024D1FA000FC4CF /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 		3DB744B71BD8BA9E00C23E74 /* Build configuration list for PBXNativeTarget "PlayStation 2" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -5473,15 +4679,6 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		82C9C97C0F080C810071460B /* Build configuration list for PBXAggregateTarget "Distribution" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				82C9C9700F080C800071460B /* Debug */,
-				82C9C9710F080C800071460B /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 		83F37144140BB166005A7353 /* Build configuration list for PBXAggregateTarget "Build SystemPlugins" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -5496,24 +4693,6 @@
 			buildConfigurations = (
 				87DF05021BCE2D100060E2C2 /* Debug */,
 				87DF05031BCE2D100060E2C2 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		8F94DECA250EC701003A1F33 /* Build configuration list for PBXNativeTarget "OpenEmuQLThumbnail" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				8F94DEC8250EC701003A1F33 /* Debug */,
-				8F94DEC9250EC701003A1F33 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
-		8F94DEDD250ED838003A1F33 /* Build configuration list for PBXNativeTarget "OpenEmuQLPreview" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				8F94DEDE250ED838003A1F33 /* Debug */,
-				8F94DEDF250ED838003A1F33 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -5608,15 +4787,6 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		94EBBCF4183F422500743756 /* Build configuration list for PBXAggregateTarget "Build & Copy Experimental & Alpha SystemPlugins" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				94EBBCF5183F422500743756 /* Debug */,
-				94EBBCF6183F422500743756 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Release;
-		};
 		C05733C708A9546B00998B17 /* Build configuration list for PBXNativeTarget "OpenEmu" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -5690,59 +4860,6 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
-
-/* Begin XCRemoteSwiftPackageReference section */
-		058B557B27AF240A00EE0E47 /* XCRemoteSwiftPackageReference "swift-collections" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/apple/swift-collections.git";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 1.0.0;
-			};
-		};
-		8F2543F82714C273003FC137 /* XCRemoteSwiftPackageReference "Finite" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/vknabel/Finite.git";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 4.0.0;
-			};
-		};
-		8F44DEB326DFD07200893A18 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/sparkle-project/Sparkle";
-			requirement = {
-				kind = upToNextMinorVersion;
-				minimumVersion = 2.5.0;
-			};
-		};
-		8F7C2953288A2D7C00A16C09 /* XCRemoteSwiftPackageReference "ZIPFoundation" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/weichsel/ZIPFoundation";
-			requirement = {
-				kind = upToNextMinorVersion;
-				minimumVersion = 0.9.0;
-			};
-		};
-/* End XCRemoteSwiftPackageReference section */
-
-/* Begin XCSwiftPackageProductDependency section */
-		058B557C27AF240A00EE0E47 /* OrderedCollections */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 058B557B27AF240A00EE0E47 /* XCRemoteSwiftPackageReference "swift-collections" */;
-			productName = OrderedCollections;
-		};
-		8F2543F92714C274003FC137 /* Finite */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 8F2543F82714C273003FC137 /* XCRemoteSwiftPackageReference "Finite" */;
-			productName = Finite;
-		};
-		8F44DEB426DFD07200893A18 /* Sparkle */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 8F44DEB326DFD07200893A18 /* XCRemoteSwiftPackageReference "Sparkle" */;
-			productName = Sparkle;
-		};
-/* End XCSwiftPackageProductDependency section */
 
 /* Begin XCVersionGroup section */
 		C68A54E41516AD3C001053F2 /* OEDatabase.xcdatamodeld */ = {

@@ -187,18 +187,6 @@ final class LibraryController: NSTabViewController, NSMenuItemValidation {
         tryForwardAction(sel: #selector(newCollection(_:)), with: sender)
     }
     
-    @IBAction func newSmartCollection(_ sender: Any?) {
-        // TODO: implement
-    }
-    
-    @IBAction func newCollectionFolder(_ sender: Any?) {
-        // TODO: implement
-    }
-    
-    @IBAction func editSmartCollection(_ sender: Any?) {
-        // TODO: implement
-    }
-    
     // MARK: - Edit Menu
     
     @IBAction func find(_ sender: Any?) {

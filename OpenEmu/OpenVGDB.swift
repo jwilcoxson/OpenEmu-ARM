@@ -167,12 +167,6 @@ final class OpenVGDB: NSObject {
         task.resume()
     }
     
-    func cancelUpdate() {
-        DLog("Cancelling OpenVGDB download.")
-        
-        downloadSession?.invalidateAndCancel()
-    }
-    
     func install(with url: URL, version versionTag: String) {
         
         DispatchQueue.main.async {

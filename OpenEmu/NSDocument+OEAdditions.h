@@ -29,17 +29,5 @@
 @interface NSDocument (OEAdditions)
 
 - (void)canCloseDocumentWithCompletionHandler:(void(^)(NSDocument *document, BOOL shouldClose))handler;
-- (void)shouldCloseWindowController:(NSWindowController *)windowController withCompletionHandler:(void(^)(NSDocument *document, BOOL shouldClose))handler;
-
-- (void)runModalSavePanelForSaveOperation:(NSSaveOperationType)saveOperation withCompletionHandler:(void(^)(NSDocument *document, BOOL didSave))handler;
-- (void)saveToURL:(NSURL *)absoluteURL ofType:(NSString *)typeName forSaveOperation:(NSSaveOperationType)saveOperation withCompletionHandler:(void(^)(NSDocument *document, BOOL didSaveSuccessfully))handler;
-- (void)autosaveDocumentWithCompletionHandler:(void(^)(NSDocument *document, BOOL didAutosaveSuccessfully))handler;
-- (void)saveDocumentWithCompletionHandler:(void(^)(NSDocument *document, BOOL didSaveSuccessfully))handler;
-- (void)duplicateWithCompletionHandler:(void(^)(NSDocument *document, BOOL didDuplicate))handler;
-
-- (void)runModalPageLayoutWithPrintInfo:(NSPrintInfo *)printInfo completionHandler:(void(^)(NSDocument *document, BOOL userAccepted))handler;
-- (void)runModalPrintOperation:(NSPrintOperation *)printOperation completionHandler:(void(^)(NSDocument *document, BOOL didPrintSuccessfully))handler;
-- (void)printDocumentWithSettings:(NSDictionary *)printSettings showPrintPanel:(BOOL)showPrintPanel completionHandler:(void(^)(NSDocument *document, BOOL didPrintSuccessfully))handler;
-- (void)presentError:(NSError *)error modalForWindow:(NSWindow *)window completionHandler:(void(^)(BOOL didRecover))handler;
 
 @end

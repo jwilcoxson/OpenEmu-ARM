@@ -42,8 +42,6 @@ final class OEDBGame: OEDBItem {
     
     static let displayGameTitleKey = "displayGameTitle"
     
-    private var romDownload: Download?
-    
     // MARK: - CoreDataProperties
     
     @NSManaged var gameDescription: String?
@@ -291,62 +289,6 @@ final class OEDBGame: OEDBItem {
         }
     }
     
-    // MARK: - ROM Downloading
-    
-    func requestROMDownload() {
-        guard romDownload == nil else { return }
-        
-        status = .downloading
-        
-        guard let rom = defaultROM,
-              let source = rom.source,
-              let url = URL(string: source)
-        else {
-            DLog("Invalid URL to download!")
-            return
-        }
-        
-        let romDownload = Download(url: url)
-        self.romDownload = romDownload
-        romDownload.completionHandler = { url, error in
-            if let url = url, error == nil {
-                DLog("Downloaded to \(url)")
-                rom.url = url
-                
-                let result: Bool
-                do {
-                    try result = rom.consolidateFiles()
-                } catch {
-                    DLog("\(error)")
-                    result = false
-                }
-                if !result {
-                    rom.url = nil
-                }
-                rom.save()
-            }
-            else {
-                DLog("ROM download failed!")
-                if let error = error {
-                    DLog("\(error)")
-                }
-            }
-            
-            self.status = .ok
-            self.romDownload = nil
-            self.save()
-        }
-        
-        romDownload.start()
-    }
-    
-    func cancelROMDownload() {
-        romDownload?.cancel()
-        romDownload = nil
-        status = .ok
-        save()
-    }
-    
     // MARK: -
     
     @objc(setBoxImageByImage:)
@@ -388,9 +330,6 @@ final class OEDBGame: OEDBItem {
     
     override func prepareForDeletion() {
         boxImage?.delete()
-        
-        romDownload?.cancel()
-        romDownload = nil
     }
     
     @objc(deleteByMovingFile:keepSaveStates:)
