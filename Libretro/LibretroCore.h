@@ -11,7 +11,7 @@
 
 NS_ASSUME_NONNULL_BEGIN
 
-enum { OELibretroPorts = 4 };
+enum { OELibretroPorts = 12 };   // two Saturn 6Player Adaptors
 
 OE_EXPORTED_CLASS
 @interface OELibretroCore : OEGameCore
@@ -22,6 +22,10 @@ OE_EXPORTED_CLASS
 @property (class, readonly) BOOL usesOpenGL;
 /// Values for the core's options (retro_variable keys). Options left out keep the core's default.
 @property (class, readonly) NSDictionary<NSString *, NSString *> *coreOptions;
+/// Options for this game on top of coreOptions, asked before the core starts.
+- (NSDictionary<NSString *, NSString *> *)gameOptions;
+/// The largest frame the core draws, for cores that only report the size of the current one.
+@property (class, readonly) OEIntSize minimumBufferSize;
 /// The libretro system directory. Defaults to OpenEmu's BIOS folder.
 - (nullable NSString *)prepareSystemDirectoryWithError:(NSError **)error;
 /// Called after the game loads, for retro_set_controller_port_device and the like.
@@ -36,6 +40,8 @@ OE_EXPORTED_CLASS
 - (void)setRetroTrigger:(unsigned)button port:(NSUInteger)port value:(CGFloat)value;
 /// A touch or pointer position in screen pixels (of the current frame), or released.
 - (void)setPointer:(OEIntPoint)point pressed:(BOOL)pressed;
+/// The light gun aims and shoots with the pointer; this is its off-screen shot.
+- (void)setGunReload:(BOOL)pressed;
 
 @end
 

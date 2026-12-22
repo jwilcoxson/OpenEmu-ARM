@@ -1,6 +1,7 @@
 #!/bin/bash
 # Builds the cores OpenEmu runs through Libretro/LibretroCore: Mesen (NES), melonDS DS (DS),
-# Mupen64Plus-Next (N64), Flycast (Dreamcast) and Dolphin (GameCube, Wii). Each pinned source is
+# Mupen64Plus-Next (N64), Flycast (Dreamcast), Dolphin (GameCube, Wii), PicoDrive (32X), Beetle Saturn
+# and Beetle VB (Virtual Boy). Each pinned source is
 # fetched into DerivedData, built as a libretro library for arm64, and wrapped in a .oecoreplugin
 # with the shared host and the core's adapter in Libretro/<Core>.
 #   Scripts/build-libretro.sh [Core...]     builds every core when none is named
@@ -26,6 +27,9 @@ cores=(
     "Mupen64PlusNext|libretro/mupen64plus-libretro-nx|8623e490a8773fcb6c10f424cebbdb0ac44e88ea|N64"
     "Flycast|flyinghead/flycast|fbe185a064750d94dea8d6a81657a1a89b49d1a9|Dreamcast"
     "Dolphin|libretro/dolphin|255dd775a7b32dd3f92fb6f82a82d2bcf93f8bc0|GameCube Wii"
+    "PicoDrive|libretro/picodrive|dbdec263599e9aed2a845899ee7e2c32ee74ef0c|Sega 32X"
+    "BeetleSaturn|libretro/beetle-saturn-libretro|0094b49fc0c01acb6d6636506559ed6c7378ae1f|Saturn"
+    "BeetleVB|libretro/beetle-vb-libretro|3d8052cfee21bf3987545edc684c37f150155d4f|Virtual Boy"
 )
 
 fetch() {
@@ -91,6 +95,19 @@ build_Dolphin() {
         -DHAVE_PIPE2=OFF   # the SDK has pipe2 only from macOS 27; curl would use it anyway
     lib=$(find "$1/build" -name dolphin_libretro.dylib -type f | head -1)
 }
+build_PicoDrive() {
+    make -C "$1" -f Makefile.libretro -j"$jobs" platform=osx ARCH=arm64
+    lib="$1/picodrive_libretro.dylib"
+}
+build_BeetleSaturn() {
+    # Its DSP recompilers support only x86 and Linux.
+    make -C "$1" -j"$jobs" platform=osx arch=arm WANT_JIT=0
+    lib="$1/mednafen_saturn_libretro.dylib"
+}
+build_BeetleVB() {
+    make -C "$1" -j"$jobs" platform=osx arch=arm
+    lib="$1/mednafen_vb_libretro.dylib"
+}
 
 bundle() {
     local name=$1 systems=$2 src=$3
@@ -109,8 +126,16 @@ bundle() {
         echo "$name links libraries that don't ship with macOS:" >&2; echo "$foreign" >&2; exit 1
     fi
     find "$src" -maxdepth 1 -type f \( -iname 'license*' -o -iname 'copying*' \) -exec cp {} "$contents/Resources/" \;
-    local includes=() system
-    for system in $systems; do includes+=(-I "OpenEmu/SystemPlugins/$system"); done
+    # Folder names can contain spaces, so each name in the list that is not a folder joins the next one.
+    local includes=() system="" word
+    for word in $systems; do
+        system="${system:+$system }$word"
+        if [[ -d "OpenEmu/SystemPlugins/$system" ]]; then
+            includes+=(-I "OpenEmu/SystemPlugins/$system")
+            system=""
+        fi
+    done
+    [[ -z $system ]] || { echo "$name: no system plug-in folder $system" >&2; exit 1; }
     xcrun clang -arch arm64 -mmacosx-version-min=12.0 -fobjc-arc -bundle -DOELibretroCore="OELibretroCore_$name" \
         -F "$products" -framework OpenEmuBase -framework Cocoa -framework OpenGL \
         -I Libretro "${includes[@]}" Libretro/LibretroCore.m "Libretro/$name/Core.m" \

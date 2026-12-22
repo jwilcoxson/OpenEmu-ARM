@@ -60,8 +60,8 @@ fi
 "$temp/ps2smoke" "$app/Contents/PlugIns/Cores/ARMSX2.oecoreplugin" "$temp/ps2" \
     ${PS2_BIOS_DIR:+"$PS2_BIOS_DIR" "${PS2_GAME:--}"}
 # Libretro cores, on generated test programs (Libretro/make-test-content.py). Every core must start,
-# run, save and restore its state, and stop. The NES and DS programs draw, so those must show a picture;
-# the N64 and GameCube programs only exercise startup, OpenGL and save states.
+# run, save and restore its state, and stop. The NES, DS, 32X, Virtual Boy and
+# Saturn programs draw, so those must show a picture; the N64 and GameCube programs only exercise startup, OpenGL and save states.
 xcrun clang -fobjc-arc -F "$products" -framework OpenEmuBase -framework Foundation -framework OpenGL \
     -framework ImageIO -framework CoreGraphics -framework UniformTypeIdentifiers -Wno-deprecated-declarations \
     -Wl,-rpath,"$app/Contents/Frameworks" Libretro/SmokeTest.m -o "$temp/lrsmoke"
@@ -76,6 +76,16 @@ run_core() {
 }
 SMOKE_EXPECT_PICTURE=1 run_core Mesen nes test.nes
 SMOKE_EXPECT_PICTURE=1 run_core melonDS nds test.nds
+SMOKE_EXPECT_PICTURE=1 run_core PicoDrive 32x test.32x
+SMOKE_EXPECT_PICTURE=1 run_core BeetleVB vb test.vb
+# Saturn: a generated stand-in BIOS draws. The disc header selects two multitaps.
+mkdir -p "$temp/BeetleSaturn"
+saturn_test() {
+    SMOKE_EXPECT_PICTURE=1 SMOKE_HEADER_FILE="$temp/content/saturn/saturn.bin" "$temp/lrsmoke" \
+        "$app/Contents/PlugIns/Cores/BeetleSaturn.oecoreplugin" openemu.system.saturn "$temp/BeetleSaturn" \
+        "$temp/content/saturn" "$temp/content/$1" 3 2>/dev/null | tail -2
+}
+saturn_test saturn/saturn.cue
 run_core Mupen64PlusNext n64 test.z64
 run_core Dolphin gc test.dol
 # Real Xbox tests use the plug-in's firmware allowlist and a fresh HDD, EEPROM and cache.
@@ -120,6 +130,7 @@ if command -v chdman >/dev/null; then
     SMOKE_EXPECT_PICTURE=1 run_core PPSSPP psp psp.iso
     SMOKE_EXPECT_PICTURE=1 run_core PPSSPP psp psp.cso
     SMOKE_EXPECT_PICTURE=1 run_core Flycast dc dc.chd
+    saturn_test saturn.chd
     if [[ -n ${PS2_BIOS_DIR:-} ]]; then
         for disc in ps2 dvd; do
             "$temp/ps2smoke" "$app/Contents/PlugIns/Cores/ARMSX2.oecoreplugin" "$temp/ps2" \

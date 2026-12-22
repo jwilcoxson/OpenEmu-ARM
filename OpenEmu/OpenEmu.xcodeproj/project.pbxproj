@@ -65,12 +65,15 @@
 			);
 			dependencies = (
 				87F077B023B68C64001FFC9B /* PBXTargetDependency */,
+				873A363E1FE233BA0004D81D /* PBXTargetDependency */,
 				87BD9E1D1C2A661A006722DF /* PBXTargetDependency */,
 				87BD9E1B1C2A660C006722DF /* PBXTargetDependency */,
 				87BD9E191C2A65FD006722DF /* PBXTargetDependency */,
 				87BD9E171C2A65EE006722DF /* PBXTargetDependency */,
 				87BD9E111C2A6595006722DF /* PBXTargetDependency */,
 				946C7ABF19EE4B70000F9466 /* PBXTargetDependency */,
+				94CEB29917A8D4F0005A2107 /* PBXTargetDependency */,
+				94454F2E178B49E4006C057B /* PBXTargetDependency */,
 				94D7E8E9150741B500FBDD85 /* PBXTargetDependency */,
 				8291C4E0148958F500A72540 /* PBXTargetDependency */,
 				8227756F14894A2100B19E27 /* PBXTargetDependency */,
@@ -184,6 +187,30 @@
 		53439B6E13B932DB005C0CC8 /* PrefLibraryController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53439B6D13B932DB005C0CC8 /* PrefLibraryController.swift */; };
 		53439B7113B932ED005C0CC8 /* PrefGameplayController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53439B7013B932ED005C0CC8 /* PrefGameplayController.swift */; };
 		556CEBF01BCE173B00F00EAA /* Graphics.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 556CEBEF1BCE173B00F00EAA /* Graphics.xcassets */; };
+		55BE80B52542A51600E3841E /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 55BE80B42542A51600E3841E /* Images.xcassets */; };
+		55BE84792542A68700E3841E /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 55BE84782542A68700E3841E /* Images.xcassets */; };
+		55BE85232542A6B300E3841E /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 55BE85222542A6B300E3841E /* Images.xcassets */; };
+		870320A91F5CCB3200470B55 /* Controller-Preferences-JAP.plist in Resources */ = {isa = PBXBuildFile; fileRef = 870320A81F5CCB3200470B55 /* Controller-Preferences-JAP.plist */; };
+		873A36421FE233E00004D81D /* Saturn.oesystemplugin in Copy System Plugins to App Plugins */ = {isa = PBXBuildFile; fileRef = 94A224D31707556D00098DA0 /* Saturn.oesystemplugin */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		94454F31178B4ABA006C057B /* Virtual Boy.oesystemplugin in Copy System Plugins to App Plugins */ = {isa = PBXBuildFile; fileRef = 94A224831707541E00098DA0 /* Virtual Boy.oesystemplugin */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		94525EE217A9A778003CB1A2 /* OESega32XSystemController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94525EE117A9A778003CB1A2 /* OESega32XSystemController.swift */; };
+		946B947317828A1E00A212AC /* OESega32XSystemResponder.m in Sources */ = {isa = PBXBuildFile; fileRef = 946B947117828A1E00A212AC /* OESega32XSystemResponder.m */; };
+		946B947D17828A4000A212AC /* Controller-Mappings.plist in Resources */ = {isa = PBXBuildFile; fileRef = 946B947717828A4000A212AC /* Controller-Mappings.plist */; };
+		946B947E17828A4000A212AC /* Controller-Preferences.plist in Resources */ = {isa = PBXBuildFile; fileRef = 946B947817828A4000A212AC /* Controller-Preferences.plist */; };
+		946B947F17828A4000A212AC /* Keyboard-Mappings.plist in Resources */ = {isa = PBXBuildFile; fileRef = 946B947917828A4000A212AC /* Keyboard-Mappings.plist */; };
+		946B948417828B3D00A212AC /* OpenEmuSystem.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C6D120C417112E1300E868A8 /* OpenEmuSystem.framework */; };
+		94A2259A17075F7200098DA0 /* OEVBSystemResponder.m in Sources */ = {isa = PBXBuildFile; fileRef = 94A2259817075F7200098DA0 /* OEVBSystemResponder.m */; };
+		94A225A317075FD600098DA0 /* Controller-Mappings.plist in Resources */ = {isa = PBXBuildFile; fileRef = 94A2259D17075FD600098DA0 /* Controller-Mappings.plist */; };
+		94A225A417075FD600098DA0 /* Controller-Preferences.plist in Resources */ = {isa = PBXBuildFile; fileRef = 94A2259E17075FD600098DA0 /* Controller-Preferences.plist */; };
+		94A225A517075FD600098DA0 /* Keyboard-Mappings.plist in Resources */ = {isa = PBXBuildFile; fileRef = 94A2259F17075FD600098DA0 /* Keyboard-Mappings.plist */; };
+		94A225EF1707613400098DA0 /* OESaturnSystemController.m in Sources */ = {isa = PBXBuildFile; fileRef = 94A225EB1707613400098DA0 /* OESaturnSystemController.m */; };
+		94A225F01707613400098DA0 /* OESaturnSystemResponder.m in Sources */ = {isa = PBXBuildFile; fileRef = 94A225ED1707613400098DA0 /* OESaturnSystemResponder.m */; };
+		94A225FA1707614500098DA0 /* Controller-Mappings.plist in Resources */ = {isa = PBXBuildFile; fileRef = 94A225F31707614500098DA0 /* Controller-Mappings.plist */; };
+		94A225FB1707614500098DA0 /* Controller-Preferences.plist in Resources */ = {isa = PBXBuildFile; fileRef = 94A225F41707614500098DA0 /* Controller-Preferences.plist */; };
+		94A225FC1707614500098DA0 /* Keyboard-Mappings.plist in Resources */ = {isa = PBXBuildFile; fileRef = 94A225F51707614500098DA0 /* Keyboard-Mappings.plist */; };
+		94CEB29C17A8D507005A2107 /* Sega 32X.oesystemplugin in Copy System Plugins to App Plugins */ = {isa = PBXBuildFile; fileRef = 946B9462178289BA00A212AC /* Sega 32X.oesystemplugin */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		C6D120DC17112EDA00E868A8 /* OpenEmuSystem.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C6D120C417112E1300E868A8 /* OpenEmuSystem.framework */; };
+		C6D120E117112EE900E868A8 /* OpenEmuSystem.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C6D120C417112E1300E868A8 /* OpenEmuSystem.framework */; };
 		C73BB994FD042C48C03790A2 /* Arcade.icon in Resources */ = {isa = PBXBuildFile; fileRef = C73BB994FD042C48C03790A3 /* Arcade.icon */; };
 		55BE81D12542A59300E3841E /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 55BE81D02542A59300E3841E /* Images.xcassets */; };
 		55BE827B2542A5E500E3841E /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 55BE827A2542A5E500E3841E /* Images.xcassets */; };
@@ -653,6 +680,13 @@
 			remoteGlobalIDString = C646574713771F12002A4F70;
 			remoteInfo = "GameBoy Advance";
 		};
+		873A363D1FE233BA0004D81D /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2A37F4A9FDCFA73011CA2CEA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 94A224D21707556D00098DA0;
+			remoteInfo = Saturn;
+		};
 		87BD9E101C2A6595006722DF /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 2A37F4A9FDCFA73011CA2CEA /* Project object */;
@@ -709,12 +743,26 @@
 			remoteGlobalIDString = 8F94DECE250ED838003A1F33;
 			remoteInfo = OpenEmuQLPreview;
 		};
+		94454F2D178B49E4006C057B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2A37F4A9FDCFA73011CA2CEA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 94A224821707541E00098DA0;
+			remoteInfo = "Virtual Boy";
+		};
 		946C7ABE19EE4B70000F9466 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 2A37F4A9FDCFA73011CA2CEA /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = 94A224A21707543600098DA0;
 			remoteInfo = "Atari 2600";
+		};
+		94CEB29817A8D4F0005A2107 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2A37F4A9FDCFA73011CA2CEA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 946B9461178289BA00A212AC;
+			remoteInfo = "Sega 32X";
 		};
 		94D7E8E8150741B500FBDD85 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -819,12 +867,15 @@
 			dstSubfolderSpec = 13;
 			files = (
 				87F077B423B68D02001FFC9B /* GameCube.oesystemplugin in Copy System Plugins to App Plugins */,
+				873A36421FE233E00004D81D /* Saturn.oesystemplugin in Copy System Plugins to App Plugins */,
 				87BD9E301C2A675A006722DF /* PlayStation.oesystemplugin in Copy System Plugins to App Plugins */,
 				87BD9E2F1C2A674D006722DF /* PSP.oesystemplugin in Copy System Plugins to App Plugins */,
 				87BD9E2E1C2A673F006722DF /* Sega CD.oesystemplugin in Copy System Plugins to App Plugins */,
 				87BD9E2D1C2A672F006722DF /* SG-1000.oesystemplugin in Copy System Plugins to App Plugins */,
 				87BD9E2A1C2A6702006722DF /* N64.oesystemplugin in Copy System Plugins to App Plugins */,
 				946C7ABB19EE4AF4000F9466 /* Atari 2600.oesystemplugin in Copy System Plugins to App Plugins */,
+				94CEB29C17A8D507005A2107 /* Sega 32X.oesystemplugin in Copy System Plugins to App Plugins */,
+				94454F31178B4ABA006C057B /* Virtual Boy.oesystemplugin in Copy System Plugins to App Plugins */,
 				94DEA000171896AE00073397 /* NDS.oesystemplugin in Copy System Plugins to App Plugins */,
 				948E540E1571D78D002D26E0 /* SegaMasterSystem.oesystemplugin in Copy System Plugins to App Plugins */,
 				948E540F1571D78D002D26E0 /* NES.oesystemplugin in Copy System Plugins to App Plugins */,
@@ -974,6 +1025,37 @@
 		53439B6D13B932DB005C0CC8 /* PrefLibraryController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PrefLibraryController.swift; sourceTree = "<group>"; };
 		53439B7013B932ED005C0CC8 /* PrefGameplayController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PrefGameplayController.swift; sourceTree = "<group>"; };
 		556CEBEF1BCE173B00F00EAA /* Graphics.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Graphics.xcassets; sourceTree = "<group>"; };
+		55BE80B42542A51600E3841E /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
+		55BE84782542A68700E3841E /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
+		55BE85222542A6B300E3841E /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
+		870320A81F5CCB3200470B55 /* Controller-Preferences-JAP.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Controller-Preferences-JAP.plist"; sourceTree = "<group>"; };
+		94525EE117A9A778003CB1A2 /* OESega32XSystemController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = OESega32XSystemController.swift; sourceTree = "<group>"; };
+		946B9462178289BA00A212AC /* Sega 32X.oesystemplugin */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Sega 32X.oesystemplugin"; sourceTree = BUILT_PRODUCTS_DIR; };
+		946B9466178289BB00A212AC /* Sega 32X-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Sega 32X-Info.plist"; sourceTree = "<group>"; };
+		946B947017828A1E00A212AC /* OESega32XSystemResponder.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OESega32XSystemResponder.h; sourceTree = "<group>"; };
+		946B947117828A1E00A212AC /* OESega32XSystemResponder.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OESega32XSystemResponder.m; sourceTree = "<group>"; };
+		946B947217828A1E00A212AC /* OESega32XSystemResponderClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OESega32XSystemResponderClient.h; sourceTree = "<group>"; };
+		946B947717828A4000A212AC /* Controller-Mappings.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Controller-Mappings.plist"; sourceTree = "<group>"; };
+		946B947817828A4000A212AC /* Controller-Preferences.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Controller-Preferences.plist"; sourceTree = "<group>"; };
+		946B947917828A4000A212AC /* Keyboard-Mappings.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Keyboard-Mappings.plist"; sourceTree = "<group>"; };
+		94A224831707541E00098DA0 /* Virtual Boy.oesystemplugin */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Virtual Boy.oesystemplugin"; sourceTree = BUILT_PRODUCTS_DIR; };
+		94A224871707541F00098DA0 /* Virtual Boy-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Virtual Boy-Info.plist"; sourceTree = "<group>"; };
+		94A224D31707556D00098DA0 /* Saturn.oesystemplugin */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Saturn.oesystemplugin; sourceTree = BUILT_PRODUCTS_DIR; };
+		94A224D71707556D00098DA0 /* Saturn-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "Saturn-Info.plist"; sourceTree = "<group>"; };
+		94A2259717075F7200098DA0 /* OEVBSystemResponder.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OEVBSystemResponder.h; sourceTree = "<group>"; };
+		94A2259817075F7200098DA0 /* OEVBSystemResponder.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OEVBSystemResponder.m; sourceTree = "<group>"; };
+		94A2259917075F7200098DA0 /* OEVBSystemResponderClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OEVBSystemResponderClient.h; sourceTree = "<group>"; };
+		94A2259D17075FD600098DA0 /* Controller-Mappings.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Controller-Mappings.plist"; sourceTree = "<group>"; };
+		94A2259E17075FD600098DA0 /* Controller-Preferences.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Controller-Preferences.plist"; sourceTree = "<group>"; };
+		94A2259F17075FD600098DA0 /* Keyboard-Mappings.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Keyboard-Mappings.plist"; sourceTree = "<group>"; };
+		94A225EA1707613400098DA0 /* OESaturnSystemController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OESaturnSystemController.h; sourceTree = "<group>"; };
+		94A225EB1707613400098DA0 /* OESaturnSystemController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OESaturnSystemController.m; sourceTree = "<group>"; };
+		94A225EC1707613400098DA0 /* OESaturnSystemResponder.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OESaturnSystemResponder.h; sourceTree = "<group>"; };
+		94A225ED1707613400098DA0 /* OESaturnSystemResponder.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OESaturnSystemResponder.m; sourceTree = "<group>"; };
+		94A225EE1707613400098DA0 /* OESaturnSystemResponderClient.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OESaturnSystemResponderClient.h; sourceTree = "<group>"; };
+		94A225F31707614500098DA0 /* Controller-Mappings.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Controller-Mappings.plist"; sourceTree = "<group>"; };
+		94A225F41707614500098DA0 /* Controller-Preferences.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Controller-Preferences.plist"; sourceTree = "<group>"; };
+		94A225F51707614500098DA0 /* Keyboard-Mappings.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = "Keyboard-Mappings.plist"; sourceTree = "<group>"; };
 		C73BB994FD042C48C03790A3 /* Arcade.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = Arcade.icon; sourceTree = "<group>"; };
 		55BE81D02542A59300E3841E /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
 		55BE827A2542A5E500E3841E /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
@@ -1523,11 +1605,27 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		946B945F178289BA00A212AC /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				946B948417828B3D00A212AC /* OpenEmuSystem.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		94A22470170753E100098DA0 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				C6D120DB17112ED700E868A8 /* OpenEmuSystem.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		94A224801707541E00098DA0 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C6D120DC17112EDA00E868A8 /* OpenEmuSystem.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1544,6 +1642,14 @@
 			buildActionMask = 2147483647;
 			files = (
 				C6D120DE17112EE000E868A8 /* OpenEmuSystem.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		94A224D01707556D00098DA0 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C6D120E117112EE900E868A8 /* OpenEmuSystem.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1822,9 +1928,12 @@
 				8227754F148946DF00B19E27 /* GameGear.oesystemplugin */,
 				94D7E8C915073BA000FBDD85 /* NDS.oesystemplugin */,
 				94A22473170753E100098DA0 /* SG-1000.oesystemplugin */,
+				94A224831707541E00098DA0 /* Virtual Boy.oesystemplugin */,
 				94A224931707542A00098DA0 /* Sega CD.oesystemplugin */,
 				94A224A31707543600098DA0 /* Atari 2600.oesystemplugin */,
+				94A224D31707556D00098DA0 /* Saturn.oesystemplugin */,
 				94A224F61707596100098DA0 /* PlayStation.oesystemplugin */,
+				946B9462178289BA00A212AC /* Sega 32X.oesystemplugin */,
 				94454EB417860E1D006C057B /* PSP.oesystemplugin */,
 				94CEB26D17A84809005A2107 /* GameCube.oesystemplugin */,
 				87DF04FE1BCE2D100060E2C2 /* Dreamcast.oesystemplugin */,
@@ -2477,6 +2586,30 @@
 			name = "Supporting Files";
 			sourceTree = "<group>";
 		};
+		946B9464178289BB00A212AC /* Sega 32X */ = {
+			isa = PBXGroup;
+			children = (
+				94525EE117A9A778003CB1A2 /* OESega32XSystemController.swift */,
+				946B947017828A1E00A212AC /* OESega32XSystemResponder.h */,
+				946B947117828A1E00A212AC /* OESega32XSystemResponder.m */,
+				946B947217828A1E00A212AC /* OESega32XSystemResponderClient.h */,
+				946B9465178289BB00A212AC /* Supporting Files */,
+			);
+			path = "Sega 32X";
+			sourceTree = "<group>";
+		};
+		946B9465178289BB00A212AC /* Supporting Files */ = {
+			isa = PBXGroup;
+			children = (
+				55BE84782542A68700E3841E /* Images.xcassets */,
+				946B9466178289BB00A212AC /* Sega 32X-Info.plist */,
+				946B947917828A4000A212AC /* Keyboard-Mappings.plist */,
+				946B947717828A4000A212AC /* Controller-Mappings.plist */,
+				946B947817828A4000A212AC /* Controller-Preferences.plist */,
+			);
+			name = "Supporting Files";
+			sourceTree = "<group>";
+		};
 		94A22475170753E100098DA0 /* SG-1000 */ = {
 			isa = PBXGroup;
 			children = (
@@ -2496,6 +2629,29 @@
 				94A2258F17075F4D00098DA0 /* Keyboard-Mappings.plist */,
 				94A2258D17075F4D00098DA0 /* Controller-Mappings.plist */,
 				94A2258E17075F4D00098DA0 /* Controller-Preferences.plist */,
+			);
+			name = "Supporting Files";
+			sourceTree = "<group>";
+		};
+		94A224851707541E00098DA0 /* Virtual Boy */ = {
+			isa = PBXGroup;
+			children = (
+				94A2259717075F7200098DA0 /* OEVBSystemResponder.h */,
+				94A2259817075F7200098DA0 /* OEVBSystemResponder.m */,
+				94A2259917075F7200098DA0 /* OEVBSystemResponderClient.h */,
+				94A224861707541E00098DA0 /* Supporting Files */,
+			);
+			path = "Virtual Boy";
+			sourceTree = "<group>";
+		};
+		94A224861707541E00098DA0 /* Supporting Files */ = {
+			isa = PBXGroup;
+			children = (
+				55BE80B42542A51600E3841E /* Images.xcassets */,
+				94A224871707541F00098DA0 /* Virtual Boy-Info.plist */,
+				94A2259F17075FD600098DA0 /* Keyboard-Mappings.plist */,
+				94A2259D17075FD600098DA0 /* Controller-Mappings.plist */,
+				94A2259E17075FD600098DA0 /* Controller-Preferences.plist */,
 			);
 			name = "Supporting Files";
 			sourceTree = "<group>";
@@ -2545,6 +2701,32 @@
 				94A225C31707609E00098DA0 /* Keyboard-Mappings.plist */,
 				94A225C11707609E00098DA0 /* Controller-Mappings.plist */,
 				94A225C21707609E00098DA0 /* Controller-Preferences.plist */,
+			);
+			name = "Supporting Files";
+			sourceTree = "<group>";
+		};
+		94A224D51707556D00098DA0 /* Saturn */ = {
+			isa = PBXGroup;
+			children = (
+				94A225EA1707613400098DA0 /* OESaturnSystemController.h */,
+				94A225EB1707613400098DA0 /* OESaturnSystemController.m */,
+				94A225EC1707613400098DA0 /* OESaturnSystemResponder.h */,
+				94A225ED1707613400098DA0 /* OESaturnSystemResponder.m */,
+				94A225EE1707613400098DA0 /* OESaturnSystemResponderClient.h */,
+				94A224D61707556D00098DA0 /* Supporting Files */,
+			);
+			path = Saturn;
+			sourceTree = "<group>";
+		};
+		94A224D61707556D00098DA0 /* Supporting Files */ = {
+			isa = PBXGroup;
+			children = (
+				55BE85222542A6B300E3841E /* Images.xcassets */,
+				94A224D71707556D00098DA0 /* Saturn-Info.plist */,
+				94A225F51707614500098DA0 /* Keyboard-Mappings.plist */,
+				94A225F31707614500098DA0 /* Controller-Mappings.plist */,
+				94A225F41707614500098DA0 /* Controller-Preferences.plist */,
+				870320A81F5CCB3200470B55 /* Controller-Preferences-JAP.plist */,
 			);
 			name = "Supporting Files";
 			sourceTree = "<group>";
@@ -2746,10 +2928,13 @@
 				94A224F81707596200098DA0 /* PlayStation */,
 				3DB744761BD8B92A00C23E74 /* PlayStation 2 */,
 				94454EB617860E1E006C057B /* PSP */,
+				94A224D51707556D00098DA0 /* Saturn */,
+				946B9464178289BB00A212AC /* Sega 32X */,
 				94A224951707542A00098DA0 /* Sega CD */,
 				C6711821136368A30034379A /* Sega Master System */,
 				94A22475170753E100098DA0 /* SG-1000 */,
 				C6480FC313648F670094FA33 /* SuperNES */,
+				94A224851707541E00098DA0 /* Virtual Boy */,
 			);
 			name = "System Plugins";
 			path = SystemPlugins;
@@ -3100,6 +3285,23 @@
 			productReference = 94454EB417860E1D006C057B /* PSP.oesystemplugin */;
 			productType = "com.apple.product-type.bundle";
 		};
+		946B9461178289BA00A212AC /* Sega 32X */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 946B946F178289BB00A212AC /* Build configuration list for PBXNativeTarget "Sega 32X" */;
+			buildPhases = (
+				946B945E178289BA00A212AC /* Sources */,
+				946B945F178289BA00A212AC /* Frameworks */,
+				946B9460178289BA00A212AC /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Sega 32X";
+			productName = "Sega 32X";
+			productReference = 946B9462178289BA00A212AC /* Sega 32X.oesystemplugin */;
+			productType = "com.apple.product-type.bundle";
+		};
 		94A22472170753E100098DA0 /* SG-1000 */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 94A2247C170753E100098DA0 /* Build configuration list for PBXNativeTarget "SG-1000" */;
@@ -3115,6 +3317,23 @@
 			name = "SG-1000";
 			productName = "SG-1000";
 			productReference = 94A22473170753E100098DA0 /* SG-1000.oesystemplugin */;
+			productType = "com.apple.product-type.bundle";
+		};
+		94A224821707541E00098DA0 /* Virtual Boy */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 94A2248C1707541F00098DA0 /* Build configuration list for PBXNativeTarget "Virtual Boy" */;
+			buildPhases = (
+				94A2247F1707541E00098DA0 /* Sources */,
+				94A224801707541E00098DA0 /* Frameworks */,
+				94A224811707541E00098DA0 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Virtual Boy";
+			productName = "Virtual Boy";
+			productReference = 94A224831707541E00098DA0 /* Virtual Boy.oesystemplugin */;
 			productType = "com.apple.product-type.bundle";
 		};
 		94A224921707542A00098DA0 /* Sega CD */ = {
@@ -3149,6 +3368,23 @@
 			name = "Atari 2600";
 			productName = "Atari 2600";
 			productReference = 94A224A31707543600098DA0 /* Atari 2600.oesystemplugin */;
+			productType = "com.apple.product-type.bundle";
+		};
+		94A224D21707556D00098DA0 /* Saturn */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 94A224DC1707556D00098DA0 /* Build configuration list for PBXNativeTarget "Saturn" */;
+			buildPhases = (
+				94A224CF1707556D00098DA0 /* Sources */,
+				94A224D01707556D00098DA0 /* Frameworks */,
+				94A224D11707556D00098DA0 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Saturn;
+			productName = Saturn;
+			productReference = 94A224D31707556D00098DA0 /* Saturn.oesystemplugin */;
 			productType = "com.apple.product-type.bundle";
 		};
 		94A224F51707596100098DA0 /* PlayStation */ = {
@@ -3397,10 +3633,13 @@
 				94A224F51707596100098DA0 /* PlayStation */,
 				3DB744A51BD8BA9E00C23E74 /* PlayStation 2 */,
 				94454EB317860E1D006C057B /* PSP */,
+				94A224D21707556D00098DA0 /* Saturn */,
+				946B9461178289BA00A212AC /* Sega 32X */,
 				94A224921707542A00098DA0 /* Sega CD */,
 				C671180E136368330034379A /* SegaMasterSystem */,
 				94A22472170753E100098DA0 /* SG-1000 */,
 				C6480FC013648F670094FA33 /* SuperNES */,
+				94A224821707541E00098DA0 /* Virtual Boy */,
 				82C9C96F0F080C7F0071460B /* Distribution */,
 				37C802FF101564A300356EF3 /* Build & Copy OpenEmuBase */,
 				83F37141140BB166005A7353 /* Build SystemPlugins */,
@@ -3558,6 +3797,17 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		946B9460178289BA00A212AC /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				946B947D17828A4000A212AC /* Controller-Mappings.plist in Resources */,
+				946B947E17828A4000A212AC /* Controller-Preferences.plist in Resources */,
+				946B947F17828A4000A212AC /* Keyboard-Mappings.plist in Resources */,
+				55BE84792542A68700E3841E /* Images.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		94A22471170753E100098DA0 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -3566,6 +3816,17 @@
 				94A2259317075F4D00098DA0 /* Controller-Mappings.plist in Resources */,
 				94A2259417075F4D00098DA0 /* Controller-Preferences.plist in Resources */,
 				94A2259517075F4D00098DA0 /* Keyboard-Mappings.plist in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		94A224811707541E00098DA0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				55BE80B52542A51600E3841E /* Images.xcassets in Resources */,
+				94A225A317075FD600098DA0 /* Controller-Mappings.plist in Resources */,
+				94A225A417075FD600098DA0 /* Controller-Preferences.plist in Resources */,
+				94A225A517075FD600098DA0 /* Keyboard-Mappings.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -3588,6 +3849,18 @@
 				94A225C71707609E00098DA0 /* Controller-Mappings.plist in Resources */,
 				94A225C81707609E00098DA0 /* Controller-Preferences.plist in Resources */,
 				94A225C91707609E00098DA0 /* Keyboard-Mappings.plist in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		94A224D11707556D00098DA0 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				94A225FA1707614500098DA0 /* Controller-Mappings.plist in Resources */,
+				55BE85232542A6B300E3841E /* Images.xcassets in Resources */,
+				94A225FB1707614500098DA0 /* Controller-Preferences.plist in Resources */,
+				94A225FC1707614500098DA0 /* Keyboard-Mappings.plist in Resources */,
+				870320A91F5CCB3200470B55 /* Controller-Preferences-JAP.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -4109,11 +4382,28 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		946B945E178289BA00A212AC /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				946B947317828A1E00A212AC /* OESega32XSystemResponder.m in Sources */,
+				94525EE217A9A778003CB1A2 /* OESega32XSystemController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		94A2246F170753E100098DA0 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
 				94A2258A17075F3D00098DA0 /* OESG1000SystemResponder.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		94A2247F1707541E00098DA0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				94A2259A17075F7200098DA0 /* OEVBSystemResponder.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -4132,6 +4422,15 @@
 			files = (
 				94412D4618A896C30012071B /* OE2600SystemController.swift in Sources */,
 				94A225BD1707608B00098DA0 /* OE2600SystemResponder.m in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		94A224CF1707556D00098DA0 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				94A225EF1707613400098DA0 /* OESaturnSystemController.m in Sources */,
+				94A225F01707613400098DA0 /* OESaturnSystemResponder.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -4338,6 +4637,11 @@
 			target = C646574713771F12002A4F70 /* GameBoy Advance */;
 			targetProxy = 83F37150140BB17C005A7353 /* PBXContainerItemProxy */;
 		};
+		873A363E1FE233BA0004D81D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 94A224D21707556D00098DA0 /* Saturn */;
+			targetProxy = 873A363D1FE233BA0004D81D /* PBXContainerItemProxy */;
+		};
 		87BD9E111C2A6595006722DF /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 1415540E1442B3B300A01683 /* N64 */;
@@ -4378,10 +4682,20 @@
 			target = 8F94DECE250ED838003A1F33 /* OpenEmuQLPreview */;
 			targetProxy = 8F94DEDA250ED838003A1F33 /* PBXContainerItemProxy */;
 		};
+		94454F2E178B49E4006C057B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 94A224821707541E00098DA0 /* Virtual Boy */;
+			targetProxy = 94454F2D178B49E4006C057B /* PBXContainerItemProxy */;
+		};
 		946C7ABF19EE4B70000F9466 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 94A224A21707543600098DA0 /* Atari 2600 */;
 			targetProxy = 946C7ABE19EE4B70000F9466 /* PBXContainerItemProxy */;
+		};
+		94CEB29917A8D4F0005A2107 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 946B9461178289BA00A212AC /* Sega 32X */;
+			targetProxy = 94CEB29817A8D4F0005A2107 /* PBXContainerItemProxy */;
 		};
 		94D7E8E9150741B500FBDD85 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -5066,6 +5380,26 @@
 			};
 			name = Release;
 		};
+		946B946B178289BB00A212AC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = "SystemPlugins/Sega 32X/Sega 32X-Info.plist";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.openemu.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				WRAPPER_EXTENSION = oesystemplugin;
+			};
+			name = Debug;
+		};
+		946B946C178289BB00A212AC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = "SystemPlugins/Sega 32X/Sega 32X-Info.plist";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.openemu.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				WRAPPER_EXTENSION = oesystemplugin;
+			};
+			name = Release;
+		};
 		94A2247D170753E100098DA0 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -5080,6 +5414,26 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				INFOPLIST_FILE = "SystemPlugins/SG-1000/SG-1000-Info.plist";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.openemu.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				WRAPPER_EXTENSION = oesystemplugin;
+			};
+			name = Release;
+		};
+		94A2248D1707541F00098DA0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = "SystemPlugins/Virtual Boy/Virtual Boy-Info.plist";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.openemu.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				WRAPPER_EXTENSION = oesystemplugin;
+			};
+			name = Debug;
+		};
+		94A2248E1707541F00098DA0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				INFOPLIST_FILE = "SystemPlugins/Virtual Boy/Virtual Boy-Info.plist";
 				PRODUCT_BUNDLE_IDENTIFIER = "org.openemu.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				WRAPPER_EXTENSION = oesystemplugin;
@@ -5120,6 +5474,30 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				INFOPLIST_FILE = "SystemPlugins/Atari 2600/Atari 2600-Info.plist";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.openemu.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				WRAPPER_EXTENSION = oesystemplugin;
+			};
+			name = Release;
+		};
+		94A224DD1707556D00098DA0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				HEADER_SEARCH_PATHS = "$(inherited) $(OE_CHD_HEADERS)";
+				INFOPLIST_FILE = "SystemPlugins/Saturn/Saturn-Info.plist";
+				OTHER_LDFLAGS = "$(inherited) $(OE_CHD_LINK)";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.openemu.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				WRAPPER_EXTENSION = oesystemplugin;
+			};
+			name = Debug;
+		};
+		94A224DE1707556D00098DA0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				HEADER_SEARCH_PATHS = "$(inherited) $(OE_CHD_HEADERS)";
+				INFOPLIST_FILE = "SystemPlugins/Saturn/Saturn-Info.plist";
+				OTHER_LDFLAGS = "$(inherited) $(OE_CHD_LINK)";
 				PRODUCT_BUNDLE_IDENTIFIER = "org.openemu.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				WRAPPER_EXTENSION = oesystemplugin;
@@ -5697,11 +6075,29 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
+		946B946F178289BB00A212AC /* Build configuration list for PBXNativeTarget "Sega 32X" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				946B946B178289BB00A212AC /* Debug */,
+				946B946C178289BB00A212AC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		94A2247C170753E100098DA0 /* Build configuration list for PBXNativeTarget "SG-1000" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				94A2247D170753E100098DA0 /* Debug */,
 				94A2247E170753E100098DA0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		94A2248C1707541F00098DA0 /* Build configuration list for PBXNativeTarget "Virtual Boy" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				94A2248D1707541F00098DA0 /* Debug */,
+				94A2248E1707541F00098DA0 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -5720,6 +6116,15 @@
 			buildConfigurations = (
 				94A224AD1707543600098DA0 /* Debug */,
 				94A224AE1707543600098DA0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		94A224DC1707556D00098DA0 /* Build configuration list for PBXNativeTarget "Saturn" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				94A224DD1707556D00098DA0 /* Debug */,
+				94A224DE1707556D00098DA0 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

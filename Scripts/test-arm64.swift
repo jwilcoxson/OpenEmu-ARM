@@ -39,7 +39,7 @@ let cores = try FileManager.default.contentsOfDirectory(at: native.deletingLastP
                                                         includingPropertiesForKeys: nil)
     .filter { $0.pathExtension == OECorePlugin.pluginExtension }
     .sorted { $0.lastPathComponent < $1.lastPathComponent }
-precondition(cores.count == 14, "Expected the 14 bundled cores, found \(cores.count)")
+precondition(cores.count == 17, "Expected the 17 bundled cores, found \(cores.count)")
 var supported = Set<String>()
 for url in cores {
     guard let core = try OECorePlugin.plugin(bundleAtURL: url),
@@ -57,6 +57,6 @@ let systemsFolder = native.deletingLastPathComponent().deletingLastPathComponent
 let systems = try FileManager.default.contentsOfDirectory(at: systemsFolder, includingPropertiesForKeys: nil)
     .filter { $0.pathExtension == "oesystemplugin" }
 let identifiers = systems.compactMap { Bundle(url: $0)?.infoDictionary?["OESystemIdentifier"] as? String }
-precondition(systems.count == 19 && identifiers.count == systems.count && Set(identifiers) == supported,
+precondition(systems.count == 22 && identifiers.count == systems.count && Set(identifiers) == supported,
              "System plug-ins and core support differ")
 print("Verified one core per system across \(systems.count) systems")

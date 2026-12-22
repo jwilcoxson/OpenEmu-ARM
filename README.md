@@ -17,6 +17,9 @@ Bundled cores:
 | Game Boy / Game Boy Color | [Gambatte](https://gitlab.com/jgemu/gambatte) | GPL-2.0 |
 | Game Boy Advance | [mGBA](https://github.com/mgba-emu/mgba) | MPL-2.0 |
 | Genesis / Mega Drive, Sega CD, Master System, Game Gear, SG-1000 | [Genesis Plus GX](https://github.com/ekeeke/Genesis-Plus-GX) | Genesis Plus GX license (non-commercial) |
+| Sega 32X | [PicoDrive](https://github.com/libretro/picodrive) | PicoDrive license (non-commercial) |
+| Sega Saturn | [Beetle Saturn](https://github.com/libretro/beetle-saturn-libretro) (Mednafen) | GPL-2.0 |
+| Virtual Boy | [Beetle VB](https://github.com/libretro/beetle-vb-libretro) (Mednafen) | GPL-2.0 |
 | Sony PSP | [PPSSPP](https://github.com/hrydgard/ppsspp) | GPL-2.0 or later |
 | Sony PlayStation | [PCSX-ReARMed](https://github.com/libretro/pcsx_rearmed) | GPL-2.0 |
 | Sony PlayStation 2 | [ARMSX2](https://github.com/ARMSX2/ARMSX2) | GPL-3.0 |
@@ -26,15 +29,15 @@ Bundled cores:
 | Nintendo DS | [melonDS DS](https://github.com/JesseTG/melonds-ds) | GPL-3.0 |
 | Microsoft Xbox | [xemu](https://github.com/WizzardSK/xemu-libretro) (xemu-libretro) | GPL-2.0 |
 
-No BIOS or game files are included. PlayStation 2 and Xbox need a BIOS dumped
-from your own console: drag it onto the app window to add it.
+No BIOS or game files are included. PlayStation 2, Saturn and Xbox need a BIOS
+dumped from your own console: drag it onto the app window to add it.
 
 License
 -------
 
 OpenEmu's own code is under the BSD-style license in [LICENSE](LICENSE). Each
-core keeps its own license (above). Snes9x and Genesis Plus GX may not be sold
-or used commercially, so OpenEmu ARM is free and non-commercial. The full
+core keeps its own license (above). Snes9x, Genesis Plus GX and PicoDrive may
+not be sold or used commercially, so OpenEmu ARM is free and non-commercial. The full
 source for every release, including the pinned core revisions and the patches
 in `Scripts/`, is in this repository.
 
@@ -53,7 +56,8 @@ Open `DerivedData/Build/Products/Release/OpenEmu.app`. This locally signed
 build is arm64 only and contains exactly the cores above and their systems;
 the script removes every other system plug-in the scheme builds.
 
-PPSSPP, Mesen, Mupen64Plus-Next, Dolphin, Flycast and melonDS DS are libretro cores.
+PPSSPP, Mesen, Mupen64Plus-Next, Dolphin, Flycast, melonDS DS, PicoDrive, Beetle Saturn and Beetle VB
+are libretro cores.
 `Scripts/build-libretro.sh` downloads each one's pinned source into
 DerivedData, builds it, and wraps it in an OpenEmu plug-in with a shared
 libretro host (`Libretro/LibretroCore.m`) and a small per-core adapter
@@ -62,8 +66,9 @@ libretro host (`Libretro/LibretroCore.m`) and a small per-core adapter
 melonDS DS uses its software renderer. PPSSPP, Dolphin, Flycast and melonDS DS use
 their arm64 JITs, which need the helper's `allow-jit` entitlement.
 Mupen64Plus-Next has no arm64 recompiler on macOS and runs its cached
-interpreter. The Wii system plug-in, from OpenEmu's Dolphin branch, is built
-by `Scripts/build-wii.sh`.
+interpreter. PicoDrive (whose recompilers upstream turns off on macOS), Beetle
+Saturn and Beetle VB interpret too. The Wii system plug-in, from OpenEmu's
+Dolphin branch, is built by `Scripts/build-wii.sh`.
 
 PlayStation 2 runs on [ARMSX2](https://github.com/ARMSX2/ARMSX2), a PCSX2
 fork with ARM64 recompilers. `Scripts/build-armsx2.sh` downloads the pinned
@@ -94,11 +99,18 @@ Complex 4627 v1.03 image also installs it under that name. On startup, xemu writ
 hard disk image (with game saves) and its EEPROM to the core's own
 Application Support folder the first time it runs.
 
+Saturn games need `sega_101.bin` (Japanese discs) and `mpr-17933.bin` (American and European discs)
+in OpenEmu's BIOS folder. Import CUE, CCD or CHD images, or an M3U playlist for multiple discs. The
+disc's product number selects the controllers (`Libretro/BeetleSaturn/Games.h`): the 3D Control Pad,
+one or two 6Player Adaptors, or the light gun, which the mouse aims. Other games get two standard
+pads. 32X games import as `.32x` or `.bin`; Sega CD 32X discs are unsupported. Virtual Boy games
+(`.vb`) show the left eye's picture in red.
+
 PSP games use the bundled PPSSPP core by default. Import ISO or CSO files.
 The core includes its runtime fonts, flash0 assets and compatibility database.
 The joystick artwork in `OpenEmu/Arcade.icon` uses the macOS Icon Composer mask.
 
-Import CHD files directly for PlayStation, PlayStation 2, Dreamcast and Xbox. The
+Import CHD files directly for PlayStation, PlayStation 2, Dreamcast, Saturn and Xbox. The
 system plug-ins use the pinned PCSX-ReARMed libchdr reader to inspect the disc
 metadata and ISO boot record. If a CD cannot be identified, select its system
 when prompted. The emulator reads the original CHD without an extraction step.
@@ -113,10 +125,10 @@ multiple discs. Two shared memory cards are stored in the core’s Battery
 Saves folder.
 
 Run `Scripts/test-arm64.sh` after building to load every bundled core and
-check the 19 system mappings. Generated programs exercise save-state round
-trips for PSP, PSX, NES, DS, N64, GameCube, Dreamcast and Xbox (with
-placeholder firmware, which only starts the machine). The PSP, PSX, NES and DS
-programs must also show a picture. With `chdman`, the Dreamcast CHD must
+check the 22 system mappings. Generated programs exercise save-state round
+trips for PSP, PSX, NES, DS, N64, GameCube, Dreamcast, 32X, Saturn, Virtual Boy and Xbox (with
+placeholder firmware, which only starts the machine). The PSP, PSX, NES, DS, 32X,
+Saturn (with a generated stand-in BIOS) and Virtual Boy programs must also show a picture. With `chdman`, the Dreamcast CHD must
 draw too. Set `PS2_BIOS_DIR` to test both PS2 CD and DVD CHDs. Set `PS2_BIOS_DIR` and `PS2_GAME` to
 boot a PS2 game and check its picture and save states. Downloaded or imported cores must contain arm64 code.
 Intel-only cores in Application Support are skipped and left on disk. A bundled core always wins over a

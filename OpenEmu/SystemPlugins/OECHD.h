@@ -5,7 +5,7 @@
 #import <Foundation/Foundation.h>
 
 typedef NS_ENUM(int, OECHDSystem) {
-    OECHDInvalid, OECHDUnknown, OECHDPSX, OECHDPS2, OECHDDreamcast, OECHDXbox
+    OECHDInvalid, OECHDUnknown, OECHDPSX, OECHDPS2, OECHDDreamcast, OECHDXbox, OECHDSaturn
 };
 
 #if __has_include(<libchdr/chd.h>)
@@ -98,6 +98,8 @@ static OECHDSystem OECHDIdentifyCD(chd_file *disc, void *buffer, uint32_t *title
     if (!sector) return OECHDInvalid;
     for (unsigned i = 0; i < 3; ++i)
         if (!memcmp(sector + OECHDSectorStarts[i], "SEGA SEGAKATANA", 15)) return OECHDDreamcast;
+    for (unsigned i = 0; i < 3; ++i)
+        if (!memcmp(sector + OECHDSectorStarts[i], "SEGA SEGASATURN ", 16)) return OECHDSaturn;
 
     BOOL psxExe;
     NSString *config = OECHDSystemConfig(disc, buffer, &psxExe);
@@ -140,6 +142,26 @@ static NSString *OECHDSerial(NSURL *url)
     return serial;
 }
 
+/// The 256-byte header of a Saturn CHD, which OpenVGDB identifies games by. Nil for other discs.
+static NSData *OECHDSaturnHeader(NSURL *url)
+{
+    chd_file *disc = NULL;
+    if (chd_open(url.fileSystemRepresentation, CHD_OPEN_READ, NULL, &disc) != CHDERR_NONE) return nil;
+    const chd_header *h = chd_get_header(disc);
+    NSData *header = nil;
+    if (h->unitbytes >= 2048 && h->hunkbytes && h->hunkbytes <= 16 * 1024 * 1024 &&
+        h->hunkbytes % h->unitbytes == 0) {
+        void *buffer = malloc(h->hunkbytes);
+        const uint8_t *sector = buffer ? OECHDSector(disc, buffer, 0) : NULL;
+        for (unsigned i = 0; sector && !header && i < 3; ++i)
+            if (!memcmp(sector + OECHDSectorStarts[i], "SEGA SEGASATURN ", 16))
+                header = [NSData dataWithBytes:sector + OECHDSectorStarts[i] length:256];
+        free(buffer);
+    }
+    chd_close(disc);
+    return header;
+}
+
 static OECHDSystem OECHDIdentify(NSURL *url, uint32_t *titleID)
 {
     chd_file *disc = NULL;
@@ -164,6 +186,7 @@ static OECHDSystem OECHDIdentify(NSURL *url, uint32_t *titleID)
 // Xcode-only builds without the optional static disc reader can still ask the user.
 static OECHDSystem OECHDIdentify(NSURL *url, uint32_t *titleID) { return OECHDUnknown; }
 static NSString *OECHDSerial(NSURL *url) { return nil; }
+static NSData *OECHDSaturnHeader(NSURL *url) { return nil; }
 #endif
 
 static OEFileSupport OECHDSupport(NSURL *url, OECHDSystem system)
