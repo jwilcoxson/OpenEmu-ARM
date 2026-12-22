@@ -239,7 +239,7 @@ extension MainWindowController: LibraryControllerDelegate {
     }
     
     @available(macOS, deprecated: 10.15, message: "Remove 'or \"User Reports\"' from alert (~line 392) and localizations, the term is not used in Catalina and above.")
-    private func openGameDocument(with game: OEDBGame?, saveState state: OEDBSaveState?, secondAttempt retry: Bool = false, disableAutoReload noAutoReload: Bool = false) {
+    private func openGameDocument(with game: OEDBGame?, saveState state: OEDBSaveState?, disableAutoReload noAutoReload: Bool = false) {
         
         guard let window = window else { return assertionFailure("MainWindow is nil") }
         
@@ -295,29 +295,6 @@ extension MainWindowController: LibraryControllerDelegate {
                     }
                 }
                 else if let error = error as? OEGameDocument.Errors,
-                        case OEGameDocument.Errors.noCore = error,
-                        !retry {
-                    // Try downloading the core list before bailing out definitively
-                    let alert = OEAlert()
-                    alert.messageText = NSLocalizedString("Downloading core list...", comment: "")
-                    alert.defaultButtonTitle = NSLocalizedString("Cancel", comment: "")
-                    alert.performBlockInModalSession {
-                        CoreUpdater.shared.checkForNewCores { error in
-                            alert.close(withResult: .alertSecondButtonReturn)
-                        }
-                    }
-                    if alert.runModal() == .alertFirstButtonReturn {
-                        // user says no
-                        CoreUpdater.shared.cancelCheckForNewCores()
-                        DispatchQueue.main.async {
-                            self.presentError(error)
-                        }
-                    } else {
-                        // let's give it another try
-                        self.openGameDocument(with: game, saveState: state, secondAttempt: true, disableAutoReload: false)
-                    }
-                }
-                else if let error = error as? OEGameDocument.Errors,
                         case OEGameDocument.Errors.gameCoreCrashed(let core, let systemIdentifier, _) = error {
                     // TODO: the setup completion handler shouldn't be the place where non-setup-related errors are handled!
                     let coreName = core.displayName
@@ -331,7 +308,7 @@ extension MainWindowController: LibraryControllerDelegate {
                         alert.alternateButtonTitle = NSLocalizedString("Cancel", comment: "")
                         let resp = alert.runModal()
                         if resp == .alertFirstButtonReturn {
-                            self.openGameDocument(with: state?.rom?.game, saveState: nil, secondAttempt: true, disableAutoReload: true)
+                            self.openGameDocument(with: state?.rom?.game, saveState: nil, disableAutoReload: true)
                         }
                     } else {
                         alert.messageText = String(format: NSLocalizedString("The %@ core has quit unexpectedly", comment: ""), coreName)

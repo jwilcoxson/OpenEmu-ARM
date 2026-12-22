@@ -173,7 +173,7 @@ final class LibraryController: NSTabViewController, NSMenuItemValidation {
                 let ctrl = SaveStateViewController()
                 ctrl.database = database
                 ctrl.representedObject = OEDBSaveStatesMedia.shared
-                let item = NSTabViewItem(identifier: NSUserInterfaceItemIdentifier.screenshotsViewController)
+                let item = NSTabViewItem(identifier: NSUserInterfaceItemIdentifier.savestatesViewController)
                 item.viewController = ctrl
                 addTabViewItem(item)
             }
@@ -224,7 +224,7 @@ final class LibraryController: NSTabViewController, NSMenuItemValidation {
     }
     
     override func viewWillDisappear() {
-        super.viewWillAppear()
+        super.viewWillDisappear()
         
         if let container = toolbar.searchField.superview {
             container.autoresizingMask = .width

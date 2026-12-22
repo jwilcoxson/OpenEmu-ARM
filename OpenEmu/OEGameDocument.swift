@@ -87,8 +87,6 @@ final class OEGameDocument: NSDocument {
         var recoverySuggestion: String? {
             if case .fileDoesNotExist = self {
                 return NSLocalizedString("Choose a valid file.", comment: "Inexistent file error recovery suggestion.")
-            } else if case .noCore = self {
-                return NSLocalizedString("Make sure your internet connection is active and download a suitable core.", comment: "No Core error recovery suggestion.")
             } else if case .noSystemPlugin = self {
                 return NSLocalizedString(""/*TODO*/, comment: "No system plugin error recovery suggestion.")
             } else {
