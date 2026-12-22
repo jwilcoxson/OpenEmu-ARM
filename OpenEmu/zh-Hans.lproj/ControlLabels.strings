@@ -45,8 +45,6 @@
 
 "2" = "2";
 
-"2/6 Mode" = "2/6 模式";
-
 "3" = "3";
 
 "4" = "4";
@@ -69,27 +67,13 @@
 
 "B" = "B";
 
-"Bottom Left Action" = "左下动作键";
-
-"Bottom Right Action" = "右下动作键";
-
 "Button 1" = "按钮 1";
 
 "Button 1/Start" = "按钮 1/Start";
 
 "Button 2" = "按钮 2";
 
-"Button 3" = "按钮 3";
-
-"Button 4" = "按钮 4";
-
-"Button 5" = "按钮 5";
-
-"Button 6" = "按钮 6";
-
 "C" = "C";
-
-"Change Disk Side" = "磁盘换面";
 
 "Clear" = "清除";
 
@@ -104,12 +88,6 @@
 "Enter" = "Enter";
 
 "Fire" = "开火";
-
-"Fire 1" = "开火 1";
-
-"Fire 2" = "开火 2";
-
-"Insert Coin" = "投币";
 
 "Jump" = "跳跃";
 
@@ -129,8 +107,6 @@
 
 "Left" = "左";
 
-"Left Action" = "左动作键";
-
 "Left Trigger" = "左扳机键";
 
 "Lid" = "盖子";
@@ -145,13 +121,7 @@
 
 "Option" = "选项";
 
-"Option 1" = "选项 1";
-
-"Option 2" = "选项 2";
-
 "P" = "P";
-
-"Player Start" = "玩家开始";
 
 "Power" = "开关";
 
@@ -171,8 +141,6 @@
 
 "Right" = "右";
 
-"Right Action" = "右动作键";
-
 "Right Trigger" = "右扳机键";
 
 "Run" = "Run";
@@ -187,13 +155,9 @@
 
 "Start" = "Start";
 
-"Swap Joysticks" = "交换摇杆";
-
 "TV Black & White" = "黑白电视";
 
 "TV Color" = "彩色电视";
-
-"Top Action" = "顶部动作键";
 
 "Trigger L" = "扳机 L";
 
@@ -203,23 +167,7 @@
 
 "X" = "X";
 
-"X1 Up" = "X1 上";
-
-"X2 Right" = "X2 右";
-
-"X3 Down" = "X3 下";
-
-"X4 Left" = "X4 左";
-
 "Y" = "Y";
-
-"Y1 Up" = "Y1 上";
-
-"Y2 Right" = "Y2 右";
-
-"Y3 Down" = "Y3 下";
-
-"Y4 Left" = "Y4 左";
 
 "Z" = "Z";
 

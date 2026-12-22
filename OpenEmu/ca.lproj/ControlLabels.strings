@@ -45,8 +45,6 @@
 
 "2" = "2";
 
-"2/6 Mode" = "Mode 2/6";
-
 "3" = "3";
 
 "4" = "4";
@@ -69,27 +67,13 @@
 
 "B" = "B";
 
-"Bottom Left Action" = "Botó Inferior Esquerra";
-
-"Bottom Right Action" = "Botó Inferior Dret";
-
 "Button 1" = "Botó 1";
 
 "Button 1/Start" = "Botó 1/Inici";
 
 "Button 2" = "Botó 2";
 
-"Button 3" = "Botó 3";
-
-"Button 4" = "Botó 4";
-
-"Button 5" = "Botó 5";
-
-"Button 6" = "Botó 6";
-
 "C" = "C";
-
-"Change Disk Side" = "Canvia la cara del disc";
 
 "Clear" = "Neteja";
 
@@ -104,12 +88,6 @@
 "Enter" = "Retorn";
 
 "Fire" = "Foc";
-
-"Fire 1" = "Foc 1";
-
-"Fire 2" = "Foc 2";
-
-"Insert Coin" = "Insereix una moneda";
 
 "Jump" = "Saltar";
 
@@ -129,8 +107,6 @@
 
 "Left" = "Esquerra";
 
-"Left Action" = "Acció Esquerra";
-
 "Left Trigger" = "Disparador Esquerra";
 
 "Lid" = "Tapa";
@@ -145,13 +121,7 @@
 
 "Option" = "Opció";
 
-"Option 1" = "Opció 1";
-
-"Option 2" = "Opció 2";
-
 "P" = "P";
-
-"Player Start" = "Inici del jugador";
 
 "Power" = "Apaga";
 
@@ -171,8 +141,6 @@
 
 "Right" = "Dreta";
 
-"Right Action" = "Acció Dret";
-
 "Right Trigger" = "Disparador Dret";
 
 "Run" = "Executa";
@@ -187,13 +155,9 @@
 
 "Start" = "Inici";
 
-"Swap Joysticks" = "Intercanvia els joysticks";
-
 "TV Black & White" = "Televisor en blanc i negre";
 
 "TV Color" = "Televisor en color";
-
-"Top Action" = "Acció Superior";
 
 "Trigger L" = "Disparador L";
 
@@ -203,23 +167,7 @@
 
 "X" = "X";
 
-"X1 Up" = "X1 Superior";
-
-"X2 Right" = "X2 Dret";
-
-"X3 Down" = "X3 Inferior";
-
-"X4 Left" = "X4 Esquerra";
-
 "Y" = "Y";
-
-"Y1 Up" = "Y1 Superior";
-
-"Y2 Right" = "Y2 Dret";
-
-"Y3 Down" = "Y3 Inferior";
-
-"Y4 Left" = "Y4 Esquerra";
 
 "Z" = "Z";
 

@@ -45,8 +45,6 @@
 
 "2" = "2";
 
-"2/6 Mode" = "Modalità 2/6";
-
 "3" = "3";
 
 "4" = "4";
@@ -69,27 +67,13 @@
 
 "B" = "B";
 
-"Bottom Left Action" = "Azione inferiore sx";
-
-"Bottom Right Action" = "Azione inferiore dx";
-
 "Button 1" = "Pulsante 1";
 
 "Button 1/Start" = "Pulsante 1/Start";
 
 "Button 2" = "Pulsante 2";
 
-"Button 3" = "Pulsante 3";
-
-"Button 4" = "Pulsante 4";
-
-"Button 5" = "Pulsante 5";
-
-"Button 6" = "Pulsante 6";
-
 "C" = "C";
-
-"Change Disk Side" = "Cambia lato disco";
 
 "Clear" = "Clear";
 
@@ -104,12 +88,6 @@
 "Enter" = "Enter";
 
 "Fire" = "Fuoco";
-
-"Fire 1" = "Fuoco 1";
-
-"Fire 2" = "Fuoco 2";
-
-"Insert Coin" = "Inserisci moneta";
 
 "Jump" = "Salto";
 
@@ -129,8 +107,6 @@
 
 "Left" = "Sinistra";
 
-"Left Action" = "Azione sinistro";
-
 "Left Trigger" = "Grilletto sinistro";
 
 "Lid" = "Coperchio";
@@ -145,13 +121,7 @@
 
 "Option" = "Option";
 
-"Option 1" = "Option 1";
-
-"Option 2" = "Option 2";
-
 "P" = "P";
-
-"Player Start" = "Inizia gioco";
 
 "Power" = "Power";
 
@@ -171,8 +141,6 @@
 
 "Right" = "Destra";
 
-"Right Action" = "Azione destro";
-
 "Right Trigger" = "Grilletto destro";
 
 "Run" = "Run";
@@ -187,13 +155,9 @@
 
 "Start" = "Start";
 
-"Swap Joysticks" = "Scambia Joystick";
-
 "TV Black & White" = "TV bianco e nero";
 
 "TV Color" = "TV a colori";
-
-"Top Action" = "Azione superiore";
 
 "Trigger L" = "Grilletto L";
 
@@ -203,23 +167,7 @@
 
 "X" = "X";
 
-"X1 Up" = "X1 Su";
-
-"X2 Right" = "X2 Destra";
-
-"X3 Down" = "X3 Giù";
-
-"X4 Left" = "X4 Sinistra";
-
 "Y" = "Y";
-
-"Y1 Up" = "Y1 Su";
-
-"Y2 Right" = "Y2 Destra";
-
-"Y3 Down" = "Y3 Giù";
-
-"Y4 Left" = "Y4 Sinistra";
 
 "Z" = "Z";
 

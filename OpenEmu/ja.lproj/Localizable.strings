@@ -13,8 +13,6 @@
 
 "Add Cheat…" = "Add"; // TODO
 
-"Add a Wiimote…" = "Wiimoteを追加…";
-
 "Add Cheat…" = "チートコードを追加…";
 
 "Add Cheat" = "チートコードを追加";
@@ -26,8 +24,6 @@
 "Add to Library…" = "ライブラリへ追加…";
 
 "All Games" = "全てのゲーム";
-
-"All Homebrew" = "全てのHomebrew";
 
 "Already in library:" = "Already in library:";  // TODO
 
@@ -61,10 +57,6 @@
 
 "Auto Save State" = "オートセーブステート";
 
-"Bluetooth must be enabled to pair a Wii controller." = "Wiiコントローラを接続するには、Bluetoothを有効にしてください。";
-
-"Bluetooth Not Enabled" = "Bluetoothが無効になっています。";
-
 "Cancel Cover Art Download" = "カバーアートのダウンロードをキャンセル";
 
 "Cancel" = "キャンセル";
@@ -92,8 +84,6 @@
 "Configure Shader…" = "シェーダを設定する…";
 
 "Console" = "コンソール";
-
-"Consoles" = "コンソール";
 
 "Consolidate Files…" = "ファイルを統合する…";
 
@@ -127,8 +117,6 @@
 
 "Could not move library data!" = "ライブラリデータを移動できません。";
 
-"Couldn't load %@ plugin" = "%@という名称のプラグインをロードできませんでした。";
-
 "Create a personal game selection. To add to a collection, select a game from your console library and drag it to ’%@’ in the sidebar." = "自分好みのゲームセレクションを作成しましょう。コレクションを追加するには、コンソールライブラリからゲームを選択し、左側の’%@’へドラッグしてください。";
 
 "Create Library…" = "ライブラリを作成…";
@@ -150,8 +138,6 @@
 "Delete Save States" = "セーブステートを削除";
 
 "Delete Save" = "セーブを削除";
-
-"Delete Saves" = "セーブを削除";
 
 "Delete Screenshot" = "スクリーンショットを削除";
 
@@ -231,8 +217,6 @@
 
 "Homebrew Games" = "Homebrewゲーム";
 
-"If there is a red button on the back battery cover, press it.\nIf not, hold down buttons ①+②." = "背面のバッテリーカバーに赤いボタンがある場合は押してください。\nそうでない場合は①+②ボタンを押し続けてください。";
-
 "If you change the core you current progress will be lost and save states will not work anymore." = "コアを変更すると、現在までの進行が失われ、セーブステートも無効になります。";
 
 "In order to emulate some systems, BIOS files are needed due to increasing complexity of the hardware and software of modern gaming consoles. Please read our %@ for more information." = "いくつかのコンソールでは、ハードウェアやゲームソフトの複雑な要件をエミュレートするため、BIOSファイルが必要です。詳しくは%@をお読みください。";
@@ -265,15 +249,9 @@
 
 "Low Controller Battery" = "コントローラのバッテリが少なくなっています";
 
-"Make sure your internet connection is active and download a suitable core." = "インターネットが接続され、コアがダウンロードされていることを確認してください。";
-
-"Make your Wiimote discoverable" = "Wiimoteを発見可能な状態にしてください。";
-
 "Missing Core" = "コアがありません";
 
 "Missing referenced file:" = "Missing referenced file:";  // TODO
-
-"Move to Trash" = "ゴミ箱へ移動";
 
 "Moving Library…" = "Moving Library…";  // TODO
 
@@ -286,10 +264,6 @@
 "New Collection from Selection" = "選択から新しいコレクションを作成";
 
 "New Collection" = "新しいコレクション";
-
-"New Folder" = "新しいフォルダ";
-
-"New Smart Collection" = "新しいスマートコレクション";
 
 "No available controllers" = "利用可能なコントローラがありません";
 
@@ -313,15 +287,7 @@
 
 "OK" = "はい";
 
-"Only files in the OpenEmu Library folder will be moved to the Trash." = "OpenEmuライブラリにあるファイルのみ、ゴミ箱に移動します。";
-
-"Open Collection" = "コレクションを開く";
-
-"Open Library" = "ライブラリを開く";
-
 "OpenEmu could not find a Core to launch the game" = "このゲームを開くためのコアが見つかりませんでした。";
-
-"OpenEmu includes a save state feature that allows you to continue playing exactly where you left off." = "OpenEmuは、ゲームを中断したときの状態をセーブする機能があります。";
 
 "OpenEmu needs a library to continue. You may choose an existing OpenEmu library or create a new one" = "OpenEmuを続けるためにはライブラリが必要です。既存のOpenEmuライブラリを選択するか、新規ライブラリを作成してください。";
 
@@ -338,10 +304,6 @@
 "Play" = "Play"; // TODO
 
 "Play Game" = "ゲームをする";
-
-"Play Games (Caution)" = "ゲームをする (警告)";
-
-"Play Save Games" = "セーブしたゲームをプレイする";
 
 "Play Save State" = "セーブステートをプレイする";
 
@@ -405,8 +367,6 @@
 
 "Scanner Paused" = "スキャナ停止中";
 
-"Scanning Directory" = "ディレクトリをスキャン中";
-
 "Screenshots" = "スクリーンショット";
 
 "Search" = "検索";
@@ -442,8 +402,6 @@
 "Some migrations failed to complete properly" = "マイグレーションが正常に完了しませんでした。";
 
 "Special thanks to everyone that made\nOpenEmu possible. To find out more\nabout our contributors, emulator cores,\ndocumentation, licenses and to issue\nbugs please visit us on our GitHub." = "OpenEmuの発展に寄与した全ての方へ感謝申し上げます。\n全てのコントリビュータ、エミュレータコア作者、\nドキュメント、ライセンス、イシュー、\nバグレポートなどの確認は、GitHubにてご確認ください。";
-
-"Start Scanning" = "スキャンを開始";
 
 "Quit Game" = "エミュレーションを停止"; // TODO
 
@@ -491,15 +449,11 @@
 
 "Toggle Fullscreen" = "フルスクリーンモード";
 
-"Trash downloaded Files" = "ダウンロードされたファイルを捨てる";
-
 "Unexpected error:" = "Unexpected error:";  // TODO
 
 "Unmute Audio" = "音声のミュートを解除";
 
 "Update" = "アップデート";
-
-"Updating Library" = "ライブラリをアップデートしています";
 
 "User guide on BIOS files" = "BIOSファイルのユーザガイド";
 
@@ -516,8 +470,6 @@
 "Won't be able to recognize it as special save state…" = "特別なセーブステートを認識できません…";
 
 "Would you like to continue your last game?" = "最後のゲームの続きをプレイしますか？";
-
-"Would you like to save your game before you quit?" = "ゲーム終了前にセーブしますか？";
 
 "Yes" = "はい";
 
@@ -585,8 +537,6 @@
 
 "Last Played" = "最終起動日";
 
-"Save Games" = "セーブ数";
-
 "Play Count" = "起動回数";
 
 "Play Time" = "プレイ時間";
@@ -610,20 +560,6 @@
 "Increase Grid Size" = "Increase Grid Size"; // TODO
 
 "The emulator could not load ROM." = "The emulator could not load the ROM."; // TODO
-
-"To assign a new key or button to %@, press this button, then press the desired key or button on your keyboard or gamepad." = "To assign a new key or button to %@, press this button, then press the desired key or button on your keyboard or gamepad."; // TODO, Controls preferences, accessibility help
-
-"Changed button for %1$@ to %2$@." = "Changed button for %1$@ to %2$@."; // TODO, Controls preferences, accessibility notification (“Changed button for Up to W.”)
-
-"Not assigned" = "Not assigned"; // TODO, Controls preferences, accessibility title (key is not mapped, “empty”)
-
-"OpenEmu could not download required data from the internet" = "OpenEmu could not download required data from the internet";  // TODO // Setup Assistant
-
-"An error occurred while preparing the setup assistant. (%@) Make sure you are connected to the internet and try again." = "An error occurred while preparing the setup assistant. (%@) Make sure you are connected to the internet and try again.";  // TODO // Setup Assistant
-
-"Retry" = "Retry";  // TODO
-
-"Downloading core list..." = "Downloading core list...";  // TODO
 
 "The %@ core has quit unexpectedly" = "The %@ core has quit unexpectedly";  // TODO
 
@@ -652,10 +588,6 @@
 "Paste parameters" = "Paste parameters"; // undo action: Paste parameter values, TODO
 
 "Parameters" = "Parameters"; // Window title: Shader parameters customisation window, TODO
-
-"New Shader Preset" = "New Shader Preset"; // Window title: Used to specify the name of a new shader preset, TODO
-
-"Rename Shader Preset" = "Rename Shader Preset"; // Window title: Used to rename an existing shader preset, TODO
 
 "A name is required." = "A name is required."; // warning: Displayed when user enters a zero-length shader preset name, TODO
 

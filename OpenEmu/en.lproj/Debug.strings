@@ -13,8 +13,6 @@
 
 "Reset main window size" = "Reset main window size";
 
-"Show game titles instead of rom names" = "Show game titles instead of rom names";
-
 "Manually choose system on import" = "Manually choose system on import";
 
 "Show autosave states in save state category" = "Show autosave states in save state category";
@@ -44,8 +42,6 @@
 "Controls Setup" = "Controls Setup";
 
 "Select first field after setting the last" = "Select first field after setting the last";
-
-"Draw button mask above image" = "Draw button mask above image";
 
 "Log HID Events" = "Log HID Events";
 
@@ -87,13 +83,7 @@
 
 "Threshold for analog controls bound to buttons:" = "Threshold for analog controls\nbound to buttons:";
 
-"Range: %@ to %@" = "Range: %@ to %@";  // Range indicator tooltip for numeric text boxes in the Debug Preferences
-
-"Default Value: %@" = "Default Value: %@";  // Default value tooltip format in the Debug Preferences
-
 "Checked" = "Checked";  // Default value tooltip for checkboxes: checked default
-
-"Unchecked" = "Unchecked";  // Default value tooltip for checkboxes: unchecked default
 
 "Shaders" = "Shaders";
 

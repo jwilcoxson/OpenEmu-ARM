@@ -13,8 +13,6 @@
 
 "Add" = "Add";
 
-"Add a Wiimote…" = "新增一個 Wiimote…";
-
 "Add Cheat…" = "新增金手指…";
 
 "Add Cheat" = "新增金手指";
@@ -26,8 +24,6 @@
 "Add to Library…" = "加入至遊戲庫…";
 
 "All Games" = "所有遊戲";
-
-"All Homebrew" = "所有自製作品";
 
 "Already in library:" = "已在遊戲庫中:";
 
@@ -61,10 +57,6 @@
 
 "Auto Save State" = "自動保存狀態";
 
-"Bluetooth must be enabled to pair a Wii controller." = "必須啟用藍牙以配對 Wii 控制器。";
-
-"Bluetooth Not Enabled" = "藍牙未啟用";
-
 "Cancel Cover Art Download" = "取消封面插圖下載";
 
 "Cancel" = "取消";
@@ -92,8 +84,6 @@
 "Configure Shader…" = "配置著色器…";
 
 "Console" = "主機";
-
-"Consoles" = "主機";
 
 "Consolidate Files…" = "整合檔案…";
 
@@ -127,8 +117,6 @@
 
 "Could not move library data!" = "無法移動遊戲庫資料！";
 
-"Couldn't load %@ plugin" = "無法加載 %@ 外掛";
-
 "Create a personal game selection. To add to a collection, select a game from your console library and drag it to ’%@’ in the sidebar." = "創建一個個人遊戲選集。要加入到收藏，從你的主機遊戲庫選擇一個遊戲然後拖到左邊的“%@”。";
 
 "Create Library…" = "創建遊戲庫…";
@@ -150,8 +138,6 @@
 "Delete Save States" = "刪除保存狀態";
 
 "Delete Save" = "刪除存檔";
-
-"Delete Saves" = "刪除存檔";
 
 "Delete Screenshot" = "刪除螢幕快照";
 
@@ -231,8 +217,6 @@
 
 "Homebrew Games" = "自製遊戲";
 
-"If there is a red button on the back battery cover, press it.\nIf not, hold down buttons ①+②." = "如果後電池蓋有個紅色按鈕，按這個按鈕。\n如果沒有，按下按鈕 ①+②.";
-
 "If you change the core you current progress will be lost and save states will not work anymore." = "如果更換核心，當前進度會丟失，同時已保存的狀態將失效。";
 
 "In order to emulate some systems, BIOS files are needed due to increasing complexity of the hardware and software of modern gaming consoles. Please read our %@ for more information." = "由於現代遊戲主機軟硬體複雜度的增加，模擬部分系統需要 BIOS 檔案。請閱讀我們的 %@ 獲取更多信息。";
@@ -265,15 +249,9 @@
 
 "Low Controller Battery" = "控制器電量低";
 
-"Make sure your internet connection is active and download a suitable core." = "確保你的網際網路連線有效，然後下載一個合適的核心。";
-
-"Make your Wiimote discoverable" = "使你的 Wiimote 處於可發現狀態";
-
 "Missing Core" = "缺少核心";
 
 "Missing referenced file:" = "缺少引用檔:";
-
-"Move to Trash" = "丟到垃圾桶";
 
 "Moving Library…" = "移動遊戲庫…";
 
@@ -286,10 +264,6 @@
 "New Collection from Selection" = "從選集創建收藏";
 
 "New Collection" = "新增收藏";
-
-"New Folder" = "新增檔案夾";
-
-"New Smart Collection" = "新增智慧型收藏";
 
 "No available controllers" = "沒有可用控制器";
 
@@ -313,15 +287,7 @@
 
 "OK" = "OK";
 
-"Only files in the OpenEmu Library folder will be moved to the Trash." = "只有 OpenEmu 遊戲庫檔案夾裡的檔案會被丟到垃圾桶。";
-
-"Open Collection" = "開啟收藏";
-
-"Open Library" = "開啟遊戲庫";
-
 "OpenEmu could not find a Core to launch the game" = "OpenEmu 無法找到核心來啟動遊戲";
-
-"OpenEmu includes a save state feature that allows you to continue playing exactly where you left off." = "OpenEmu 有保存遊戲的特性，允許你從之前離開的位置繼續玩。";
 
 "OpenEmu needs a library to continue. You may choose an existing OpenEmu library or create a new one" = "OpenEmu 需要一個庫以繼續。你可以選擇一個已存在的 OpenEmu 庫或創建一個新的。";
 
@@ -338,10 +304,6 @@
 "Play" = "遊玩";
 
 "Play Game" = "開始遊戲";
-
-"Play Games (Caution)" = "開始遊戲（警告）";
-
-"Play Save Games" = "開始保存遊戲";
 
 "Play Save State" = "開始保存狀態";
 
@@ -405,8 +367,6 @@
 
 "Scanner Paused" = "掃描暫停";
 
-"Scanning Directory" = "正在掃描目錄";
-
 "Screenshots" = "螢幕快照";
 
 "Search" = "搜索";
@@ -442,8 +402,6 @@
 "Some migrations failed to complete properly" = "部分轉移未能正確完成";
 
 "Special thanks to everyone that made\nOpenEmu possible. To find out more\nabout our contributors, emulator cores,\ndocumentation, licenses and to issue\nbugs please visit us on our GitHub." = "特別感謝每個讓 OpenEmu 成為可能的\n人。要了解更多有關我們的貢獻者、\n模擬核心、文檔、許可的信息以及報告\n漏洞，請訪問我們的 GitHub。";
-
-"Start Scanning" = "開始掃描";
 
 "Quit Game" = "退出遊戲";
 
@@ -491,15 +449,11 @@
 
 "Toggle Fullscreen" = "切換全螢幕";
 
-"Trash downloaded Files" = "將已下載的檔案丟到垃圾桶";
-
 "Unexpected error:" = "意外錯誤:";
 
 "Unmute Audio" = "恢復聲音";
 
 "Update" = "更新";
-
-"Updating Library" = "正在更新遊戲庫";
 
 "User guide on BIOS files" = "BIOS 檔案用戶指南";
 
@@ -516,8 +470,6 @@
 "Won't be able to recognize it as special save state…" = "將無法識別它為特別保存狀態…";
 
 "Would you like to continue your last game?" = "你要繼續上次的遊戲嗎？";
-
-"Would you like to save your game before you quit?" = "退出前要保存你的遊戲嗎？";
 
 "Yes" = "是";
 
@@ -583,8 +535,6 @@
 
 "Last Played" = "最近運行";
 
-"Save Games" = "保存遊戲";
-
 "Play Count" = "運行次數";
 
 "Play Time" = "運行時間";
@@ -608,20 +558,6 @@
 "Increase Grid Size" = "增加圖像大小";
 
 "The emulator could not load ROM." = "模擬器無法載入 ROM。";
-
-"To assign a new key or button to %@, press this button, then press the desired key or button on your keyboard or gamepad." = "要將鍵或按鈕分配給 %@，請點此按鈕，然後按鍵盤或遊戲手把上對應的鍵或按鈕."; // Controls preferences, accessibility help
-
-"Changed button for %1$@ to %2$@." = "將 %1$@ 的按鈕更改為 %2$@。"; // Controls preferences, accessibility notification (“Changed button for Up to W.”)
-
-"Not assigned" = "未分配"; // Controls preferences, accessibility title (key is not mapped, “empty”)
-
-"OpenEmu could not download required data from the internet" = "OpenEmu 無法從網路下載所需資料";  // Setup Assistant
-
-"An error occurred while preparing the setup assistant. (%@) Make sure you are connected to the internet and try again." = "準備設置助理時出錯。(%@) 確認你已連接網際網路後重試。";  // Setup Assistant
-
-"Retry" = "重試";
-
-"Downloading core list..." = "下載核心清單...";
 
 "The %@ core has quit unexpectedly" = "%@ 核心意外退出";
 
@@ -650,10 +586,6 @@
 "Paste parameters" = "貼上參數"; // undo action: Paste parameter values
 
 "Parameters" = "參數"; // Window title: Shader parameters customisation window
-
-"New Shader Preset" = "新增著色器 Preset"; // Window title: Used to specify the name of a new shader preset
-
-"Rename Shader Preset" = "重新命名著色器 Preset"; // Window title: Used to rename an existing shader preset
 
 "A name is required." = "名稱為必填。"; // warning: Displayed when user enters a zero-length shader preset name
 

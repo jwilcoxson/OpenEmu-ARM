@@ -45,8 +45,6 @@
 
 "2" = "2";
 
-"2/6 Mode" = "2/6 Modu";
-
 "3" = "3";
 
 "4" = "4";
@@ -69,27 +67,13 @@
 
 "B" = "B";
 
-"Bottom Left Action" = "Sol Alt Aksiyonu";
-
-"Bottom Right Action" = "Sağ Alt Aksiyonu";
-
 "Button 1" = "Buton 1";
 
 "Button 1/Start" = "Bouton 1/Start";
 
 "Button 2" = "Buton 2";
 
-"Button 3" = "Buton 3";
-
-"Button 4" = "Buton 4";
-
-"Button 5" = "Buton 5";
-
-"Button 6" = "Buton 6";
-
 "C" = "C";
-
-"Change Disk Side" = "Diski Değiştir";
 
 "Clear" = "Temizle";
 
@@ -104,12 +88,6 @@
 "Enter" = "Enter";
 
 "Fire" = "Ateş";
-
-"Fire 1" = "Ateş 1";
-
-"Fire 2" = "Ateş 2";
-
-"Insert Coin" = "Jeton At";
 
 "Jump" = "Zıpla";
 
@@ -129,8 +107,6 @@
 
 "Left" = "Sol";
 
-"Left Action" = "Sol Aksiyon";
-
 "Left Trigger" = "Sol Trigger";
 
 "Lid" = "Kapak";
@@ -145,13 +121,7 @@
 
 "Option" = "Ayarlar";
 
-"Option 1" = "Ayarlar 1";
-
-"Option 2" = "Ayarlar 2";
-
 "P" = "P";
-
-"Player Start" = "Oyuncu Başla";
 
 "Power" = "Güç";
 
@@ -171,8 +141,6 @@
 
 "Right" = "Sağ";
 
-"Right Action" = "Sağ Aksiyon";
-
 "Right Trigger" = "Sağ Trigger";
 
 "Run" = "Koş";
@@ -187,13 +155,9 @@
 
 "Start" = "Başla";
 
-"Swap Joysticks" = "Joystiklerin yerini değiştir";
-
 "TV Black & White" = "Siyah & Beyaz TV";
 
 "TV Color" = "TV Rengi";
-
-"Top Action" = "Üst Aksiyon";
 
 "Trigger L" = "L Triggeri";
 
@@ -203,23 +167,7 @@
 
 "X" = "X";
 
-"X1 Up" = "X1 Yukarı";
-
-"X2 Right" = "X2 Sağ";
-
-"X3 Down" = "X3 Aşağı";
-
-"X4 Left" = "X4 Sol";
-
 "Y" = "Y";
-
-"Y1 Up" = "Y1 Yukarı";
-
-"Y2 Right" = "Y2 Sağ";
-
-"Y3 Down" = "Y3 Aşağı";
-
-"Y4 Left" = "Y4 Sol";
 
 "Z" = "Z";
 

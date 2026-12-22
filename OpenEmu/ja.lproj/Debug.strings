@@ -13,8 +13,6 @@
 
 "Reset main window size" = "メインウィンドウのサイズをリセット";
 
-"Show game titles instead of rom names" = "ROMの名前の代わりにゲームタイトルを表示する";
-
 "Manually choose system on import" = "インポート時にシステムを自分で選択";
 
 "Show autosave states in save state category" = "セーブステートカテゴリのオートセーブを表示";
@@ -44,8 +42,6 @@
 "Controls Setup" = "コントローラー設定";
 
 "Select first field after setting the last" = "設定後に最初のフィールドを選択";
-
-"Draw button mask above image" = "画像の上に重なるボタンマスクを作成";
 
 "Log HID Events" = "HID イベントを記録";
 
@@ -87,13 +83,7 @@
 
 "Threshold for analog controls bound to buttons:" = "ボタンによるアナログ操作のしきい値:";
 
-"Range: %@ to %@" = "範囲: %@ から %@";  // Range indicator tooltip for numeric text boxes in the Debug Preferences
-
-"Default Value: %@" = "デフォルト値: %@";  // Default value tooltip format in the Debug Preferences
-
 "Checked" = "チェックあり";  // Default value tooltip for checkboxes: checked default
-
-"Unchecked" = "チェックなし";  // Default value tooltip for checkboxes: unchecked default
 
 "Shaders" = "Shaders";  // TODO
 

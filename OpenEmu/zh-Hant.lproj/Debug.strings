@@ -13,8 +13,6 @@
 
 "Reset main window size" = "重設主視窗大小";
 
-"Show game titles instead of rom names" = "顯示遊戲標題而不是 ROM 名";
-
 "Manually choose system on import" = "匯入時手動選擇系統";
 
 "Show autosave states in save state category" = "在保存狀態分類中顯示自動保存狀態";
@@ -44,8 +42,6 @@
 "Controls Setup" = "控制鍵設置";
 
 "Select first field after setting the last" = "設置完最後一項後選擇第一項";
-
-"Draw button mask above image" = "在圖像上繪製按鈕蒙版";
 
 "Log HID Events" = "記錄 HID 事件";
 
@@ -87,13 +83,7 @@
 
 "Threshold for analog controls bound to buttons:" = "類比搖桿控制器\n綁定到按鈕的閾值:";
 
-"Range: %@ to %@" = "範圍: %@ 到 %@";  // Range indicator tooltip for numeric text boxes in the Debug Preferences
-
-"Default Value: %@" = "預設值: %@";  // Default value tooltip format in the Debug Preferences
-
 "Checked" = "已勾選";  // Default value tooltip for checkboxes: checked default
-
-"Unchecked" = "未勾選";  // Default value tooltip for checkboxes: unchecked default
 
 "Shaders" = "著色器";
 

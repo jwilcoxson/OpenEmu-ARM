@@ -45,8 +45,6 @@
 
 "2" = "2";
 
-"2/6 Mode" = "2/6 模式";
-
 "3" = "3";
 
 "4" = "4";
@@ -69,27 +67,13 @@
 
 "B" = "B";
 
-"Bottom Left Action" = "左下 Action";   // Intellivision
-
-"Bottom Right Action" = "右下 Action";   // Intellivision
-
 "Button 1" = "按鈕 1";
 
 "Button 1/Start" = "按鈕 1/開始";   // Sega Master System
 
 "Button 2" = "按鈕 2";
 
-"Button 3" = "按鈕 3";
-
-"Button 4" = "按鈕 4";
-
-"Button 5" = "按鈕 5";
-
-"Button 6" = "按鈕 6";
-
 "C" = "C";
-
-"Change Disk Side" = "磁碟換面";
 
 "Clear" = "Clear";   // Intellivision
 
@@ -104,12 +88,6 @@
 "Enter" = "Enter";   // Intellivision
 
 "Fire" = "開火";
-
-"Fire 1" = "開火 1";
-
-"Fire 2" = "開火 2";
-
-"Insert Coin" = "投幣";
 
 "Jump" = "Jump";
 
@@ -129,8 +107,6 @@
 
 "Left" = "左";
 
-"Left Action" = "左動作鍵";
-
 "Left Trigger" = "左扳機鍵";
 
 "Lid" = "蓋子";   // Nintendo DS
@@ -145,13 +121,7 @@
 
 "Option" = "Option";   // NeoGeo Pocket
 
-"Option 1" = "選項 1";   // Atari Lynx
-
-"Option 2" = "選項 2";   // Atari Lynx
-
 "P" = "P";
-
-"Player Start" = "玩家開始";
 
 "Power" = "Power";
 
@@ -171,8 +141,6 @@
 
 "Right" = "右";
 
-"Right Action" = "右動作鍵";
-
 "Right Trigger" = "右扳機鍵";
 
 "Run" = "Run";
@@ -187,13 +155,9 @@
 
 "Start" = "Start";
 
-"Swap Joysticks" = "交換搖桿";
-
 "TV Black & White" = "黑白電視";
 
 "TV Color" = "彩色電視";
-
-"Top Action" = "頂部 Action";   // Intellivision
 
 "Trigger L" = "扳機 L";   // Sega Saturn 3D Control Pad
 
@@ -203,23 +167,7 @@
 
 "X" = "X";
 
-"X1 Up" = "X1 上";
-
-"X2 Right" = "X2 右";
-
-"X3 Down" = "X3 下";
-
-"X4 Left" = "X4 左";
-
 "Y" = "Y";
-
-"Y1 Up" = "Y1 上";
-
-"Y2 Right" = "Y2 右";
-
-"Y3 Down" = "Y3 下";
-
-"Y4 Left" = "Y4 左";
 
 "Z" = "Z";
 

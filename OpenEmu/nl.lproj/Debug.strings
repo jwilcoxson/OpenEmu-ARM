@@ -13,8 +13,6 @@
 
 "Reset main window size" = "Herstel grootte van hoofdvenster";
 
-"Show game titles instead of rom names" = "Toon titels van spellen in plaats van namen van ROM's";
-
 "Manually choose system on import" = "Kies manueel systeem bij importeren";
 
 "Show autosave states in save state category" = "Show autosave states in save state category";
@@ -44,8 +42,6 @@
 "Controls Setup" = "Bedieningsset-up";
 
 "Select first field after setting the last" = "Selecteer eerste veld na het laatste ingesteld te hebben";
-
-"Draw button mask above image" = "Teken knopmasker boven afbeelding";
 
 "Log HID Events" = "Leg HID events vast";
 
@@ -87,13 +83,7 @@
 
 "Threshold for analog controls bound to buttons:" = "Threshold for analog controls\nbound to buttons:";    // TODO
 
-"Range: %@ to %@" = "Range: %@ to %@";  // Range indicator tooltip for numeric text boxes in the Debug Preferences // TODO
-
-"Default Value: %@" = "Default Value: %@";  // Default value tooltip format in the Debug Preferences // TODO
-
 "Checked" = "Checked";  // Default value tooltip for checkboxes: checked default // TODO
-
-"Unchecked" = "Unchecked";  // Default value tooltip for checkboxes: unchecked default // TODO
 
 "Shaders" = "Shaders";  // TODO
 

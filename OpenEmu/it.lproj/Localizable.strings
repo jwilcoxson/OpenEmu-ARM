@@ -13,8 +13,6 @@
 
 "Add" = "Aggiungi";
 
-"Add a Wiimote…" = "Collega Wiimote…";
-
 "Add Cheat…" = "Aggiungi trucco…";
 
 "Add Cheat" = "Aggiungi trucco";
@@ -26,8 +24,6 @@
 "Add to Library…" = "Aggiungi alla Libreria…";
 
 "All Games" = "Tutti i giochi";
-
-"All Homebrew" = "Tutti gli homebrew";
 
 "Already in library:" = "Già presenti nella Libreria:";
 
@@ -61,10 +57,6 @@
 
 "Auto Save State" = "Salvataggio automatico";
 
-"Bluetooth must be enabled to pair a Wii controller." = "Per collegare un controller Wii, il Bluetooth deve essere attivo.";
-
-"Bluetooth Not Enabled" = "Bluetooth disattivato";
-
 "Cancel Cover Art Download" = "Annulla scaricamento copertine";
 
 "Cancel" = "Annulla";
@@ -92,8 +84,6 @@
 "Configure Shader…" = "Configura Shader…";
 
 "Console" = "Console";
-
-"Consoles" = "Console";
 
 "Consolidate Files…" = "Raggruppa file…";
 
@@ -127,8 +117,6 @@
 
 "Could not move library data!" = "Non è stato possibile spostare i dati della Libreria!";
 
-"Couldn't load %@ plugin" = "Non è stato possibile caricare il plugin %@";
-
 "Create a personal game selection. To add to a collection, select a game from your console library and drag it to ’%@’ in the sidebar." = "Crea una raccolta di giochi personalizzata. Per aggiungere un gioco alla raccolta, selezionalo nella sua libreria console e trascinalo su \"%@\", nella barra laterale.";
 
 "Create Library…" = "Crea una Libreria…";
@@ -150,8 +138,6 @@
 "Delete Save States" = "Elimina";  // menu (same string as button for consistency with screenshots)
 
 "Delete Save" = "Elimina";  // dialog button ("Elimina salvataggio" is too long and is clipped)
-
-"Delete Saves" = "Elimina";  // dialog button (clipped for consistency with singular)
 
 "Delete Screenshot" = "Elimina";  // button & menu (clipped for consistency with plural)
 
@@ -231,8 +217,6 @@
 
 "Homebrew Games" = "Giochi homebrew";
 
-"If there is a red button on the back battery cover, press it.\nIf not, hold down buttons ①+②." = "Se c'è un pulsante rosso sul retro, premilo.\nAltrimenti, tieni premuti insieme i pulsanti ① e ②.";
-
 "If you change the core you current progress will be lost and save states will not work anymore." = "Cambiando il core i progressi attuali nel gioco saranno persi e i vecchi salvataggi emulazione smetteranno di funzionare.";
 
 "In order to emulate some systems, BIOS files are needed due to increasing complexity of the hardware and software of modern gaming consoles. Please read our %@ for more information." = "A causa della crescente complessità dell'hardware e del software delle console moderne, per emulare alcuni sistemi sono necessari dei file BIOS. Leggi il nostro %@ per informazioni più dettagliate.";
@@ -265,15 +249,9 @@
 
 "Low Controller Battery" = "Batteria controller scarica";
 
-"Make sure your internet connection is active and download a suitable core." = "Assicurati di essere connesso a Internet e scarica un core adeguato.";
-
-"Make your Wiimote discoverable" = "Rendi il Wiimote visibile";
-
 "Missing Core" = "Core mancante";
 
 "Missing referenced file:" = "Riferimento a file inesistente:";
-
-"Move to Trash" = "Cestina";  // "Sposta nel Cestino" does not fit
 
 "Moving Library…" = "Spostamento Libreria…";
 
@@ -286,10 +264,6 @@
 "New Collection from Selection" = "Nuova raccolta da selezione";
 
 "New Collection" = "Nuova raccolta";
-
-"New Folder" = "Nuova cartella";
-
-"New Smart Collection" = "Nuova raccolta smart";
 
 "No available controllers" = "Nessun controller disponibile";
 
@@ -313,15 +287,7 @@
 
 "OK" = "OK";
 
-"Only files in the OpenEmu Library folder will be moved to the Trash." = "Solo i file che si trovano nella cartella della Libreria di OpenEmu verranno spostati nel Cestino.";
-
-"Open Collection" = "Apri raccolta";
-
-"Open Library" = "Apri Libreria";
-
 "OpenEmu could not find a Core to launch the game" = "OpenEmu non ha trovato nessun core per avviare il gioco";
-
-"OpenEmu includes a save state feature that allows you to continue playing exactly where you left off." = "OpenEmu include un sistema di salvataggio che permette di continuare il gioco esattamente da dove lo avevi interrotto.";  // autosave before you quit alert description
 
 "OpenEmu needs a library to continue. You may choose an existing OpenEmu library or create a new one" = "A OpenEmu serve una Libreria per continuare. Puoi scegliere una Libreria di OpenEmu esistente o crearne una nuova";
 
@@ -338,10 +304,6 @@
 "Play" = "Avvia";
 
 "Play Game" = "Avvia gioco";
-
-"Play Games (Caution)" = "Avvia giochi (attenzione)";   // menu item which appears intead of "Play Game" if more than 1 game is selected (never appears, disabled by default by hidden pref)
-
-"Play Save Games" = "Carica salvataggio";
 
 "Play Save State" = "Carica salvataggio emulazione";
 
@@ -405,8 +367,6 @@
 
 "Scanner Paused" = "Scansione in pausa";  // scanner caption
 
-"Scanning Directory" = "Scansione cartella";  // scanner caption
-
 "Screenshots" = "Istantanee";
 
 "Search" = "Ricerca";
@@ -442,8 +402,6 @@
 "Some migrations failed to complete properly" = "Non è stato possibile completare correttamente alcune migrazioni";
 
 "Special thanks to everyone that made\nOpenEmu possible. To find out more\nabout our contributors, emulator cores,\ndocumentation, licenses and to issue\nbugs please visit us on our GitHub." = "Ringraziamenti speciali a tutti coloro che hanno\nreso OpenEmu possibile. Per saperne di più\nriguardo i contributori, i core di emulazione,\nla documentazione, le licenze, e per segnalare\nbachi, visita la nostra pagina GitHub.";
-
-"Start Scanning" = "Avvia scansione";
 
 "Quit Game" = "Arresta il gioco";
 
@@ -491,15 +449,11 @@
 
 "Toggle Fullscreen" = "Modalità a tutto schermo";
 
-"Trash downloaded Files" = "Sposta file scaricati nel cestino";
-
 "Unexpected error:" = "Errore inatteso:";
 
 "Unmute Audio" = "Attiva audio";
 
 "Update" = "Aggiorna";   // Update Core button label
-
-"Updating Library" = "Sto aggiornando la Libreria";
 
 "User guide on BIOS files" = "Manuale sui file BIOS";
 
@@ -516,8 +470,6 @@
 "Won't be able to recognize it as special save state…" = "Poi non sarà più possibile identificarlo come un salvataggio emulazione speciale…";
 
 "Would you like to continue your last game?" = "Vuoi riprendere la tua ultima partita?";
-
-"Would you like to save your game before you quit?" = "Vuoi salvare il gioco prima di uscire?";
 
 "Yes" = "Sì";
 
@@ -585,8 +537,6 @@
 
 "Last Played" = "Ultima partita";
 
-"Save Games" = "Salvataggi";
-
 "Play Count" = "N° di partite";
 
 "Play Time" = "Tempo di gioco";
@@ -610,20 +560,6 @@
 "Increase Grid Size" = "Aumenta dimensione griglia";
 
 "The emulator could not load ROM." = "L'emulatore non ha potuto caricare il file ROM.";
-
-"To assign a new key or button to %@, press this button, then press the desired key or button on your keyboard or gamepad." = "Per assegnare %@ a un altro tasto o pulsante, clicca qui, e poi premi il tasto o pulsante a cui assegnarlo sulla tastiera o sul controller."; // Controls preferences, accessibility help
-
-"Changed button for %1$@ to %2$@." = "Assegnato il pulsante %1$@ a %2$@."; // Controls preferences, accessibility notification (“Changed button for Up to W.”)
-
-"Not assigned" = "Non assegnato"; // Controls preferences, accessibility title (key is not mapped, “empty”)
-
-"OpenEmu could not download required data from the internet" = "OpenEmu non ha potuto scaricare i dati necessari da Internet";  // Setup Assistant
-
-"An error occurred while preparing the setup assistant. (%@) Make sure you are connected to the internet and try again." = "Si è verificato un errore durante la preparazione dell'assistente di installazione. (%@) Assicurati di essere connesso a Internet e riprova.";  // Setup Assistant
-
-"Retry" = "Riprova";
-
-"Downloading core list..." = "Download lista core...";
 
 "The %@ core has quit unexpectedly" = "Il core %@ si è chiuso inaspettatamente";
 
@@ -652,10 +588,6 @@
 "Paste parameters" = "Paste parameters"; // undo action: Paste parameter values, TODO
 
 "Parameters" = "Parameters"; // Window title: Shader parameters customisation window, TODO
-
-"New Shader Preset" = "New Shader Preset"; // Window title: Used to specify the name of a new shader preset, TODO
-
-"Rename Shader Preset" = "Rename Shader Preset"; // Window title: Used to rename an existing shader preset, TODO
 
 "A name is required." = "A name is required."; // warning: Displayed when user enters a zero-length shader preset name, TODO
 

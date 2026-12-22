@@ -13,8 +13,6 @@
 
 "Reset main window size" = "Restablecer tamaño de ventana principal";
 
-"Show game titles instead of rom names" = "Mostrar títulos de juegos en lugar de nombres de roms";
-
 "Manually choose system on import" = "Elegir sistema manualmente al importar";
 
 "Show autosave states in save state category" = "Mostrar guardado automático de estados en categoría de estado guardado";
@@ -44,8 +42,6 @@
 "Controls Setup" = "Configuración de mandos";
 
 "Select first field after setting the last" = "Seleccionar primer campo después de configurar el último";
-
-"Draw button mask above image" = "Dibujar máscara sobre imagen del botón";
 
 "Log HID Events" = "Registro de eventos de HID";
 
@@ -87,13 +83,7 @@
 
 "Threshold for analog controls bound to buttons:" = "Umbral para controles analógicos\nvinculados a botones:";
 
-"Range: %@ to %@" = "Rango: %@ a %@";
-
-"Default Value: %@" = "Valor por defecto: %@";
-
 "Checked" = "Marcado";
-
-"Unchecked" = "No marcado";
 
 "Shaders" = "Sombreados";
 

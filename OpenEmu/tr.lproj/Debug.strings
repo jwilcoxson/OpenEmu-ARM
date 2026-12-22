@@ -13,8 +13,6 @@
 
 "Reset main window size" = "Ana Pencere Boyutunu Sıfırla";
 
-"Show game titles instead of rom names" = "Rom isimleri yerine oyın başlıklarını göster";
-
 "Manually choose system on import" = "İmport edilecek sistemi elle seç";
 
 "Show autosave states in save state category" = "Kayıt durumu kategorisinde oto-kayıt durumlarını göster";
@@ -44,8 +42,6 @@
 "Controls Setup" = "Kontrol Ayarları";
 
 "Select first field after setting the last" = "Son ayarı yaptıktan sonra ilk alanı seç";
-
-"Draw button mask above image" = "Resmin üzerine buton maskesi çiz";
 
 "Log HID Events" = "HID olaylarını göster";
 
@@ -87,13 +83,7 @@
 
 "Threshold for analog controls bound to buttons:" = "Düğmelere bağlı analog kontroller için eşik değeri:";
 
-"Range: %@ to %@" = "Sınır: %@ to %@";  // Range indicator tooltip for numeric text boxes in the Debug Preferences
-
-"Default Value: %@" = "Varsayılan Değer: %@";  // Default value tooltip format in the Debug Preferences
-
 "Checked" = "Seçili";  // Default value tooltip for checkboxes: checked default
-
-"Unchecked" = "Seçili Değil";  // Default value tooltip for checkboxes: unchecked default
 
 "Shaders" = "Grafik Efektleri";
 

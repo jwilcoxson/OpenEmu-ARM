@@ -45,8 +45,6 @@
 
 "2" = "2";
 
-"2/6 Mode" = "2/6 ボタン モード";
-
 "3" = "3";
 
 "4" = "4";
@@ -69,27 +67,13 @@
 
 "B" = "B";
 
-"Bottom Left Action" = "Bottom Left Action";
-
-"Bottom Right Action" = "Bottom Right Action";
-
 "Button 1" = "ボタン 1";
 
 "Button 1/Start" = "ボタン 1/スタート";
 
 "Button 2" = "ボタン 2";
 
-"Button 3" = "ボタン 3";
-
-"Button 4" = "ボタン 4";
-
-"Button 5" = "ボタン 5";
-
-"Button 6" = "ボタン 6";
-
 "C" = "C";
-
-"Change Disk Side" = "ディスクを変更";
 
 "Clear" = "Clear";
 
@@ -104,12 +88,6 @@
 "Enter" = "Enter";
 
 "Fire" = "ファイア";
-
-"Fire 1" = "ファイア 1";
-
-"Fire 2" = "ファイア 2";
-
-"Insert Coin" = "コイン投入";
 
 "Jump" = "Jump";   // TODO
 
@@ -129,8 +107,6 @@
 
 "Left" = "左";
 
-"Left Action" = "左アクション";
-
 "Left Trigger" = "左トリガー";
 
 "Lid" = "本体の開閉";
@@ -145,13 +121,7 @@
 
 "Option" = "オプション";
 
-"Option 1" = "オプション 1";
-
-"Option 2" = "オプション 2";
-
 "P" = "P";
-
-"Player Start" = "プレイヤー開始";
 
 "Power" = "Power";
 
@@ -171,8 +141,6 @@
 
 "Right" = "右";
 
-"Right Action" = "右アクション";
-
 "Right Trigger" = "右トリガー";
 
 "Run" = "ラン";
@@ -187,13 +155,9 @@
 
 "Start" = "スタート";
 
-"Swap Joysticks" = "Swap Joysticks";   // TODO
-
 "TV Black & White" = "テレビタイプ 白黒";
 
 "TV Color" = "テレビタイプ カラー";
-
-"Top Action" = "Top Action";
 
 "Trigger L" = "Trigger L";   // TODO
 
@@ -203,23 +167,7 @@
 
 "X" = "X";
 
-"X1 Up" = "X1 上";
-
-"X2 Right" = "X2 右";
-
-"X3 Down" = "X3 下";
-
-"X4 Left" = "X4 左";
-
 "Y" = "Y";
-
-"Y1 Up" = "Y1 上";
-
-"Y2 Right" = "Y2 右";
-
-"Y3 Down" = "Y3 下";
-
-"Y4 Left" = "Y4 左";
 
 "Z" = "Z";
 
