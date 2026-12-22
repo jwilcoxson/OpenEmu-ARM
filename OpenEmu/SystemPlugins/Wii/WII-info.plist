@@ -573,8 +573,6 @@
 	<integer>4</integer>
 	<key>OEResponderClassKey</key>
 	<string>OEWiiSystemResponder</string>
-	<key>OESystemIcon</key>
-	<string>wii_library</string>
 	<key>OESystemIdentifier</key>
 	<string>openemu.system.wii</string>
 	<key>OESystemName</key>

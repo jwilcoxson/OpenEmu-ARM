@@ -47,7 +47,7 @@ final class GameViewController: NSViewController {
     
     private var scaledView: OEScaledGameLayerView!
     private(set) var gameView: OEGameLayerView!
-    private var notificationView: OEGameLayerNotificationView!
+    private let notifications = GameNotificationModel()
     
     var controlsWindow: GameControlsBar!
     weak var document: OEGameDocument!
@@ -82,9 +82,8 @@ final class GameViewController: NSViewController {
         scaledView.contentView = gameView
         scaledView.setContentViewSizeFill(animated: false)
         
-        notificationView = OEGameLayerNotificationView(frame: NSRect(x: 0, y: 0, width: 28, height: 28))
+        let notificationView = GameNotificationHost(model: notifications)
         notificationView.translatesAutoresizingMaskIntoConstraints = false
-        notificationView.cell?.setAccessibilityElement(false)
         view.addSubview(notificationView)
         
         NSLayoutConstraint.activate([
@@ -286,26 +285,26 @@ extension GameViewController: OEGameViewDelegate {
 extension GameViewController {
     
     func showQuickSaveNotification() {
-        notificationView.showQuickSave()
+        notifications.flash(.quickSave)
     }
     
     func showScreenShotNotification() {
-        notificationView.showScreenShot()
+        notifications.flash(.screenshot)
     }
     
     func showFastForwardNotification(_ enable: Bool) {
-        notificationView.showFastForward(enabled: enable)
+        notifications.setFastForwarding(enable)
     }
     
     func showRewindNotification(_ enable: Bool) {
-        notificationView.showRewind(enabled: enable)
+        notifications.setRewinding(enable)
     }
     
     func showStepForwardNotification() {
-        notificationView.showStepForward()
+        notifications.flash(.stepForward)
     }
     
     func showStepBackwardNotification() {
-        notificationView.showStepBackward()
+        notifications.flash(.stepBackward)
     }
 }

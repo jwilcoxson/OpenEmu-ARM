@@ -63,10 +63,6 @@ final class OEDBSystem: OEDBItem {
         return OESystemPlugin.systemPlugin(forIdentifier: systemIdentifier)
     }
     
-    var icon: NSImage? {
-        return plugin?.systemIcon
-    }
-    
     var name: String {
         return plugin?.systemName ?? lastLocalizedName
     }
@@ -262,7 +258,6 @@ final class OEDBSystem: OEDBItem {
 }
 
 extension OEDBSystem: SidebarItem {
-    var sidebarIcon: NSImage? { icon }
     var sidebarName: String { name }
     var sidebarID: String? { systemIdentifier }
     var isEditableInSidebar: Bool { false }
@@ -284,7 +279,6 @@ extension OEDBSystem: GameCollectionViewItemProtocol {
 // MARK: - Debug
 
 #if DEBUG
-@available(macOS 11.0, *)
 extension OEDBSystem {
     
     func dump(prefix: String = "---") {

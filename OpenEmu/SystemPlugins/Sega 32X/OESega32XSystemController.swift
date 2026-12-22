@@ -26,25 +26,6 @@ import Foundation
 import OpenEmuSystem
 
 class OESega32XSystemController: OESystemController {
-    override var systemIcon: NSImage? {
-        let imageName: String
-        if OELocalizationHelper.shared.isRegionJPN {
-            imageName = "32x_jp_library"
-        } else if OELocalizationHelper.shared.isRegionEU {
-            imageName = "32x_eu_library"
-        } else {
-            imageName = "32x_na_library"
-        }
-
-        var image = NSImage(named: imageName)
-        if image == nil {
-            let bundle = Bundle(for: Self.self)
-            image = bundle.image(forResource: imageName)
-            image?.setName(imageName)
-        }
-        return image
-    }
-
     override func canHandle(_ file: OEFile) -> OEFileSupport {
         if file.fileExtension != "bin" {
             return .uncertain

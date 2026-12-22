@@ -61,10 +61,14 @@ final class PreferencesWindowController: NSWindowController {
         preferencesTabViewController = PreferencesTabViewController()
         self.window?.contentView = preferencesTabViewController.view
         
-        if #available(macOS 11.0, *) {
-            window?.toolbarStyle = .preference
-            window?.titlebarSeparatorStyle = .line
-        }
+        let toolbar = NSToolbar(identifier: "OEPreferencesToolbar")
+        toolbar.delegate = self
+        toolbar.displayMode = .iconOnly
+        toolbar.centeredItemIdentifiers = [.settingsTabs]
+        window?.toolbar = toolbar
+        window?.toolbarStyle = .unified
+        window?.titleVisibility = .hidden
+        window?.titlebarSeparatorStyle = .line
         
         window!.center()
     }
@@ -82,7 +86,7 @@ final class PreferencesWindowController: NSWindowController {
         selectPaneWithTabViewIdentifier(identifier)
         
         // If selected, the controls preference pane performs additional work using the notification.
-        if let controlsPane = preferencesTabViewController.tabView.selectedTabViewItem?.viewController as? PrefControlsController {
+        if let controlsPane = preferencesTabViewController.tabView.selectedTabViewItem?.viewController as? ControlsPaneController {
             controlsPane.preparePane(with: notification)
         }
     }
@@ -96,6 +100,23 @@ final class PreferencesWindowController: NSWindowController {
         }
         
         preferencesTabViewController.tabView.selectTabViewItem(at: index)
+    }
+}
+
+private extension NSToolbarItem.Identifier {
+    static let settingsTabs = Self("OEPreferencesTabs")
+}
+
+extension PreferencesWindowController: NSToolbarDelegate {
+    
+    func toolbarDefaultItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] { [.settingsTabs] }
+    func toolbarAllowedItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] { [.settingsTabs] }
+    
+    func toolbar(_ toolbar: NSToolbar, itemForItemIdentifier identifier: NSToolbarItem.Identifier, willBeInsertedIntoToolbar flag: Bool) -> NSToolbarItem? {
+        guard identifier == .settingsTabs else { return nil }
+        let item = NSToolbarItem(itemIdentifier: identifier)
+        item.view = preferencesTabViewController.tabPicker
+        return item
     }
 }
 
@@ -152,25 +173,31 @@ final class PreferencesTabViewController: NSTabViewController {
     /// Used to track when viewDidLoad has completed so that the default pane index selection of 0 doesn't get recorded in tabView(_:, didSelectTabViewItem:).
     fileprivate var viewDidLoadFinished = false
     
+    /// The window's toolbar shows this.
+    let tabPicker = NSSegmentedControl()
+    
     override func viewDidLoad() {
         
         super.viewDidLoad()
         
-        tabStyle = .toolbar
+        tabStyle = .unspecified
+        tabPicker.trackingMode = .selectOne
+        tabPicker.target = self
+        tabPicker.action = #selector(pickTab)
         
         // The collection of preference panes to add.
         var preferencePanes: [PreferencePane] = [
-            PrefLibraryController(),
-            PrefGameplayController(),
-            PrefControlsController(),
-            PrefCoresController(),
-            PrefBiosController()
+            SettingsPaneController("Library") { LibrarySettingsView() },
+            SettingsPaneController("Gameplay") { GameplaySettingsView() },
+            ControlsPaneController(),
+            SettingsPaneController("Cores") { CoresSettingsView() },
+            SettingsPaneController("System Files") { SystemFilesSettingsView() },
         ]
         
         // Check if the debug pane should be included.
         let defaults = UserDefaults.standard
         if defaults.bool(forKey: PreferencesWindowController.debugModeKey) {
-            preferencePanes.append(PrefDebugController())
+            preferencePanes.append(Self.makeDebugPane())
         }
         
         // Add tab view items for each preference pane.
@@ -213,6 +240,7 @@ final class PreferencesTabViewController: NSTabViewController {
     override func tabView(_ tabView: NSTabView, didSelect tabViewItem: NSTabViewItem?) {
         
         super.tabView(tabView, didSelect: tabViewItem)
+        tabPicker.selectedSegment = selectedTabViewItemIndex
         
         guard viewDidLoadFinished else {
             return
@@ -228,11 +256,24 @@ final class PreferencesTabViewController: NSTabViewController {
         
         let item = NSTabViewItem(viewController: pane)
         
-        item.image = pane.icon
         item.identifier = pane.panelTitle
         item.label = NSLocalizedString(pane.panelTitle, comment: "")
         
         addTabViewItem(item)
+        updateTabPicker()
+    }
+    
+    @objc private func pickTab() {
+        selectedTabViewItemIndex = tabPicker.selectedSegment
+    }
+    
+    private func updateTabPicker() {
+        tabPicker.segmentCount = tabViewItems.count
+        for (index, item) in tabViewItems.enumerated() {
+            tabPicker.setLabel(item.label, forSegment: index)
+        }
+        tabPicker.selectedSegment = selectedTabViewItemIndex
+        tabPicker.sizeToFit()
     }
     
     func updateWindowTitle() {
@@ -263,19 +304,24 @@ final class PreferencesTabViewController: NSTabViewController {
     
     // MARK: - Debug Pane Visibility
     
+    private static func makeDebugPane() -> PreferencePane {
+        SettingsPaneController("Secrets") { DebugSettingsView() }
+    }
+    
     func toggleDebugPaneVisibility() {
         
-        if let debugPaneIndex = children.firstIndex(where: { $0 is PrefDebugController }) {
+        if let debugPaneIndex = children.firstIndex(where: { $0 is SettingsPaneController<DebugSettingsView> }) {
             
             if selectedTabViewItemIndex == debugPaneIndex {
                 tabView.selectTabViewItem(at: 0)
             }
             
             removeChild(at: debugPaneIndex)
+            updateTabPicker()
             
         } else {
             
-            addTabViewItem(with: PrefDebugController())
+            addTabViewItem(with: Self.makeDebugPane())
         }
     }
 }

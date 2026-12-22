@@ -121,8 +121,8 @@ extension GameViewController: NSTouchBarDelegate {
             let item = NSCustomTouchBarItem(identifier: identifier)
             item.customizationLabel = NSLocalizedString("Save States", comment: "")
             
-            let segmentImages = [NSImage(named: "quick_save_touch_bar_template")!,
-                                 NSImage(named: "quick_load_touch_bar_template")!]
+            let segmentImages = [NSImage(systemSymbolName: "square.and.arrow.down", accessibilityDescription: NSLocalizedString("Quick Save", comment: ""))!,
+                                 NSImage(systemSymbolName: "square.and.arrow.up", accessibilityDescription: NSLocalizedString("Quick Load", comment: ""))!]
             
             let segmentedControl = NSSegmentedControl(images: segmentImages, trackingMode: .momentary, target: nil, action: #selector(saveStatesControlsTouched(_:)))
             

@@ -164,10 +164,8 @@ class AppDelegate: NSObject {
             OEDBSaveStatesMedia.showsQuickSavesKey: true,
             OEForcePopoutGameWindowKey: true,
             OEPopoutGameWindowIntegerScalingOnlyKey: true,
-            OEGameLayerNotificationView.OEShowNotificationsKey : true,
+            GameNotificationModel.showsNotificationsKey : true,
             OEAppearance.Application.key: OEAppearance.Application.dark.rawValue,
-            OEAppearance.HUDBar.key: OEAppearance.HUDBar.vibrant.rawValue,
-            OEAppearance.ControlsPrefs.key: OEAppearance.ControlsPrefs.wood.rawValue,
             OEGameCoreManagerModePreferenceKey: NSStringFromClass(OEXPCGameCoreManager.self),
         ])
         
@@ -450,19 +448,17 @@ class AppDelegate: NSObject {
         // Set up OEBindingsController.
         _ = OEBindingsController.self
         let dm = OEDeviceManager.shared
-        if #available(macOS 10.15, *) {
-            switch dm.accessType {
-            case .unknown:
-                dm.requestAccess()
-                
-            case .denied:
-                DispatchQueue.main.async {
-                    self.showInputMonitoringPermissionsAlert()
-                }
-                
-            default:
-                break
+        switch dm.accessType {
+        case .unknown:
+            dm.requestAccess()
+            
+        case .denied:
+            DispatchQueue.main.async {
+                self.showInputMonitoringPermissionsAlert()
             }
+            
+        default:
+            break
         }
     }
     
@@ -476,11 +472,7 @@ class AppDelegate: NSObject {
         alert.messageText = NSLocalizedString("ALERT_INPUT_MONITORING_HEADLINE", comment:"Headline for Input Monitoring permissions")
         var informativeText = NSLocalizedString("ALERT_INPUT_MONITORING_PART1", comment:"Message for Input Monitoring permissions")
         informativeText += "\n\n"
-        if #available(macOS 12.0, *) {
-            informativeText += NSLocalizedString("ALERT_INPUT_MONITORING_PART2_MONTEREY", comment:"Message for Input Monitoring permissions")
-        } else {
-            informativeText += NSLocalizedString("ALERT_INPUT_MONITORING_PART2", comment:"Message for Input Monitoring permissions")
-        }
+        informativeText += NSLocalizedString("ALERT_INPUT_MONITORING_PART2_MONTEREY", comment:"Message for Input Monitoring permissions")
         alert.informativeText = informativeText
         alert.defaultButtonTitle = NSLocalizedString("Open System Preferences", comment:"")
         alert.alternateButtonTitle = NSLocalizedString("Ignore", comment: "")
@@ -913,7 +905,7 @@ extension AppDelegate: NSMenuDelegate {
     func application(_ sender: NSApplication, openFiles filenames: [String]) {
         let urls = filenames.compactMap { URL(fileURLWithPath: $0) }
         
-        guard UserDefaults.standard.bool(forKey: SetupAssistant.hasFinishedKey) else {
+        guard UserDefaults.standard.bool(forKey: WelcomeController.hasFinishedKey) else {
             NSApp.reply(toOpenOrPrint: .cancel)
             return
         }
@@ -1027,12 +1019,8 @@ extension AppDelegate: NSMenuDelegate {
             }
         }
         
-        if #available(macOS 13.0, *) {
-            // Workaround; the documents in NSApp.orderedDocuments are not yet in the correct order on Ventura,
-            // so when switching between game documents, the previous one would be chosen to handle input.
-            DispatchQueue.main.async(execute: block)
-        } else {
-            block()
-        }
+        // Workaround; the documents in NSApp.orderedDocuments are not yet in the correct order on Ventura,
+        // so when switching between game documents, the previous one would be chosen to handle input.
+        DispatchQueue.main.async(execute: block)
     }
 }

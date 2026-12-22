@@ -112,8 +112,6 @@
 	<integer>2</integer>
 	<key>OEResponderClassKey</key>
 	<string>OESG1000SystemResponder</string>
-	<key>OESystemIcon</key>
-	<string>sg1000_library</string>
 	<key>OESystemIdentifier</key>
 	<string>openemu.system.sg1000</string>
 	<key>OESystemName</key>

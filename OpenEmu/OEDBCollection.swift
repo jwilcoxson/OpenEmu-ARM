@@ -44,7 +44,6 @@ class OEDBCollection: OEDBItem {
 // MARK: - SidebarItem
 
 extension OEDBCollection: SidebarItem {
-    var sidebarIcon: NSImage? { NSImage(named: "collection_simple") }
     var sidebarName: String { name }
     var sidebarID: String? { permanentIDURI.absoluteString }
     var isEditableInSidebar: Bool { true }

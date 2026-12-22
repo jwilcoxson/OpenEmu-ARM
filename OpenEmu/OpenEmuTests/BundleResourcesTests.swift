@@ -39,23 +39,5 @@ class BundleResourcesTests: XCTestCase {
         
         let databaseModel = try XCTUnwrap(Bundle.main.url(forResource: "OEDatabase", withExtension: "momd"))
         XCTAssertNotNil(NSManagedObjectModel(contentsOf: databaseModel))
-        
-        let composition = try XCTUnwrap(Bundle.main.path(forResource: "OE Startup", ofType: "qtz"))
-        XCTAssertNotNil(QCComposition(file: composition))
-    }
-    
-    func testAssetCatalogResources() {
-        XCTAssertNotNil(NSColor(named: "blank_slate_box_text"))
-        
-        XCTAssertNotNil(NSImage(named: "game_scanner_cancel"))
-        XCTAssertNotNil(NSImage(named: "game_scanner_continue"))
-        XCTAssertNotNil(NSImage(named: "game_scanner_pause"))
-        XCTAssertNotNil(NSImage(named: "grid_slider_max"))
-        XCTAssertNotNil(NSImage(named: "grid_slider_min"))
-        XCTAssertNotNil(NSImage(named: "missing_artwork"))
-        XCTAssertNotNil(NSImage(named: "quick_load_touch_bar_template"))
-        XCTAssertNotNil(NSImage(named: "quick_save_touch_bar_template"))
-        XCTAssertNotNil(NSImage(named: "spinner"))
-        XCTAssertNotNil(NSImage(named: "wood_knob_vertical"))
     }
 }

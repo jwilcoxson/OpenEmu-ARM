@@ -290,26 +290,22 @@ final class GameWindowController: NSWindowController {
     
     func fullScreenContentSizeForScreen(_ screen: NSScreen) -> CGSize {
         var screenSize = screen.frame.size
-        if #available(macOS 12.0, *) {
-            let safeAreaInsets = screen.safeAreaInsets
-            if safeAreaInsets.top > 0 {
-                // HACK(sgc): only adjust if there is an integrated camera inset
-                let ss = screen.frame.size
-                screenSize = CGSize(width: ss.width - (safeAreaInsets.left + safeAreaInsets.right),
-                                    height: ss.height - (safeAreaInsets.top + safeAreaInsets.bottom + Self.extraMarginForFullScreenWithSafeArea))
-            }
+        let safeAreaInsets = screen.safeAreaInsets
+        if safeAreaInsets.top > 0 {
+            // HACK(sgc): only adjust if there is an integrated camera inset
+            let ss = screen.frame.size
+            screenSize = CGSize(width: ss.width - (safeAreaInsets.left + safeAreaInsets.right),
+                                height: ss.height - (safeAreaInsets.top + safeAreaInsets.bottom + Self.extraMarginForFullScreenWithSafeArea))
         }
         return screenSize
     }
     
     func fullScreenWindowFrameForScreen(_ screen: NSScreen) -> NSRect {
         var screenFrame = screen.frame
-        if #available(macOS 12.0, *) {
-            // adjust frame based on insets
-            let safeArea = screen.safeAreaInsets;
-            screenFrame.origin = screenFrame.origin.applying(.identity.translatedBy(x: safeArea.left, y: safeArea.top))
-            screenFrame.size   = fullScreenContentSizeForScreen(screen)
-        }
+        // adjust frame based on insets
+        let safeArea = screen.safeAreaInsets;
+        screenFrame.origin = screenFrame.origin.applying(.identity.translatedBy(x: safeArea.left, y: safeArea.top))
+        screenFrame.size   = fullScreenContentSizeForScreen(screen)
         return screenFrame
     }
     
@@ -631,9 +627,7 @@ extension GameWindowController: NSWindowDelegate {
     
     func windowWillEnterFullScreen(_ notification: Notification) {
         guard let window = notification.object as? NSWindow else {
-            if #available(macOS 11.0, *) {
-                Logger.default.error("\(#function): Expected NSWindow")
-            }
+            Logger.default.error("\(#function): Expected NSWindow")
             
             return
         }
@@ -708,9 +702,7 @@ extension GameWindowController: NSWindowDelegate {
     
     func windowDidEnterFullScreen(_ notification: Notification) {
         guard let window = notification.object as? NSWindow else {
-            if #available(macOS 11.0, *) {
-                Logger.default.error("windowDidEnterFullScreen: Expected NSWindow")
-            }
+            Logger.default.error("windowDidEnterFullScreen: Expected NSWindow")
             
             return
         }
@@ -740,9 +732,7 @@ extension GameWindowController: NSWindowDelegate {
         }
         
         if window.isAdaptiveSyncSchedulingAvailable {
-            if #available(macOS 11.0, *) {
-                Logger.default.debug("Enabling adaptive sync.")
-            }
+            Logger.default.debug("Enabling adaptive sync.")
             gameDocument.setAdaptiveSyncEnabled(true)
             adaptiveSyncWasEnabled = true
         }
@@ -829,9 +819,7 @@ extension GameWindowController: NSWindowDelegate {
     
     func windowDidExitFullScreen(_ notification: Notification) {
         guard let window = notification.object as? NSWindow else {
-            if #available(macOS 11.0, *) {
-                Logger.default.error("windowDidExitFullScreen: Expected NSWindow")
-            }
+            Logger.default.error("windowDidExitFullScreen: Expected NSWindow")
             
             return
         }
@@ -917,9 +905,6 @@ private class ScreenshotWindow: NSWindow {
 
 extension NSScreen {
     var isAdaptiveSyncSupported: Bool {
-        guard #available(macOS 12.0, *) else {
-            return false
-        }
         // Source: https://developer.apple.com/wwdc21/10147?time=357
         return minimumRefreshInterval != maximumRefreshInterval
     }

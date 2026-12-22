@@ -25,7 +25,6 @@
 import Cocoa
 
 protocol PreferencePane: NSViewController {
-    var icon: NSImage? { get }
     var panelTitle: String { get }
     var viewSize: NSSize { get }
 }

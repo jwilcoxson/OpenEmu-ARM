@@ -41,6 +41,7 @@ class GameDocumentController: NSDocumentController {
         }
         
         super.addDocument(document)
+        NotificationCenter.default.post(name: .gameDocumentsDidChange, object: self)
     }
     
     override func removeDocument(_ document: NSDocument) {
@@ -50,6 +51,7 @@ class GameDocumentController: NSDocumentController {
         }
         
         super.removeDocument(document)
+        NotificationCenter.default.post(name: .gameDocumentsDidChange, object: self)
     }
     
     private func sendDelegateCallback(toTarget target: AnyObject, selector: Selector, documentController: NSDocumentController, didReviewAll: Bool, contextInfo: UnsafeMutableRawPointer?) {
@@ -195,5 +197,6 @@ class GameDocumentController: NSDocumentController {
 }
 
 extension NSNotification.Name {
+    static let gameDocumentsDidChange = NSNotification.Name("OEGameDocumentsDidChange")
     static let OEGameDocumentSetupDidFinish = NSNotification.Name("OEGameDocumentSetupDidFinish")
 }

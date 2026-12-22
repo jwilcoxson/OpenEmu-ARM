@@ -276,8 +276,6 @@
 	<string>OEXboxSystemResponder</string>
 	<key>OESystemCoverAspectRatio</key>
 	<string>1.41</string>
-	<key>OESystemIcon</key>
-	<string>xbox_library</string>
 	<key>OESystemIdentifier</key>
 	<string>openemu.system.xbox</string>
 	<key>OESystemMedia</key>

@@ -111,8 +111,6 @@
 	<integer>1</integer>
 	<key>OEResponderClassKey</key>
 	<string>OEGGSystemResponder</string>
-	<key>OESystemIcon</key>
-	<string>gamegear_library</string>
 	<key>OESystemIdentifier</key>
 	<string>openemu.system.gg</string>
 	<key>OESystemName</key>

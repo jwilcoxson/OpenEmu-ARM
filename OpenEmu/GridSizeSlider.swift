@@ -46,10 +46,10 @@ final class GridSizeSlider: NSView {
         slider = NSSlider(value: 1.0, minValue: 0.5, maxValue: 2.5, target: nil, action: nil)
         slider.controlSize = .small
         
-        minButton = NSButton(image: NSImage(named: "grid_slider_min")!, target: nil, action: nil)
+        minButton = NSButton(image: NSImage(systemSymbolName: "square.grid.3x3.fill", accessibilityDescription: nil)!, target: nil, action: nil)
         minButton.isBordered = false
         
-        maxButton = NSButton(image: NSImage(named: "grid_slider_max")!, target: nil, action: nil)
+        maxButton = NSButton(image: NSImage(systemSymbolName: "square.grid.2x2.fill", accessibilityDescription: nil)!, target: nil, action: nil)
         maxButton.isBordered = false
         
         bind(NSBindingName(rawValue: #keyPath(target)), to: slider!, withKeyPath: #keyPath(NSSlider.target), options: nil)

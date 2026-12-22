@@ -46,7 +46,8 @@ final class GameControlsBar: NSWindow {
     @objc var canShow = true
     private var eventMonitor: Any?
     private var fadeTimer: Timer?
-    private var controlsView: GameControlsBarView!
+    private let model = GameControlsBarModel()
+    private weak var host: GameControlsBarHost?
     weak var gameViewController: GameViewController!
     private var lastGameWindowFrame = NSRect.zero
     private var lastMouseMovement: Date! {
@@ -80,46 +81,33 @@ final class GameControlsBar: NSWindow {
                 nc.addObserver(self, selector: #selector(gameWindowDidEnterFullScreen(_:)), name: NSWindow.didEnterFullScreenNotification, object: gameWindow)
                 nc.addObserver(self, selector: #selector(gameWindowWillExitFullScreen(_:)), name: NSWindow.willExitFullScreenNotification, object: gameWindow)
                 
-                controlsView.reflectFullScreen(gameWindow.isFullScreen)
+                model.isFullScreen = gameWindow.isFullScreen
             }
         }
     }
     
     init(gameViewController controller: GameViewController) {
-        let useNew = OEAppearance.hudBar == .vibrant
+        super.init(contentRect: NSRect(origin: .zero, size: GameControlsBarView.size), styleMask: [.titled, .fullSizeContentView], backing: .buffered, defer: true)
         
-        var barRect: NSRect
-        if useNew {
-            barRect = NSRect(x: 0, y: 0, width: 442, height: 42)
-        } else {
-            barRect = NSRect(x: 0, y: 0, width: 442, height: 45)
-        }
-        
-        super.init(contentRect: barRect, styleMask: useNew ? .titled : .borderless, backing: .buffered, defer: true)
-        
-        isMovableByWindowBackground = true
         animationBehavior = .none
-        
         gameViewController = controller
-        
-        if useNew {
-            titlebarAppearsTransparent = true
-            titleVisibility = .hidden
-            styleMask.insert(.fullSizeContentView)
-            appearance = NSAppearance(named: .vibrantDark)
-            
-            let veView = NSVisualEffectView()
-            veView.material = .hudWindow
-            veView.state = .active
-            contentView = veView
-        } else {
-            backgroundColor = .clear
-        }
+        titlebarAppearsTransparent = true
+        titleVisibility = .hidden
+        appearance = NSAppearance(named: .vibrantDark)
         alphaValue = 0
         
-        let barView = GameControlsBarView(frame: barRect)
-        contentView?.addSubview(barView)
-        controlsView = barView
+        let background = NSVisualEffectView()
+        background.material = .hudWindow
+        background.state = .active
+        contentView = background
+        
+        let host = GameControlsBarHost(rootView: GameControlsBarView(model: model, actions: makeActions()))
+        host.sizingOptions = []
+        host.safeAreaRegions = []
+        host.frame = background.bounds
+        host.autoresizingMask = [.width, .height]
+        background.addSubview(host)
+        self.host = host
         
         eventMonitor = NSEvent.addLocalMonitorForEvents(matching: .mouseMoved) { [weak self] event in
             if NSApp.isActive, let self = self, let gameWindow = self.gameWindow, gameWindow.isMainWindow {
@@ -149,6 +137,27 @@ final class GameControlsBar: NSWindow {
         }
         
         gameWindow = nil
+    }
+    
+    private func makeActions() -> GameControlsBarView.Actions {
+        GameControlsBarView.Actions(
+            stop: { [weak self] in self?.gameWindow?.performClose(nil) },
+            togglePause: { [weak self] in self?.gameViewController?.document.toggleEmulationPaused(nil) },
+            restart: { [weak self] in self?.gameViewController?.document.resetEmulation(nil) },
+            showSaveMenu: { [weak self] in self?.popUp(self?.saveMenu, below: $0) },
+            showOptionsMenu: { [weak self] in self?.popUp(self?.optionsMenu, below: $0) },
+            mute: { [weak self] in self?.gameViewController?.document.mute(nil) },
+            unmute: { [weak self] in self?.gameViewController?.document.unmute(nil) },
+            setVolume: { [weak self] in self?.gameViewController?.document.setVolume($0, asDefault: true) },
+            toggleFullScreen: { [weak self] in self?.gameWindow?.toggleFullScreen(nil) })
+    }
+    
+    /// Lets the button finish its click first; a menu blocks until it closes.
+    private func popUp(_ menu: NSMenu?, below frame: CGRect) {
+        DispatchQueue.main.async { [weak self] in
+            guard let host = self?.host else { return }
+            menu?.popUp(positioning: nil, at: NSPoint(x: frame.minX, y: frame.maxY), in: host)
+        }
     }
     
     override var canBecomeKey: Bool {
@@ -312,21 +321,21 @@ final class GameControlsBar: NSWindow {
     // MARK: - Updating UI States
     
     func reflectVolume(_ volume: Float) {
-        controlsView.reflectVolume(volume)
+        model.volume = volume
     }
     
     func reflectEmulationPaused(_ isPaused: Bool) {
-        controlsView.reflectEmulationPaused(isPaused)
+        model.isPaused = isPaused
     }
     
     @objc private func gameWindowDidEnterFullScreen(_ notification: Notification) {
-        controlsView.reflectFullScreen(true)
+        model.isFullScreen = true
         // Show HUD because fullscreen animation makes the cursor appear
         performMouseMoved()
     }
     
     @objc private func gameWindowWillExitFullScreen(_ notification: Notification) {
-        controlsView.reflectFullScreen(false)
+        model.isFullScreen = false
     }
     
     // MARK: - Menus

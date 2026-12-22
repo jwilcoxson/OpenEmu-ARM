@@ -193,8 +193,6 @@
 	<string>OEDCSystemResponder</string>
 	<key>OESystemCoverAspectRatio</key>
 	<string>1</string>
-	<key>OESystemIcon</key>
-	<string>dc_library</string>
 	<key>OESystemIdentifier</key>
 	<string>openemu.system.dc</string>
 	<key>OESystemName</key>

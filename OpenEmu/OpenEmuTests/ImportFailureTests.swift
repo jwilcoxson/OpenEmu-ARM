@@ -37,7 +37,6 @@ class ImportFailureTests: XCTestCase, ROMImporterDelegate {
     var cueSheetError: Bool?
     var notPlainTextFileError: Int?
     
-    @available(macOS 13.0, *)
     func testBundleResources() throws {
         let url = URL(filePath: #filePath)
             .deletingLastPathComponent()
