@@ -6,6 +6,7 @@ int main(int argc, char **argv)
         NSString *systems = @(argv[1]);
         NSDictionary *expected = @{@"psx.chd": @"PlayStation", @"ps2.chd": @"PlayStation 2",
                                    @"dvd.chd": @"PlayStation 2", @"dc.chd": @"Dreamcast",
+                                   @"saturn.chd": @"Saturn", @"saturn/saturn.cue": @"Saturn",
                                    @"psp.iso": @"PSP", @"psp.cso": @"PSP",
                                    @"xbox.iso": @"Xbox", @"xbox.chd": @"Xbox",
                                    @"xbox-cd.chd": @"Xbox", @"xbox.xiso": @"Xbox", @"full.iso": @"Xbox"};
@@ -33,6 +34,9 @@ int main(int argc, char **argv)
                 }
                 if (matches && [name isEqual:@"Xbox"] &&
                     ![[controller serialLookupForFile:disc] isEqual:@"MS-004"]) return 5;
+                // OpenVGDB and the core's controller choice both go by this header.
+                if (matches && [name isEqual:@"Saturn"] &&
+                    ![[controller headerLookupForFile:disc].uppercaseString hasPrefix:@"53454741205345474153415455524E20"]) return 6;
                 if (matches) printf("%s -> %s\n", file.UTF8String, name.UTF8String);
             }
         }

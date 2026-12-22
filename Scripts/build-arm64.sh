@@ -31,12 +31,13 @@ core_list=(
     "mGBA|mGBA/mGBA.xcodeproj|mGBA"
 )
 # Cores built from upstream sources by their own scripts.
-script_cores=(PPSSPP PCSXReARMed ARMSX2 Mesen Mupen64PlusNext Dolphin Flycast melonDS Xemu)
+script_cores=(PPSSPP PCSXReARMed ARMSX2 Mesen Mupen64PlusNext Dolphin Flycast melonDS Xemu
+              PicoDrive BeetleSaturn BeetleVB)
 
 # The systems those cores run. Everything else the scheme builds is left out of the app.
 systems=("Atari 2600" "NES" "SuperNES" "GameBoy" "GameBoy Advance" "Genesis" "Sega CD" "SegaMasterSystem"
          "GameGear" "SG-1000" "PSP" "PlayStation" "PlayStation 2" "N64" "GameCube" "Wii" "Dreamcast" "NDS"
-         "Xbox")
+         "Xbox" "Sega 32X" "Saturn" "Virtual Boy")
 # Systems the standard scheme leaves out (they ship only with the Experimental schemes).
 extra_systems=("Dreamcast" "PlayStation 2")
 

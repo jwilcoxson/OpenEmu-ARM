@@ -6,6 +6,9 @@
   test.z64  N64: starts video timing, then idles (checks startup, OpenGL and save states, not drawing)
   test.dol  GameCube: an idle loop (same)
   test.elf  Dreamcast: fills a framebuffer with red, also used as the CHD bootstrap
+  test.32x  32X: the 68000 starts the 32X and the main SH-2 turns the screen red
+  test.vb   Virtual Boy: turns the display on with a bright background
+  saturn/   Saturn: a stand-in BIOS that sets the back screen to red, and a disc (CUE and BIN) with a header
   psp.elf   PSP: displays red via sceDisplay, also used as a PSP ISO executable
 
 Usage: make-test-content.py <output dir>
@@ -203,7 +206,89 @@ def psp():
     return elf
 
 
-for name, build in [('psp.elf', psp), ('test.nes', nes), ('test.nds', nds), ('test.z64', n64), ('test.dol', dol),
+def sega32x():
+    rom = bytearray(0x10000)
+    struct.pack_into('>II', rom, 0, 0x00FFFE00, 0x400)       # 68000 stack and entry point
+    rom[0x100:0x110] = b'SEGA 32X        '
+    rom[0x1F0:0x1F3] = b'JUE'
+    rom[0x3C0:0x3D0] = b'MARS CHECK MODE '
+    # Initial data for the SH-2s: ROM source, SDRAM target, size, both entry points, both vector bases.
+    struct.pack_into('>7I', rom, 0x3D4, 0x800, 0, 0x100, 0x06000000, 0x06000080, 0x06000000, 0x06000000)
+    move_w = lambda value, address: struct.pack('>HHI', 0x33FC, value, address)
+    move_l = lambda value, address: struct.pack('>HII', 0x23FC, value, address)
+    # The ROM moves once the 32X is on, so the last steps run from RAM: give the SH-2s the 32X's VDP,
+    # start them, and loop.
+    in_ram = move_w(0x8003, 0xA15100) + b'\x60\xFE'
+    code = move_w(0x8004, 0xC00004) + move_w(0x8144, 0xC00004)   # Mega Drive display on, all backdrop
+    code += move_l(int.from_bytes(in_ram[:4], 'big'), 0xFF0000)
+    code += move_l(int.from_bytes(in_ram[4:8], 'big'), 0xFF0004)
+    code += move_w(int.from_bytes(in_ram[8:], 'big'), 0xFF0008)
+    code += struct.pack('>HI', 0x4EF9, 0xFF0000)                 # jmp
+    rom[0x400:0x400 + len(code)] = code
+    # Every pixel of the cleared framebuffer is colour 0: make that red, over the Mega Drive's picture.
+    sh2 = sh2_writes([(0x20004200, 0x801F), (0x20004100, 0x0001)])
+    rom[0x800:0x800 + len(sh2)] = sh2
+    rom[0x880:0x884] = b'\xAF\xFE\x00\x09'                       # the second SH-2 loops
+    return bytes(rom)
+
+
+def sh2_writes(writes):
+    """SH-2 code that stores 16-bit values at addresses, over and over."""
+    count = len(writes)
+    pool = (count * 6 + 4 + 3) & ~3
+    code = b''
+    for i in range(count):
+        for reg, literal in ((1, i * 2), (0, i * 2 + 1)):        # mov.l @(disp, PC), Rn
+            disp = (pool + literal * 4 - ((len(code) & ~3) + 4)) // 4
+            code += struct.pack('>H', 0xD000 | reg << 8 | disp)
+        code += b'\x21\x01'                                      # mov.w r0, @r1
+    code += struct.pack('>HH', 0xA000 | (-(len(code) + 4) // 2 & 0xFFF), 0x0009)   # bra start; nop
+    code += bytes(pool - len(code))
+    return code + b''.join(struct.pack('>II', address, value) for address, value in writes)
+
+
+def virtual_boy():
+    def op(opcode, reg2, reg1, imm):
+        return struct.pack('<HH', opcode << 10 | reg2 << 5 | reg1, imm & 0xFFFF)
+    movhi, movea, store = 0b101111, 0b101000, 0b110101
+    code = op(movhi, 1, 0, 0x0006)                               # r1 = 0x60000, just past the VIP registers
+    def vip(register, value):
+        return op(movea, 2, 0, value) + op(store, 2, 1, register - 0x60000)
+    # World 31 ends the list, so each frame is only the background colour.
+    code += op(movhi, 3, 0, 0x0004) + op(movea, 2, 0, 0x0040) + op(store, 2, 3, 0x3DBE0 - 0x40000)
+    code += vip(0x5F824, 0x40) + vip(0x5F826, 0x40) + vip(0x5F828, 0x40)   # brightness
+    code += vip(0x5F870, 3)                                      # background: the brightest shade
+    code += vip(0x5F842, 0x0002) + vip(0x5F822, 0x0302)          # drawing and display on
+    code += struct.pack('<HH', 0b101010 << 10, 0)                # jr to itself
+    rom = bytearray(0x10000)
+    rom[:len(code)] = code
+    rom[0xFDE0:0xFDF4] = b'OPENEMU TEST        '
+    rom[0xFFF0:0xFFF6] = op(movhi, 1, 0, 0x0700) + struct.pack('<H', 0b000110 << 10 | 1)   # jmp to the ROM
+    return bytes(rom)
+
+
+def saturn():
+    os.makedirs(os.path.join(out, 'saturn'), exist_ok=True)
+    def write(name, data):
+        with open(os.path.join(out, 'saturn', name), 'wb') as f:
+            f.write(data)
+    bios = bytearray(0x80000)
+    struct.pack_into('>II', bios, 0, 0x200, 0x06002000)          # SH-2 entry point and stack
+    # VDP2: back screen colour table at the start of video RAM, red, display on.
+    code = sh2_writes([(0x25E00000, 0x001F), (0x25F800AC, 0), (0x25F800AE, 0), (0x25F80000, 0x8000)])
+    bios[0x200:0x200 + len(code)] = code
+    for name in ('sega_101.bin', 'mpr-17933.bin'):
+        write(name, bios)
+    disc = bytearray(2048 * 300)
+    disc[:0x60] = (b'SEGA SEGASATURN SEGA ENTERPRISES' + b'MK-81070  V1.000' + b'20261222CD-1/1  '
+                   + b'JTUE            ' + b'JAM             ')
+    disc[0x60:0xD0] = b'OPENEMU TEST'.ljust(0x70)
+    write('saturn.bin', disc)
+    write('saturn.cue', b'FILE "saturn.bin" BINARY\n TRACK 01 MODE1/2048\n INDEX 01 00:00:00\n')
+
+
+saturn()
+for name, build in [('test.32x', sega32x), ('test.vb', virtual_boy), ('psp.elf', psp), ('test.nes', nes), ('test.nds', nds), ('test.z64', n64), ('test.dol', dol),
                     ('test.elf', dreamcast)]:
     with open(os.path.join(out, name), 'wb') as f:
         f.write(build())

@@ -100,6 +100,13 @@ int main(int argc, char **argv)
         OEGameCore *core = [[[bundle classNamed:className] alloc] init];
         core.owner = (id)owner;
         core.systemIdentifier = @(argv[2]);
+        // SMOKE_HEADER_FILE gives the core the 256-byte disc header OpenEmu would pass it.
+        if (getenv("SMOKE_HEADER_FILE")) {
+            NSData *disc = [NSData dataWithContentsOfFile:@(getenv("SMOKE_HEADER_FILE"))];
+            NSMutableString *hex = [NSMutableString string];
+            for (NSUInteger i = 0; i < MIN(256u, disc.length); i++) [hex appendFormat:@"%02X", ((const uint8_t *)disc.bytes)[i]];
+            core.ROMHeader = hex;
+        }
         NSString *game = @(argv[5]);
         double seconds = atof(argv[6]);
         NSString *snapshot = argc > 7 ? @(argv[7]) : nil;

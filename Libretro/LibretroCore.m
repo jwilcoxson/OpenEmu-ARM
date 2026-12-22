@@ -23,7 +23,7 @@ static __weak OELibretroCore *active;
     int16_t _buttons[OELibretroPorts][16];
     int16_t _axes[OELibretroPorts][2][2][2];   // [port][stick][x, y][negative, positive]
     int16_t _triggers[OELibretroPorts][16];
-    int16_t _pointerX, _pointerY, _pointerPressed;
+    int16_t _pointerX, _pointerY, _pointerPressed, _gunReload;
     // Paths, kept alive for the core
     NSData *_systemPath, *_savePath;
     NSMutableDictionary<NSString *, NSData *> *_options;
@@ -236,6 +236,14 @@ static int16_t input(unsigned port, unsigned device, unsigned index, unsigned id
             if (id == RETRO_DEVICE_ID_POINTER_Y) return core->_pointerY;
             if (id == RETRO_DEVICE_ID_POINTER_PRESSED) return core->_pointerPressed;
             return 0;
+        case RETRO_DEVICE_LIGHTGUN:   // aimed with the pointer, on the first port
+            if (port != 0) return 0;
+            if (id == RETRO_DEVICE_ID_LIGHTGUN_SCREEN_X) return core->_pointerX;
+            if (id == RETRO_DEVICE_ID_LIGHTGUN_SCREEN_Y) return core->_pointerY;
+            if (id == RETRO_DEVICE_ID_LIGHTGUN_TRIGGER) return core->_pointerPressed;
+            if (id == RETRO_DEVICE_ID_LIGHTGUN_RELOAD) return core->_gunReload;
+            if (id == RETRO_DEVICE_ID_LIGHTGUN_START) return core->_buttons[0][RETRO_DEVICE_ID_JOYPAD_START];
+            return 0;
         default:
             return 0;
     }
@@ -245,6 +253,8 @@ static int16_t input(unsigned port, unsigned device, unsigned index, unsigned id
 
 + (BOOL)usesOpenGL { return NO; }
 + (NSDictionary<NSString *, NSString *> *)coreOptions { return @{}; }
++ (OEIntSize)minimumBufferSize { return OEIntSizeMake(0, 0); }
+- (NSDictionary<NSString *, NSString *> *)gameOptions { return @{}; }
 - (NSString *)prepareSystemDirectoryWithError:(NSError **)error
 {
     NSString *path = self.biosDirectoryPath;
@@ -271,6 +281,7 @@ static int16_t input(unsigned port, unsigned device, unsigned index, unsigned id
                  [path.lastPathComponent.stringByDeletingPathExtension stringByAppendingPathExtension:@"srm"]];
     _options = [NSMutableDictionary dictionary];
     NSMutableDictionary<NSString *, NSString *> *options = [[[self class] coreOptions] mutableCopy];
+    [options addEntriesFromDictionary:[self gameOptions]];
     // OE_LIBRETRO_OPTIONS="key=value,key=value" overrides options, for testing.
     for (NSString *pair in [@(getenv("OE_LIBRETRO_OPTIONS") ?: "") componentsSeparatedByString:@","]) {
         NSRange eq = [pair rangeOfString:@"="];
@@ -317,8 +328,9 @@ static int16_t input(unsigned port, unsigned device, unsigned index, unsigned id
 
     struct retro_system_av_info av = {0};
     retro_get_system_av_info(&av);
-    _max = OEIntSizeMake(MAX(av.geometry.max_width, av.geometry.base_width),
-                         MAX(av.geometry.max_height, av.geometry.base_height));
+    OEIntSize minimum = [[self class] minimumBufferSize];
+    _max = OEIntSizeMake(MAX(minimum.width, (int)MAX(av.geometry.max_width, av.geometry.base_width)),
+                         MAX(minimum.height, (int)MAX(av.geometry.max_height, av.geometry.base_height)));
     applyGeometry(self, &av.geometry);
     _fps = av.timing.fps > 1 ? av.timing.fps : 60;
     _sampleRate = av.timing.sample_rate > 0 ? av.timing.sample_rate : 44100;
@@ -469,5 +481,7 @@ static int16_t input(unsigned port, unsigned device, unsigned index, unsigned id
     _pointerY = (int16_t)MAX(-0x7fff, MIN(0x7fff, point.y * 0xfffe / h - 0x7fff));
     _pointerPressed = pressed;
 }
+
+- (void)setGunReload:(BOOL)pressed { _gunReload = pressed; }
 
 @end

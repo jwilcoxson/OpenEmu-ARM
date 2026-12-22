@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleExecutable</key>
+	<string>BeetleSaturn</string>
+	<key>CFBundleIdentifier</key>
+	<string>org.openemu.BeetleSaturn</string>
+	<key>CFBundleName</key>
+	<string>Beetle Saturn</string>
+	<key>CFBundlePackageType</key>
+	<string>BNDL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0</string>
+	<key>CFBundleVersion</key>
+	<string>1.0</string>
+	<key>NSPrincipalClass</key>
+	<string>OEGameCoreController</string>
+	<key>OEGameCoreClass</key>
+	<string>OEBeetleSaturnCore</string>
+	<key>OEGameCoreOptions</key>
+	<dict>
+		<key>openemu.system.saturn</key>
+		<dict>
+			<key>OEGameCoreRequiresFiles</key>
+			<true/>
+			<key>OEGameCoreSupportsMultipleDiscs</key>
+			<true/>
+			<key>OERequiredFiles</key>
+			<array>
+				<dict>
+					<key>Description</key>
+					<string>Sega Saturn (JP 941228) v1.01 BIOS</string>
+					<key>MD5</key>
+					<string>85ec9ca47d8f6807718151cbcca8b964</string>
+					<key>Name</key>
+					<string>sega_101.bin</string>
+					<key>Size</key>
+					<integer>524288</integer>
+				</dict>
+				<dict>
+					<key>Description</key>
+					<string>Sega Saturn (NA/EU 941115) v1.01a BIOS</string>
+					<key>MD5</key>
+					<string>3240872c70984b6cbfda1586cab68dbe</string>
+					<key>Name</key>
+					<string>mpr-17933.bin</string>
+					<key>Size</key>
+					<integer>524288</integer>
+				</dict>
+			</array>
+		</dict>
+	</dict>
+	<key>OEGameCorePlayerCount</key>
+	<string>12</string>
+	<key>OEProjectURL</key>
+	<string>https://github.com/libretro/beetle-saturn-libretro</string>
+	<key>OESystemIdentifiers</key>
+	<array>
+		<string>openemu.system.saturn</string>
+	</array>
+</dict>
+</plist>

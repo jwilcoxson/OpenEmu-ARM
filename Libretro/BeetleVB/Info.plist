@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleExecutable</key>
+	<string>BeetleVB</string>
+	<key>CFBundleIdentifier</key>
+	<string>org.openemu.BeetleVB</string>
+	<key>CFBundleName</key>
+	<string>Beetle VB</string>
+	<key>CFBundlePackageType</key>
+	<string>BNDL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0</string>
+	<key>CFBundleVersion</key>
+	<string>1.0</string>
+	<key>NSPrincipalClass</key>
+	<string>OEGameCoreController</string>
+	<key>OEGameCoreClass</key>
+	<string>OEBeetleVBCore</string>
+	<key>OEGameCorePlayerCount</key>
+	<string>1</string>
+	<key>OEProjectURL</key>
+	<string>https://github.com/libretro/beetle-vb-libretro</string>
+	<key>OESystemIdentifiers</key>
+	<array>
+		<string>openemu.system.vb</string>
+	</array>
+</dict>
+</plist>
