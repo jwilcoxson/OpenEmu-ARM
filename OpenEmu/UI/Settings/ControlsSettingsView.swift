@@ -44,7 +44,26 @@ struct ControlsSettingsView: View {
                             .selectionDisabled()
                     }
                     ForEach(model.devices, id: \.self) { device in
-                        Text(verbatim: ControlsModel.name(of: device)).tag(ControlsModel.Input.device(device))
+                        Text(verbatim: model.title(of: device)).tag(ControlsModel.Input.device(device))
+                    }
+                }
+            }
+            if let battery = model.battery {
+                GridRow {
+                    Text("Battery")
+                    Label { Text(verbatim: battery.text) } icon: { Image(systemName: battery.symbol) }
+                        .labelStyle(.titleAndIcon)
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(Text("Battery"))
+                        .accessibilityValue(Text(verbatim: battery.text))
+                }
+            }
+            if model.supportsRumble {
+                GridRow {
+                    Text("Vibration")
+                    HStack {
+                        Slider(value: Binding(get: { model.rumbleIntensity }, set: model.setRumbleIntensity), in: 0...1) { Text("Vibration") }
+                        Button("Test", action: model.testRumble).disabled(model.rumbleIntensity == 0)
                     }
                 }
             }
@@ -98,7 +117,7 @@ private struct KeyList: View {
         case .key(let name, let label):
             HStack {
                 Text(verbatim: label).frame(maxWidth: .infinity, alignment: .leading).lineLimit(2)
-                KeyButton(label: label, assignment: model.assignments[name] ?? "", isSelected: model.selectedKey == name) {
+                KeyButton(label: label, assignment: model.assignments[name] ?? "", symbol: model.assignmentSymbols[name], isSelected: model.selectedKey == name) {
                     model.toggle(name)
                 }
             }
@@ -111,22 +130,26 @@ private struct KeyButton: View {
     
     let label: String
     let assignment: String
+    let symbol: String?
     let isSelected: Bool
     let action: () -> Void
     
     var body: some View {
         Button(action: action) {
-            Text(verbatim: assignment)
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
-                .padding(.horizontal, 6)
-                .frame(width: 160, height: 24)
-                .background(isSelected ? AnyShapeStyle(.tint.opacity(0.25)) : AnyShapeStyle(.background), in: .rect(cornerRadius: 6))
-                .overlay {
-                    RoundedRectangle(cornerRadius: 6)
-                        .strokeBorder(isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(.separator), lineWidth: isSelected ? 2 : 1)
-                }
-                .contentShape(.rect)
+            HStack(spacing: 5) {
+                if let symbol { Image(systemName: symbol) }
+                Text(verbatim: assignment)
+            }
+            .lineLimit(1)
+            .minimumScaleFactor(0.7)
+            .padding(.horizontal, 6)
+            .frame(width: 160, height: 24)
+            .background(isSelected ? AnyShapeStyle(.tint.opacity(0.25)) : AnyShapeStyle(.background), in: .rect(cornerRadius: 6))
+            .overlay {
+                RoundedRectangle(cornerRadius: 6)
+                    .strokeBorder(isSelected ? AnyShapeStyle(.tint) : AnyShapeStyle(.separator), lineWidth: isSelected ? 2 : 1)
+            }
+            .contentShape(.rect)
         }
         .buttonStyle(.plain)
         .accessibilityLabel(Text(verbatim: label))
@@ -170,6 +193,7 @@ final class ControlsPaneController: NSViewController, PreferencePane {
         super.viewWillDisappear()
         windowObservers = nil
         stopListening()
+        model.stopRumbleTest()
         OEBindingsController.default.synchronize()
     }
     

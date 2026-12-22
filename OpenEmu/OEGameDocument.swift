@@ -144,7 +144,12 @@ final class OEGameDocument: NSDocument {
     
     private var displaySleepAssertionID: IOPMAssertionID = 0
     
-    private var emulationStatus: EmulationStatus = .notSetup
+    private var emulationStatus: EmulationStatus = .notSetup {
+        didSet {
+            if emulationStatus == .terminating || emulationStatus == .notSetup { rumble.stop() }
+            updateRumble()
+        }
+    }
     private var saveStateForGameStart: OEDBSaveState?
     private var lastPlayStartDate: Date?
     private var lastSelectedDisplayModeOption: String?
@@ -193,6 +198,27 @@ final class OEGameDocument: NSDocument {
         }
     }
     
+    private lazy var rumble = RumblePlayer { [weak self] player in
+        guard let self else { return nil }
+        return OEBindingsController.default.systemBindings(for: systemPlugin.controller).devicePlayerBindings(forPlayer: player)?.deviceHandler
+    }
+    
+    private func updateRumble() {
+        rumble.isEnabled = handleEvents && emulationStatus == .playing
+    }
+    
+    private var batteryObserver: NotificationTokens?
+    
+    /// Only the game that has the controllers shows the warning.
+    private func observeBatteries() {
+        let observer = NotificationTokens()
+        observer.observe(.OEDeviceHandlerDidReceiveLowBatteryWarning) { [weak self] _ in
+            guard let self, handleEvents else { return }
+            gameViewController.showLowBatteryNotification()
+        }
+        batteryObserver = observer
+    }
+    
     private var _handleEvents = false
     var handleEvents: Bool {
         get {
@@ -204,6 +230,7 @@ final class OEGameDocument: NSDocument {
             }
             
             _handleEvents = newValue
+            updateRumble()
             gameCoreManager?.setHandleEvents(newValue)
         }
     }
@@ -600,6 +627,8 @@ final class OEGameDocument: NSDocument {
                 // TODO: #567 and #568 need to be fixed first
                 //self.addDeviceNotificationObservers()
                 
+                self.observeBatteries()
+                
                 self.disableOSSleep()
                 self.rom.incrementPlayCount()
                 self.rom.markAsPlayedNow()
@@ -920,31 +949,12 @@ final class OEGameDocument: NSDocument {
     
     private func addDeviceNotificationObservers() {
         let nc = NotificationCenter.default
-        nc.addObserver(self, selector: #selector(didReceiveLowBatteryWarning(_:)), name: .OEDeviceHandlerDidReceiveLowBatteryWarning, object: nil)
         nc.addObserver(self, selector: #selector(deviceDidDisconnect(_:)), name: .OEDeviceManagerDidRemoveDeviceHandler, object: nil)
     }
     
     private func removeDeviceNotificationObservers() {
         let nc = NotificationCenter.default
-        nc.removeObserver(self, name: .OEDeviceHandlerDidReceiveLowBatteryWarning, object: nil)
         nc.removeObserver(self, name: .OEDeviceManagerDidRemoveDeviceHandler, object: nil)
-    }
-    
-    @objc private func didReceiveLowBatteryWarning(_ notification: Notification) {
-        let isRunning = !isEmulationPaused
-        isEmulationPaused = true
-        
-        let devHandler = notification.object as? OEDeviceHandler
-        let message = String(format: NSLocalizedString("The battery in device number %lu, %@, is low. Please charge or replace the battery.", comment: "Low battery alert detail message."), devHandler?.deviceNumber ?? 0, devHandler?.deviceDescription?.name ?? "")
-        let alert = OEAlert()
-        alert.messageText = NSLocalizedString("Low Controller Battery", comment: "Device battery level is low.")
-        alert.informativeText = message
-        alert.defaultButtonTitle = NSLocalizedString("Resume", comment: "")
-        alert.runModal()
-        
-        if isRunning {
-            isEmulationPaused = false
-        }
     }
     
     @objc private func deviceDidDisconnect(_ notification: Notification) {
@@ -1852,10 +1862,12 @@ extension OEGameDocument {
 extension OEGameDocument: OESystemBindingsObserver {
     
     func systemBindings(_ sender: OESystemBindings, didSetEvent event: OEHIDEvent, forBinding bindingDescription: OEBindingDescription, playerNumber: UInt) {
+        rumble.devicesDidChange()
         gameCoreManager?.systemBindingsDidSetEvent(event, forBinding: bindingDescription, playerNumber: playerNumber)
     }
     
     func systemBindings(_ sender: OESystemBindings, didUnsetEvent event: OEHIDEvent, forBinding bindingDescription: OEBindingDescription, playerNumber: UInt) {
+        rumble.devicesDidChange()
         gameCoreManager?.systemBindingsDidUnsetEvent(event, forBinding: bindingDescription, playerNumber: playerNumber)
     }
 }
@@ -1971,7 +1983,12 @@ extension OEGameDocument: OESystemBindingsObserver {
         gameViewController.setRemoteContextID(contextID)
     }
     
+    func setRumble(strong: Float, weak: Float, forPlayer player: UInt) {
+        rumble.set(strong: strong, weak: weak, forPlayer: player)
+    }
+    
     func gameCoreDidTerminate() {
+        rumble.stop()
         if !(emulationStatus == .starting || emulationStatus == .paused) {
             return
         }

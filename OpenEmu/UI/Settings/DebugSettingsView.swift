@@ -72,6 +72,10 @@ private enum DebugOption {
         ]),
         Group(title: "Controls Setup", options: [
             .toggle("Select first field after setting the last", key: ControlsModel.selectionRollsOverKey),
+            .choice("Read controllers using (after reopening OpenEmu):", key: ControllerInput.key, options: [
+                ("HID", -1), ("Game Controller", ControllerInput.gameController.rawValue),
+                ("HID, without battery and vibration", ControllerInput.hidOnly.rawValue),
+            ]),
             .toggle("Log HID Events", key: "logsHIDEvents"),
             .toggle("Log Keyboard Events", key: "logsHIDEventsNoKeyboard"),
             .toggle("Show all special keys", key: OEPrefControlsShowAllGlobalKeys),

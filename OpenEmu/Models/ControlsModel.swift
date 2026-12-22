@@ -53,6 +53,13 @@ final class ControlsModel {
     /// What each key is assigned to, as shown to the user.
     private(set) var assignments: [String: String] = [:]
     
+    /// SF Symbols for the assignments that have one.
+    private(set) var assignmentSymbols: [String: String] = [:]
+    
+    private(set) var battery: ControllerBattery?
+    private(set) var supportsRumble = false
+    private(set) var rumbleIntensity = 1.0
+    
     /// The key that takes the next input.
     private(set) var selectedKey: String?
     
@@ -61,6 +68,7 @@ final class ControlsModel {
     @ObservationIgnored private var orderedKeys: [String] = []
     @ObservationIgnored private var readingEvent: OEHIDEvent?
     @ObservationIgnored private var ignoredEvents = Set<IgnoredEvent>()
+    @ObservationIgnored private var rumbleTest: Task<Void, Never>?
     @ObservationIgnored private let tokens = NotificationTokens()
     
     init() {
@@ -77,6 +85,7 @@ final class ControlsModel {
                 self?.updateInput()
             }
         }
+        tokens.observe(.OEDeviceHandlerStatusDidChange) { [weak self] _ in self?.updateDeviceStatus() }
     }
     
     // MARK: - Systems and Players
@@ -156,13 +165,55 @@ final class ControlsModel {
     
     static func name(of device: OEDeviceHandler) -> String { device.deviceDescription?.name ?? "" }
     
+    /// Names the player as well, because it is all that tells identical controllers apart.
+    func title(of device: OEDeviceHandler) -> String {
+        guard let number = bindings?.player(for: device), number > 0 else { return Self.name(of: device) }
+        let player = String(format: NSLocalizedString("Player %ld", comment: ""), Int(number))
+        return "\(Self.name(of: device)) (\(player))"
+    }
+    
     /// Shows the device the player last used, or the keyboard if they have none.
     private func updateInput() {
         let device = currentDevice
         if device == nil { UserDefaults.standard.set(true, forKey: DefaultsKey.usesKeyboard) }
         input = if let device, !UserDefaults.standard.bool(forKey: DefaultsKey.usesKeyboard) { .device(device) } else { .keyboard }
         updateAssignments()
+        updateDeviceStatus()
     }
+    
+    private func updateDeviceStatus() {
+        rumbleIntensity = RumbleIntensity.value(forPlayer: UInt(player))
+        if case .device(let device) = input {
+            battery = ControllerBattery(state: device.batteryState, level: device.batteryLevel)
+            supportsRumble = device.supportsRumble
+        } else {
+            battery = nil
+            supportsRumble = false
+        }
+    }
+    
+    func setRumbleIntensity(_ intensity: Double) {
+        RumbleIntensity.set(intensity, forPlayer: UInt(player))
+        rumbleIntensity = intensity
+    }
+    
+    /// Runs the motors for a moment, as strong as a game would at most.
+    func testRumble() {
+        guard case .device(let device) = input else { return }
+        let intensity = rumbleIntensity
+        let previousTest = rumbleTest
+        previousTest?.cancel()
+        rumbleTest = Task { @MainActor in
+            // The last test may be on another controller, which it has to stop first.
+            await previousTest?.value
+            guard !Task.isCancelled else { return }
+            device.rumble(withStrongIntensity: intensity, weakIntensity: intensity)
+            try? await Task.sleep(for: .seconds(0.6))
+            device.rumble(withStrongIntensity: 0, weakIntensity: 0)
+        }
+    }
+    
+    func stopRumbleTest() { rumbleTest?.cancel() }
     
     func selectInput(_ input: Input) {
         UserDefaults.standard.set(input == .keyboard, forKey: DefaultsKey.usesKeyboard)
@@ -175,6 +226,12 @@ final class ControlsModel {
     private func updateAssignments() {
         let playerBindings = playerBindings
         assignments = Dictionary(orderedKeys.map { ($0, playerBindings?.value(forKey: $0) as? String ?? "") }, uniquingKeysWith: { first, _ in first })
+        if case .device(let device) = input, let controller = device.controllerDescription {
+            let symbols = ControllerSymbols.symbolsByName(for: controller)
+            assignmentSymbols = assignments.compactMapValues { symbols[$0] }
+        } else {
+            assignmentSymbols = [:]
+        }
     }
     
     // MARK: - Selection

@@ -288,6 +288,10 @@ extension GameViewController {
         notifications.flash(.quickSave)
     }
     
+    func showLowBatteryNotification() {
+        notifications.flash(.lowBattery)
+    }
+    
     func showScreenShotNotification() {
         notifications.flash(.screenshot)
     }

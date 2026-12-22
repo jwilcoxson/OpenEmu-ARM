@@ -13,8 +13,10 @@ final class GameNotificationModel {
         case rewind = "backward.fill"
         case stepForward = "forward.frame.fill"
         case stepBackward = "backward.frame.fill"
+        case lowBattery = "battery.25percent"
         
         var announcement: String {
+            if self == .lowBattery { return NSLocalizedString("Low Controller Battery", comment: "Device battery level is low.") }
             let key = switch self {
             case .quickSave: "Quick Save"
             case .screenshot: "Screenshot"
@@ -22,6 +24,7 @@ final class GameNotificationModel {
             case .rewind: "Rewind"
             case .stepForward: "Step Forward"
             case .stepBackward: "Step Backward"
+            case .lowBattery: ""
             }
             return localized(key, in: .controlLabels)
         }
@@ -44,7 +47,7 @@ final class GameNotificationModel {
         flashing = icon
         flashEnd?.cancel()
         flashEnd = Task { @MainActor [weak self] in
-            try? await Task.sleep(for: .seconds(1.5))
+            try? await Task.sleep(for: .seconds(icon == .lowBattery ? 5 : 1.5))
             if !Task.isCancelled { self?.flashing = nil }
         }
     }

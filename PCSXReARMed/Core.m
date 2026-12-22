@@ -5,6 +5,7 @@
 #import <OpenGL/gl.h>
 #import "OEPSXSystemResponderClient.h"
 #include "libretro.h"
+#import "../Libretro/Rumble.h"
 
 // OpenEmu hosts one game per helper process. Libretro callbacks have no context.
 enum { Width = 1024, Height = 512 };
@@ -37,6 +38,8 @@ static bool environment(unsigned cmd, void *data)
             return true;
         case RETRO_ENVIRONMENT_SET_PIXEL_FORMAT:
             return *(enum retro_pixel_format *)data == RETRO_PIXEL_FORMAT_XRGB8888;
+        case RETRO_ENVIRONMENT_GET_RUMBLE_INTERFACE:
+            return OEGetRumbleInterface(core, data);
         case RETRO_ENVIRONMENT_GET_CAN_DUPE:
             *(bool *)data = true;
             return true;
@@ -144,10 +147,15 @@ static NSData *pathBytes(NSString *path)
 }
 
 - (void)executeFrame { retro_run(); }
-- (void)resetEmulation { retro_reset(); }
+- (void)resetEmulation
+{
+    retro_reset();
+    OEStopRumble();
+}
 - (void)stopEmulation
 {
     if (_loaded) {
+        OEStopRumble();
         retro_unload_game();
         retro_deinit();
         active = nil;
@@ -194,7 +202,10 @@ static NSData *pathBytes(NSString *path)
 
 - (BOOL)deserializeState:(NSData *)state withError:(NSError **)error
 {
-    if (state.length == retro_serialize_size() && retro_unserialize(state.bytes, state.length)) return YES;
+    if (state.length == retro_serialize_size() && retro_unserialize(state.bytes, state.length)) {
+        OEStopRumble();
+        return YES;
+    }
     if (error) *error = coreError(OEGameCoreCouldNotLoadStateError);
     return NO;
 }
