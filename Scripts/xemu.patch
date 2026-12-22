@@ -1,3 +1,24 @@
+diff --git a/scripts/download-macos-libs.py b/scripts/download-macos-libs.py
+index 1a46956..5542c11 100755
+--- a/scripts/download-macos-libs.py
++++ b/scripts/download-macos-libs.py
+@@ -8,6 +8,7 @@
+ import gzip
+ import re
+ import os.path
++import tarfile
+ from tarfile import TarFile
+ import subprocess
+ 
+@@ -140,6 +141,8 @@ def install_pkg(self, pkg_name):
+ 			assert extracted_path.startswith(self._extract_path), f'tarball has a global file: {fname}'
+ 
+ 		print(f'    [*] Extracting to {self._extract_path}')
++		# Python 3.14 refuses the absolute links in some packages (dbus) by default.
++		tb.extraction_filter = getattr(tarfile, 'tar_filter', None)
+ 		tb.extractall(self._extract_path, numeric_owner=True)
+ 
+ 		for fpath in tb.getnames():
 diff --git a/ui/libretro.c b/ui/libretro.c
 index 83da52a..3a44bde 100644
 --- a/ui/libretro.c

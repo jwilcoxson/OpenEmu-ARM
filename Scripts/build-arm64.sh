@@ -20,6 +20,7 @@ apply_patch_once OpenEmuKit plugin-minimum-os
 apply_patch_once OpenEmuKit load-error-reason
 apply_patch_once OpenEmuKit metal-core-pacing
 apply_patch_once OpenEmuKit gl-viewport
+apply_patch_once OpenEmuKit bundled-plugins-first
 
 # The app ships one core per system. Xcode cores: plug-in name, project, scheme.
 core_list=(
@@ -75,6 +76,8 @@ done
 for entry in "${core_list[@]}" "${script_cores[@]}"; do
     core=${entry%%|*}
     ditto "$products/$core.oecoreplugin" "$plugins/Cores/$core.oecoreplugin"
+    # Bundled cores change only with the app. Upstream's feeds would download other builds of them.
+    plutil -remove SUFeedURL "$plugins/Cores/$core.oecoreplugin/Contents/Info.plist" 2> /dev/null || true
 done
 # Strip every non-arm64 slice, including prebuilt package binaries, so the app is pure arm64.
 while IFS= read -r -d '' binary; do

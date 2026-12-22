@@ -53,13 +53,13 @@ Open `DerivedData/Build/Products/Release/OpenEmu.app`. This locally signed
 build is arm64 only and contains exactly the cores above and their systems;
 the script removes every other system plug-in the scheme builds.
 
-Mesen, Mupen64Plus-Next, Dolphin, Flycast and melonDS DS are libretro cores.
+PPSSPP, Mesen, Mupen64Plus-Next, Dolphin, Flycast and melonDS DS are libretro cores.
 `Scripts/build-libretro.sh` downloads each one's pinned source into
 DerivedData, builds it, and wraps it in an OpenEmu plug-in with a shared
 libretro host (`Libretro/LibretroCore.m`) and a small per-core adapter
 (`Libretro/<Core>/Core.m`) that maps OpenEmu's controls. The OpenGL cores
-(Mupen64Plus-Next, Dolphin, Flycast) draw into OpenEmu's OpenGL 4.1 context;
-melonDS DS uses its software renderer. Dolphin, Flycast and melonDS DS use
+(PPSSPP, Mupen64Plus-Next, Dolphin, Flycast) draw into OpenEmu's OpenGL 4.1 context;
+melonDS DS uses its software renderer. PPSSPP, Dolphin, Flycast and melonDS DS use
 their arm64 JITs, which need the helper's `allow-jit` entitlement.
 Mupen64Plus-Next has no arm64 recompiler on macOS and runs its cached
 interpreter. The Wii system plug-in, from OpenEmu's Dolphin branch, is built
@@ -119,7 +119,9 @@ placeholder firmware, which only starts the machine). The PSP, PSX, NES and DS
 programs must also show a picture. With `chdman`, the Dreamcast CHD must
 draw too. Set `PS2_BIOS_DIR` to test both PS2 CD and DVD CHDs. Set `PS2_BIOS_DIR` and `PS2_GAME` to
 boot a PS2 game and check its picture and save states. Downloaded or imported cores must contain arm64 code.
-Intel-only cores in Application Support are skipped and left on disk.
+Intel-only cores in Application Support are skipped and left on disk. A bundled core always wins over a
+copy with the same name there, such as the PPSSPP an official OpenEmu release downloaded, and bundled
+cores are updated only with the app.
 
 For an Xbox boot test, set `XBOX_BIOS_DIR` to a directory containing the boot
 ROM and flash BIOS (subdirectories are searched) and `XBOX_GAME` to a game
@@ -131,7 +133,8 @@ frame alone cannot distinguish a firmware screen from a running game.
 The script applies tracked patches from `Scripts/` inside the pinned
 submodules. They replace the retired ZIPFoundation development branch,
 check core architectures before registration, show a core's own reason when
-a game fails to load, and fix frame pacing for cores that draw with Metal. Git will show local
+a game fails to load, fix frame pacing for cores that draw with Metal, and load
+bundled plug-ins before the ones in Application Support. Git will show local
 changes in those submodules after building. Rerunning the script is safe.
 
 Releases

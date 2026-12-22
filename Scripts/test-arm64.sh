@@ -17,6 +17,22 @@ head -c 16 /dev/zero >> "$intel/Contents/MacOS/SNES9x"
 xcrun swiftc -I "$products/include" -I "${DERIVED_DATA_PATH:-$PWD/DerivedData}/SourcePackages/checkouts/swift-atomics/Sources/_AtomicsShims/include" -F "$products" -Xlinker -rpath -Xlinker "$app/Contents/Frameworks" \
     Scripts/test-arm64.swift -o "$temp/test"
 "$temp/test" "$intel" "$native"
+# A core left in Application Support must not replace the bundled one of the same name.
+host="$temp/Host.app/Contents"
+user_cores="$temp/home/Library/Application Support/OpenEmu/Cores"
+mkdir -p "$host/MacOS" "$host/PlugIns/Cores" "$user_cores"
+ditto "$app/Contents/PlugIns/Cores/PPSSPP.oecoreplugin" "$host/PlugIns/Cores/PPSSPP.oecoreplugin"
+for name in PPSSPP Extra; do
+    ditto "$native" "$user_cores/$name.oecoreplugin"
+    plutil -replace CFBundleIdentifier -string "org.openemu.$name" "$user_cores/$name.oecoreplugin/Contents/Info.plist"
+    plutil -replace CFBundleVersion -string 999 "$user_cores/$name.oecoreplugin/Contents/Info.plist"
+done
+xcrun swiftc -I "$products/include" -I "${DERIVED_DATA_PATH:-$PWD/DerivedData}/SourcePackages/checkouts/swift-atomics/Sources/_AtomicsShims/include" -F "$products" -Xlinker -rpath -Xlinker "$app/Contents/Frameworks" \
+    Scripts/test-bundled-cores.swift -o "$host/MacOS/Host"
+CFFIXED_USER_HOME="$temp/home" "$host/MacOS/Host"
+for info in "$app"/Contents/PlugIns/Cores/*/Contents/Info.plist; do
+    if plutil -extract SUFeedURL raw "$info" > /dev/null 2>&1; then echo "Update feed left in $info" >&2; exit 1; fi
+done
 xcrun clang -fobjc-arc -F "$products" -framework OpenEmuBase -framework Cocoa \
     -Wl,-rpath,"$app/Contents/Frameworks" PCSXReARMed/SmokeTest.m -o "$temp/smoke"
 "$temp/smoke" "$app/Contents/PlugIns/Cores/PCSXReARMed.oecoreplugin" "$temp"

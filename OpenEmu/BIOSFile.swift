@@ -160,17 +160,21 @@ enum BIOSFile {
                 
                 do {
                     if !isBIOSFileAvailable(withFileInfo: validFile) {
+                        // A different file may hold this name. Keep it in the Trash rather than
+                        // letting it block the right one.
+                        if fileManager.fileExists(atPath: destinationURL.path) {
+                            try fileManager.trashItem(at: destinationURL, resultingItemURL: nil)
+                        }
                         try fileManager.copyItem(at: url, to: destinationURL)
                     }
                 } catch {
                     DLog("Could not copy BIOS file \(url) to \(destinationURL)")
                     DLog("\(error)")
-                    return false
                 }
                 
                 // The file is a BIOS either way, so it is not imported as a game, but only report it as
-                // imported (which marks it found in Preferences) if a copy is actually in the BIOS folder.
-                if fileManager.fileExists(atPath: destinationURL.path) {
+                // imported (which marks it found in Preferences) if a valid copy is in the BIOS folder.
+                if isBIOSFileAvailable(withFileInfo: validFile) {
                     NotificationCenter.default.post(Notification(name: .didImportBIOSFile, userInfo: validFile))
                 }
                 return true

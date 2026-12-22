@@ -31,9 +31,19 @@
         kCGLPFAOpenGLProfile, (CGLPixelFormatAttribute)kCGLOGLPVersion_3_2_Core,
         kCGLPFADepthSize, (CGLPixelFormatAttribute)24, (CGLPixelFormatAttribute)0,
     };
-    CGLPixelFormatObj format;
-    GLint count;
-    if (CGLChoosePixelFormat(attrs, &format, &count) || CGLCreateContext(format, NULL, &_context)) return nil;
+    // Virtual machines (CI) have no accelerated OpenGL; Apple's software renderer has the same version.
+    CGLPixelFormatAttribute software[] = {
+        kCGLPFARendererID, (CGLPixelFormatAttribute)kCGLRendererGenericFloatID,
+        kCGLPFAOpenGLProfile, (CGLPixelFormatAttribute)kCGLOGLPVersion_3_2_Core,
+        kCGLPFADepthSize, (CGLPixelFormatAttribute)24, (CGLPixelFormatAttribute)0,
+    };
+    CGLPixelFormatObj format = NULL;
+    GLint count = 0;
+    if (getenv("SMOKE_SOFTWARE_GL") || CGLChoosePixelFormat(attrs, &format, &count) || !format) {
+        puts("Using the software OpenGL renderer");
+        if (CGLChoosePixelFormat(software, &format, &count) || !format) return nil;
+    }
+    if (CGLCreateContext(format, NULL, &_context)) return nil;
     CGLReleasePixelFormat(format);
     CGLSetCurrentContext(_context);
     glGenTextures(1, &_texture);

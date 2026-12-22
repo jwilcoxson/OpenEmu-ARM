@@ -32,12 +32,14 @@ if [[ $(git -C "$src" rev-parse HEAD 2>/dev/null || true) != "$revision" ]]; the
 fi
 patch="$root/Scripts/xemu.patch"
 if [[ -f $patch ]] && ! git -C "$src" apply --reverse --check --quiet "$patch" 2>/dev/null; then
+    git -C "$src" checkout -q --force HEAD -- .   # drop an older version of the patch
     git -C "$src" apply "$patch"
 fi
 
 lib="$src/macos-libs/arm64/opt/local"
-if [[ ! -f "$lib/lib/libglib-2.0.dylib" ]]; then
+if [[ ! -f "$src/macos-libs/complete" ]]; then   # an interrupted download resumes
     (cd "$src" && python3 scripts/download-macos-libs.py arm64)
+    touch "$src/macos-libs/complete"
 fi
 
 # The libretro frontend includes the Vulkan headers even when, as here, it renders with OpenGL.

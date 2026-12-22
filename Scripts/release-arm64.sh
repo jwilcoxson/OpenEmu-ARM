@@ -49,7 +49,7 @@ cat > "$work/core-host.entitlements" <<PLIST
 <key>com.apple.security.cs.disable-library-validation</key><true/>
 </dict></plist>
 PLIST
-# The helper runs the cores; the recompilers of ARMSX2, Dolphin, Flycast, melonDS and xemu (QEMU's
+# The helper runs the cores; the recompilers of ARMSX2, Dolphin, Flycast, melonDS, PPSSPP and xemu (QEMU's
 # TCG) write code to MAP_JIT memory.
 cat > "$work/core-runner.entitlements" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
