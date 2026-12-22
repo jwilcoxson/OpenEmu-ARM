@@ -175,7 +175,7 @@
                                                 <userDefinedRuntimeAttribute type="boolean" keyPath="localizeTitle" value="YES"/>
                                             </userDefinedRuntimeAttributes>
                                             <connections>
-                                                <action selector="checkForUpdates:" target="1179" id="1180"/>
+                                                <action selector="checkForUpdates:" target="-1" id="1180"/>
                                             </connections>
                                         </menuItem>
                                         <menuItem title="Send a Donation…" id="oKt-cF-ZgP">
@@ -928,7 +928,6 @@ DQ
                     </connections>
                 </customObject>
                 <userDefaultsController id="1212"/>
-                <customObject id="1179" userLabel="Sparkle" customClass="SPUStandardUpdaterController"/>
             </objects>
             <point key="canvasLocation" x="75" y="0.0"/>
         </scene>

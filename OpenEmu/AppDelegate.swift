@@ -42,6 +42,7 @@ class AppDelegate: NSObject {
     static let websiteAddress = "http://openemu.org/"
     static let userGuideAddress = "https://github.com/OpenEmu/OpenEmu/wiki/User-guide"
     static let releaseNotesAddress = "https://github.com/OpenEmu/OpenEmu/wiki/Release-notes"
+    static let releasesAddress = "https://github.com/jwilcoxson/OpenEmu-ARM/releases"
     static let feedbackAddress = "https://github.com/OpenEmu/OpenEmu/issues"
     
     @IBOutlet weak var fileMenu: NSMenu!
@@ -170,11 +171,6 @@ class AppDelegate: NSObject {
             OEGameCoreManagerModePreferenceKey: NSStringFromClass(OEXPCGameCoreManager.self),
         ])
         
-        // Don't let an old setting override automatically checking for app updates.
-        if let automaticChecksEnabled = UserDefaults.standard.object(forKey: "SUEnableAutomaticChecks") as? Bool, automaticChecksEnabled == false {
-            UserDefaults.standard.removeObject(forKey: "SUEnableAutomaticChecks")
-        }
-
         // Trigger Objective-C +initialize methods in these classes.
         _ = OEControllerDescription.self
         
@@ -493,6 +489,13 @@ class AppDelegate: NSObject {
         if res == .alertFirstButtonReturn {
             NSWorkspace.shared.open(URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent")!)
         }
+    }
+    
+    // MARK: - Updates
+    
+    /// Opens this fork's releases. Upstream's Sparkle feed only offers upstream OpenEmu.
+    @IBAction func checkForUpdates(_ sender: AnyObject?) {
+        NSWorkspace.shared.open(URL(string: AppDelegate.releasesAddress)!)
     }
     
     // MARK: - Help Menu
@@ -856,8 +859,6 @@ extension AppDelegate: NSMenuDelegate {
         if !restoreWindow {
             mainWindowController.showWindow(nil)
         }
-        
-        CoreUpdater.shared.checkForNewCores()   // TODO: check error from completion handler
         
         let userDefaultsController = NSUserDefaultsController.shared
         bind(.logHIDEvents, to: userDefaultsController, withKeyPath: "values.logsHIDEvents", options: nil)

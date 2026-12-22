@@ -28,24 +28,18 @@ import Finite
 final class SetupAssistant: NSViewController {
     
     private enum State: Int {
-        case videoIntro, welcome, coreSelection, lastScreen, end
+        case videoIntro, welcome, lastScreen, end
     }
     
     static let hasFinishedKey = "setupAssistantFinished"
     private static let videoIntroductionDuration: TimeInterval = 10
     
     @IBOutlet private var replaceView: NSView!
-    @IBOutlet private var coreListDownloadView: NSView!
-    @IBOutlet private var coreListDownloadProgress: NSProgressIndicator!
     @IBOutlet private var welcomeView: NSView!
-    @IBOutlet private var coreSelectionView: NSView!
     @IBOutlet private var lastStepView: NSView!
-    @IBOutlet private var installCoreTableView: NSTableView!
     
     var completionBlock: (() -> Void)?
     
-    /// installCoreTableView data source
-    private var coresToDownload = [SetupCoreInfo]()
     private let viewTransition: CATransition = {
         let viewTransition = CATransition()
         viewTransition.type = .fade
@@ -56,23 +50,22 @@ final class SetupAssistant: NSViewController {
     }()
     private var fsm = StateMachine<State>(initial: .videoIntro) { c in
         c.allow(from: .videoIntro, to: .welcome)
-        c.allow(from: .welcome, to: [.videoIntro, .coreSelection])
-        c.allow(from: .coreSelection, to: [.welcome, .lastScreen])
-        c.allow(from: .lastScreen, to: [.coreSelection, .end])
+        c.allow(from: .welcome, to: [.videoIntro, .lastScreen])
+        c.allow(from: .lastScreen, to: [.welcome, .end])
         c.allow(from: .end, to: .lastScreen)
     }
     
-    private let startTimeOfSetupAssistant = Date()
-    
     override func viewDidLoad() {
         super.viewDidLoad()
-        
-        attemptInitialCoreListUpdate()
         
         replaceView.wantsLayer = true
         replaceView.animations = ["subviews" : viewTransition]
         
         setUpFiniteStateMachine()
+        
+        DispatchQueue.main.asyncAfter(deadline: .now() + Self.videoIntroductionDuration) { [weak self] in
+            self?.nextEvent(nil)
+        }
     }
     
     @IBAction private func backEvent(_ sender: Any?) {
@@ -97,56 +90,14 @@ final class SetupAssistant: NSViewController {
         
         // Welcome screen
         
-        fsm.onTransitions(from: .videoIntro, to: .welcome) { [unowned self] in
-            // Note: we are not worrying about a core being removed from the core list
-            let knownCores = coresToDownload.compactMap(\.core)
-            for core in CoreUpdater.shared.coreList {
-                if !knownCores.contains(core) {
-                    coresToDownload.append(SetupCoreInfo(core: core))
-                }
-            }
-            // Check if a core is set as default in AppDelegate
-            for coreInfo in coresToDownload {
-                let coreID = coreInfo.core.bundleIdentifier
-                let systemIDs = coreInfo.core.systemIdentifiers
-                
-                for systemID in systemIDs {
-                    let key = "defaultCore.\(systemID)"
-                    if let defaultCoreID = UserDefaults.standard.string(forKey: key),
-                       defaultCoreID.caseInsensitiveCompare(coreID) == .orderedSame {
-                        coreInfo.isDefaultCore = true
-                    }
-                }
-            }
-        }
-        fsm.onTransitions(from: .welcome, to: .coreSelection) { [unowned self] in
-            goForwardToView(coreSelectionView)
-        }
-        
-        // Core selection screen
-        
-        fsm.onTransitions(from: .coreSelection, to: .lastScreen) { [unowned self] in
-            // Note: if the user selected a few cores and clicked next, we start downloading them.
-            //       if the user goes back to the core selection screen, they shouldn't really deselect because
-            //       once the download started, we don't cancel or remove it
-            for coreInfo in coresToDownload {
-                if coreInfo.isSelected && !coreInfo.isDownloadRequested {
-                    coreInfo.core.start()
-                    coreInfo.isDownloadRequested = true
-                }
-            }
-        }
-        fsm.onTransitions(from: .coreSelection, to: .welcome) { [unowned self] in
-            goBackToView(welcomeView)
-        }
-        fsm.onTransitions(from: .coreSelection, to: .lastScreen) { [unowned self] in
+        fsm.onTransitions(from: .welcome, to: .lastScreen) { [unowned self] in
             goForwardToView(lastStepView)
         }
         
         // Last screen
         
-        fsm.onTransitions(from: .lastScreen, to: .coreSelection) { [unowned self] in
-            goBackToView(coreSelectionView)
+        fsm.onTransitions(from: .lastScreen, to: .welcome) { [unowned self] in
+            goBackToView(welcomeView)
         }
         
         // This is the end, beautiful friend
@@ -158,40 +109,6 @@ final class SetupAssistant: NSViewController {
             if let completionBlock = completionBlock {
                 completionBlock()
             }
-        }
-    }
-    
-    private func attemptInitialCoreListUpdate() {
-        coreListDownloadProgress.startAnimation(nil)
-        CoreUpdater.shared.checkForNewCores { error in
-            self.initialCoreListUpdateDidComplete(error: error)
-        }
-    }
-    
-    private func initialCoreListUpdateDidComplete(error: Error?) {
-        coreListDownloadProgress.stopAnimation(nil)
-        
-        if error == nil {
-            coreListDownloadView.isHidden = true
-            
-            let deltaT = Date().timeIntervalSince(startTimeOfSetupAssistant)
-            let timeLeft = Int(max(0, Self.videoIntroductionDuration - deltaT))
-            DispatchQueue.main.asyncAfter(deadline: .now() + .seconds(timeLeft)) {
-                self.nextEvent(nil)
-            }
-            return
-        }
-        
-        let alert = OEAlert()
-        alert.messageText = NSLocalizedString("OpenEmu could not download required data from the internet", comment: "Setup Assistant")
-        alert.informativeText = String(format: NSLocalizedString("An error occurred while preparing the setup assistant. (%@) Make sure you are connected to the internet and try again.", comment: "Setup Assistant"), error!.localizedDescription)
-        alert.defaultButtonTitle = NSLocalizedString("Retry", comment: "")
-        alert.alternateButtonTitle = NSLocalizedString("Quit OpenEmu", comment: "")
-        alert.beginSheetModal(for: view.window!) { result in
-            if result == .alertSecondButtonReturn {
-                NSApp.terminate(nil)
-            }
-            self.attemptInitialCoreListUpdate()
         }
     }
     
@@ -220,78 +137,5 @@ final class SetupAssistant: NSViewController {
         } else if let oldView = replaceView.subviews.first {
             replaceView.animator().replaceSubview(oldView, with: view)
         }
-    }
-}
-
-extension SetupAssistant: NSTableViewDataSource {
-    
-    func numberOfRows(in tableView: NSTableView) -> Int {
-        return coresToDownload.count
-    }
-    
-    func tableView(_ tableView: NSTableView, objectValueFor tableColumn: NSTableColumn?, row: Int) -> Any? {
-        guard let identifier = tableColumn?.identifier else { return nil }
-        let coreInfo = coresToDownload[row]
-        
-        switch identifier {
-        case .checkbox:
-            return coreInfo.isSelected
-        case .coreName:
-            return coreInfo.core.name
-        case .coreSystem:
-            return coreInfo.core.systemNames.joined(separator: ", ")
-        default:
-            return nil
-        }
-    }
-    
-    func tableView(_ tableView: NSTableView, setObjectValue object: Any?, for tableColumn: NSTableColumn?, row: Int) {
-        if tableColumn?.identifier == .checkbox {
-            let coreInfo = coresToDownload[row]
-            coreInfo.isSelected = object as? Bool ?? false
-        }
-    }
-}
-
-extension SetupAssistant: NSTableViewDelegate {
-    
-    func tableView(_ tableView: NSTableView, shouldEdit tableColumn: NSTableColumn?, row: Int) -> Bool {
-        if tableColumn?.identifier == .checkbox {
-            let coreInfo = coresToDownload[row]
-            return !coreInfo.isDownloadRequested
-        }
-        return false
-    }
-    
-    func tableView(_ tableView: NSTableView, dataCellFor tableColumn: NSTableColumn?, row: Int) -> NSCell? {
-        let cell = tableColumn?.dataCell(forRow: row) as? NSCell
-        
-        if tableColumn?.identifier == .checkbox {
-            let coreInfo = coresToDownload[row]
-            let buttonCell = cell as? NSButtonCell
-            buttonCell?.isEnabled = !coreInfo.isDownloadRequested
-            
-            if coreInfo.isDefaultCore {
-                buttonCell?.isEnabled = false
-            }
-        }
-        return cell
-    }
-}
-
-private extension NSUserInterfaceItemIdentifier {
-    static let checkbox   = NSUserInterfaceItemIdentifier("enabled")
-    static let coreName   = NSUserInterfaceItemIdentifier("emulatorName")
-    static let coreSystem = NSUserInterfaceItemIdentifier("emulatorSystem")
-}
-
-private class SetupCoreInfo {
-    weak var core: CoreDownload!
-    var isSelected = true
-    var isDownloadRequested = false
-    var isDefaultCore = false
-    
-    init(core: CoreDownload) {
-        self.core = core
     }
 }

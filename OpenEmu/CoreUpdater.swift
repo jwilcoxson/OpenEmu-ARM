@@ -29,13 +29,17 @@ import OSLog
 
 final class CoreUpdater: NSObject {
     
-    enum Errors: Error {
+    enum Errors: LocalizedError {
         case noDownloadableCoreForIdentifierError
-        case newCoreCheckAlreadyPendingError
+        
+        var errorDescription: String? {
+            NSLocalizedString("OpenEmu could not find a Core to launch the game", comment: "No Core error reason.")
+        }
     }
     
     static let shared = CoreUpdater()
     
+    /// The installed cores. Every supported system has a bundled core, so no others are offered for download.
     @objc dynamic private(set) var coreList: [CoreDownload] = []
     
     var completionHandler: ((_ plugin: OECorePlugin?, Error?) -> Void)?
@@ -45,7 +49,6 @@ final class CoreUpdater: NSObject {
     
     private var coresDict: [String : CoreDownload] = [:]
     private var autoInstall = false
-    private var lastCoreListURLTask: URLSessionDataTask?
     private var pendingUserInitiatedDownloads: Set<CoreDownload> = []
     
     override init() {
@@ -140,102 +143,6 @@ final class CoreUpdater: NSObject {
         }
         autoInstall = true
         checkForUpdates()
-    }
-    
-    func checkForNewCores(completionHandler handler: ((_ error: Error?) -> Void)? = nil) {
-        guard lastCoreListURLTask == nil else {
-            handler?(Errors.newCoreCheckAlreadyPendingError)
-            return
-        }
-        
-        let coreListURL = URL(string: Bundle.main.infoDictionary!["OECoreListURL"] as! String)!
-        
-        lastCoreListURLTask = URLSession.shared.dataTask(with: coreListURL) { data, response, error in
-            defer {
-                DispatchQueue.main.async {
-                    if error == nil {
-                        self.updateCoreList()
-                    }
-                    
-                    handler?(error)
-                    
-                    self.lastCoreListURLTask = nil
-                }
-            }
-            
-            if let error {
-                if #available(macOS 11.0, *) {
-                    Logger.download.error("Failed to check for new cores for \(coreListURL, privacy: .public): \(error, privacy: .public)")
-                }
-                return
-            }
-            
-            guard let data else {
-                if #available(macOS 11.0, *) {
-                    Logger.download.error("Data was nil for \(coreListURL, privacy: .public)")
-                }
-                return
-            }
-
-            if let coreList = try? XMLDocument(data: data, options: []),
-               let coreNodes = try? coreList.nodes(forXPath: "/cores/core") as? [XMLElement] {
-                DispatchQueue.main.async {
-                    for coreNode in coreNodes {
-                        guard
-                            let coreID = coreNode.attribute(forName: "id")?.stringValue,
-                            self.coresDict[coreID] == nil,
-                            let coreName = coreNode.attribute(forName: "name")?.stringValue,
-                            let systemNodes = try? coreNode.nodes(forXPath: "./systems/system") as? [XMLElement],
-                            let appcastURLString = coreNode.attribute(forName: "appcastURL")?.stringValue,
-                            let appcastURL = URL(string: appcastURLString)
-                        else { continue }
-                        
-                        let download = CoreDownload()
-                        download.name = coreName
-                        download.bundleIdentifier = coreID
-                        
-                        var systemNames: [String] = []
-                        var systemIdentifiers: [String] = []
-                        
-                        for systemNode in systemNodes {
-                            if let systemName = systemNode.stringValue {
-                                systemNames.append(systemName)
-                            }
-                            if let systemIdentifier = systemNode.attribute(forName: "id")?.stringValue {
-                                systemIdentifiers.append(systemIdentifier)
-                            }
-                        }
-                        
-                        download.systemNames = systemNames
-                        download.systemIdentifiers = systemIdentifiers
-                        download.canBeInstalled = true
-                        
-                        let appcast = CoreAppcast(url: appcastURL)
-                        
-                        appcast.fetch {
-                            download.appcastItem = appcast.items.first { $0.isSupported }
-                            download.delegate = self
-                            
-                            DispatchQueue.main.async {
-                                if download == self.coreDownload {
-                                    download.start()
-                                }
-                                
-                                self.coresDict[coreID] = download
-                                self.updateCoreList()
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        
-        lastCoreListURLTask?.resume()
-    }
-    
-    func cancelCheckForNewCores() {
-        lastCoreListURLTask?.cancel()
-        lastCoreListURLTask = nil
     }
     
     // MARK: - Installing with OEAlert
@@ -473,52 +380,6 @@ extension CoreUpdater {
         }
         
         updateCoreList()
-    }
-}
-
-private final class CoreAppcast {
-    
-    let url: URL
-    var items: [CoreAppcastItem] = []
-    
-    init(url: URL) {
-        self.url = url
-    }
-    
-    func fetch(completionHandler handler: (() -> Void)? = nil) {
-        let url = url
-        let task = URLSession.shared.dataTask(with: url) { data, response, error in
-            defer { handler?() }
-            
-            guard let data else { return }
-            
-            do {
-                self.items = try self.process(data: data)
-            } catch { 
-                if #available(macOS 11.0, *) {
-                    Logger.download.error("Failed to process data for \(url, privacy: .public): \(error, privacy: .public)")
-                }
-            }
-        }
-        
-        task.resume()
-    }
-    
-    private func process(data: Data) throws -> [CoreAppcastItem] {
-        let appcast = try XMLDocument(data: data, options: [])
-        let items = try appcast.nodes(forXPath: "/rss/channel/item") as! [XMLElement]
-        return items.compactMap { item in
-            if let enclosure = item.elements(forName: "enclosure").first,
-               let fileURL = enclosure.attribute(forName: "url")?.stringValue,
-               let url = URL(string: fileURL),
-               let version = enclosure.attribute(forName: "sparkle:version")?.stringValue,
-               let minOSVersion = item.elements(forName: "sparkle:minimumSystemVersion").first?.stringValue
-            {
-                return .init(url: url, version: version, minOSVersion: minOSVersion)
-            } else {
-                return nil
-            }
-        }
     }
 }
 
