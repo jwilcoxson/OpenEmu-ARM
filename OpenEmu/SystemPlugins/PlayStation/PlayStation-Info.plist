@@ -282,8 +282,6 @@
 	<string>OEPSXSystemResponder</string>
 	<key>OESystemCoverAspectRatio</key>
 	<string>1</string>
-	<key>OESystemIcon</key>
-	<string>psx_library</string>
 	<key>OESystemIdentifier</key>
 	<string>openemu.system.psx</string>
 	<key>OESystemName</key>

@@ -3,12 +3,10 @@ import SwiftUI
 /// Hosts a SwiftUI view as one tab of the Settings window.
 final class SettingsPaneController<Content: View>: NSHostingController<Content>, PreferencePane {
     
-    let icon: NSImage?
     let panelTitle: String
     
-    init(_ title: String, icon: String, @ViewBuilder content: () -> Content) {
+    init(_ title: String, @ViewBuilder content: () -> Content) {
         panelTitle = title
-        self.icon = NSImage(named: icon)
         super.init(rootView: content())
         sizingOptions = .preferredContentSize
     }

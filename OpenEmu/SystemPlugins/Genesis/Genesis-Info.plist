@@ -152,8 +152,6 @@
 	<integer>8</integer>
 	<key>OEResponderClassKey</key>
 	<string>OEGenesisSystemResponder</string>
-	<key>OESystemIcon</key>
-	<string>genesis_library</string>
 	<key>OESystemIdentifier</key>
 	<string>openemu.system.sg</string>
 	<key>OESystemName</key>

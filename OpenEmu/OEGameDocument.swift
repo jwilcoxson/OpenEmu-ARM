@@ -1217,14 +1217,6 @@ final class OEGameDocument: NSDocument {
         }
     }
     
-    @IBAction func changeVolume(_ sender: AnyObject) {
-        if let sender = sender as? NSSlider {
-            setVolume(sender.floatValue, asDefault: true)
-        } else {
-            assertionFailure("Invalid argument passed: \(String(describing: sender))")
-        }
-    }
-    
     @IBAction func mute(_ sender: Any?) {
         isMuted = true
         setVolume(0, asDefault: false)

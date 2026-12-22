@@ -26,20 +26,6 @@ import Foundation
 import OpenEmuSystem
 
 class OESNESSystemController: OESystemController {
-    override var systemIcon: NSImage? {
-        let imageName = OELocalizationHelper.shared.isRegionNA
-            ? "snes_usa_library"
-            : "snes_eujap_library"
-
-        var image = NSImage(named: imageName)
-        if image == nil {
-            let bundle = Bundle(for: Self.self)
-            image = bundle.image(forResource: imageName)
-            image?.setName(imageName)
-        }
-        return image
-    }
-
     override var coverAspectRatio: CGFloat {
         return OELocalizationHelper.shared.isRegionJPN ? 1.8 : 0.73
     }

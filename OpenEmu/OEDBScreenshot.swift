@@ -126,16 +126,3 @@ extension OEDBScreenshot: NSPasteboardWriting {
         return nil
     }
 }
-
-// MARK: - QLPreviewItem
-
-extension OEDBScreenshot: QLPreviewItem {
-    
-    var previewItemURL: URL! {
-        return url
-    }
-    
-    var previewItemTitle: String! {
-        return name
-    }
-}

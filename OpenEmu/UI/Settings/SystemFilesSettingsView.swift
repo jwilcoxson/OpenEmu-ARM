@@ -61,8 +61,7 @@ private struct SystemFileRow: View {
                     .help("MD5: \(file.hashes)")
             }
             Spacer()
-            Image(file.isAvailable ? "bios_found" : "bios_missing")
-                .renderingMode(.template)
+            Image(systemName: file.isAvailable ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
                 .foregroundStyle(file.isAvailable ? .green : .orange)
                 .accessibilityLabel(file.isAvailable ? Text("Found") : Text("Missing"))
         }

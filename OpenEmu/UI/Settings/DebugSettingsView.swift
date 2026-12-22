@@ -55,11 +55,11 @@ private enum DebugOption {
             .toggle("Show quicksave states in save state category", key: OEDBSaveStatesMedia.showsQuickSavesKey),
             .button("Reset main window size", action: DebugActions.resetMainWindow),
             .button("Toggle game scanner view") {
-                NotificationCenter.default.post(name: GameScannerViewController.OEGameScannerToggleNotification, object: nil)
+                NotificationCenter.default.post(name: .toggleImportPanel, object: nil)
             },
         ]),
         Group(title: "HUD Bar / Gameplay", options: [
-            .toggle("Show notifications during gameplay", key: OEGameLayerNotificationView.OEShowNotificationsKey),
+            .toggle("Show notifications during gameplay", key: GameNotificationModel.showsNotificationsKey),
             .toggle("Use quicksave slots", key: OEDBSaveState.useQuickSaveSlotsKey),
             .toggle("Show quicksave in menu", key: GameControlsBar.showsQuickSaveStateKey),
             .toggle("Show autosave in menu", key: GameControlsBar.showsAutoSaveStateKey),
@@ -71,7 +71,7 @@ private enum DebugOption {
             .color("Game View Background color:", key: OEPopoutGameWindowBackgroundColorKey),
         ]),
         Group(title: "Controls Setup", options: [
-            .toggle("Select first field after setting the last", key: ControlsButtonSetupView.controlsButtonHighlightRollsOver),
+            .toggle("Select first field after setting the last", key: ControlsModel.selectionRollsOverKey),
             .toggle("Log HID Events", key: "logsHIDEvents"),
             .toggle("Log Keyboard Events", key: "logsHIDEventsNoKeyboard"),
             .toggle("Show all special keys", key: OEPrefControlsShowAllGlobalKeys),
@@ -164,7 +164,7 @@ private enum DebugActions {
     
     static func resetMainWindow() {
         let defaults = UserDefaults.standard
-        ["NSWindow Frame LibraryWindow", "NSSplitView Subview Frames OELibraryGamesSplitView", OELastGridSizeKey]
+        ["NSWindow Frame LibraryWindow", "NSSplitView Subview Frames OELibraryGamesSplitView", LibraryPaneController.gridSizeKey]
             .forEach(defaults.removeObject(forKey:))
         
         // Matches the content size specified in MainWindow.xib.

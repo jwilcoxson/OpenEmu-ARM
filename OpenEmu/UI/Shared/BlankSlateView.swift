@@ -107,35 +107,30 @@ struct BlankSlate: View {
     let content: BlankSlateView.Content
     
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            VStack(spacing: 20) {
-                icon.frame(height: 130)
-                Text(verbatim: boxText)
-                    .font(.system(size: 24))
-                    .foregroundStyle(.secondary)
-            }
-            .frame(width: 427, height: 300)
-            .overlay {
-                RoundedRectangle(cornerRadius: 24)
-                    .strokeBorder(.tertiary, style: StrokeStyle(lineWidth: 3, dash: [12, 8]))
-            }
-            Text(verbatim: headline)
-                .font(.system(size: 20, weight: .medium))
-                .foregroundStyle(.secondary)
+        VStack(spacing: 10) {
+            icon
+                .font(.system(size: 40))
+                .foregroundStyle(.tertiary)
+                .frame(height: 50)
+                .accessibilityHidden(true)
+            Text(verbatim: headline).font(.title2.bold())
+            Text(verbatim: boxText).foregroundStyle(.secondary)
             details
-                .font(.system(size: 12))
-                .frame(height: 67, alignment: .top)
+                .font(.callout)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .padding(.top, 8)
         }
-        .frame(width: 427)
+        .frame(width: 400)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
     
     @ViewBuilder private var icon: some View {
         switch content {
-        case .homebrewLoading: ProgressView().controlSize(.extraLarge)
-        case .homebrewError: Image("blank_slate_warning")
-        case .screenshots: Image("blank_slate_camera")
-        case .system, .collection, .saveStates: Image("blank_slate_arrow")
+        case .homebrewLoading: ProgressView()
+        case .homebrewError: Image(systemName: "wifi.exclamationmark")
+        case .screenshots: Image(systemName: "camera")
+        case .system, .collection, .saveStates: Image(systemName: "square.and.arrow.down")
         }
     }
     
@@ -162,10 +157,9 @@ struct BlankSlate: View {
     @ViewBuilder private var details: some View {
         switch content {
         case .system(let plugin):
-            HStack(alignment: .top, spacing: 12) {
-                Text(systemText(plugin)).lineSpacing(2).frame(maxWidth: .infinity, alignment: .leading)
-                Image("blank_slate_core_icon").accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 3) {
+            VStack(spacing: 8) {
+                Text(systemText(plugin))
+                HStack(spacing: 6) {
                     Text(NSLocalizedString("Core Provided By…", comment: ""))
                     ForEach(OECorePlugin.corePlugins(forSystemIdentifier: plugin.systemIdentifier), id: \.bundleIdentifier) { core in
                         coreLink(core)

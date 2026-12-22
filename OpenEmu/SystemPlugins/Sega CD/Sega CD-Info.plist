@@ -149,8 +149,6 @@
 	<integer>8</integer>
 	<key>OEResponderClassKey</key>
 	<string>OESegaCDSystemResponder</string>
-	<key>OESystemIcon</key>
-	<string>segacd_library</string>
 	<key>OESystemIdentifier</key>
 	<string>openemu.system.scd</string>
 	<key>OESystemName</key>

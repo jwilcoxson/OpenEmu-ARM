@@ -31,7 +31,6 @@ class OEDBCollectionFolder: OEDBCollection {
     
     // MARK: - SidebarItem
     
-    override var sidebarIcon: NSImage? { nil }
     override var hasSubCollections: Bool { true }
     
     // MARK: - GameCollectionViewItemProtocol

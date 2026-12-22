@@ -155,10 +155,8 @@ final class MainWindowController: NSWindowController {
         _ = libraryController.view
         
         window?.toolbar = libraryController.toolbar
-        if #available(macOS 11.0, *) {
-            window?.toolbarStyle = .unified
-            window?.titlebarSeparatorStyle = .line
-        }
+        window?.toolbarStyle = .unified
+        window?.titlebarSeparatorStyle = .line
     }
     
     private func setUpWindow() {

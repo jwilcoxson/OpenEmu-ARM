@@ -29,25 +29,7 @@ enum OEAppearance {
         static var key = "OEAppearance"
     }
     
-    enum HUDBar: Int {
-        case vibrant, dark
-        static var key = "OEHUDBarAppearance"
-    }
-    
-    enum ControlsPrefs: Int {
-        case wood, vibrant, woodVibrant
-        static var key = "OEControlsPrefsAppearance"
-    }
-    
     static var application: Application {
         Application(rawValue: UserDefaults.standard.integer(forKey: Application.key)) ?? .dark
-    }
-    
-    static var hudBar: HUDBar {
-        HUDBar(rawValue: UserDefaults.standard.integer(forKey: HUDBar.key)) ?? .vibrant
-    }
-    
-    static var controlsPrefs: ControlsPrefs {
-        ControlsPrefs(rawValue: UserDefaults.standard.integer(forKey: ControlsPrefs.key)) ?? .wood
     }
 }

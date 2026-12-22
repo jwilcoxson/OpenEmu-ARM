@@ -26,20 +26,6 @@ import Foundation
 import OpenEmuSystem
 
 class OEGenesisSystemController: OESystemController {
-    override var systemIcon: NSImage? {
-        let imageName = OELocalizationHelper.shared.isRegionNA
-            ? "genesis_library"
-            : "megadrive_library"
-
-        var image = NSImage(named: imageName)
-        if image == nil {
-            let bundle = Bundle(for: Self.self)
-            image = bundle.image(forResource: imageName)
-            image?.setName(imageName)
-        }
-        return image
-    }
-
     override func canHandle(_ file: OEFile) -> OEFileSupport {
         if file.fileExtension != "bin" {
             return .uncertain

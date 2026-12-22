@@ -35,7 +35,6 @@ class OEDBSmartCollection: OEDBCollection {
     
     // MARK: - SidebarItem
     
-    override var sidebarIcon: NSImage? { NSImage(named: "collection_smart") }
     override var sidebarName: String {
         isRecentlyAddedCollection ? NSLocalizedString("Recently Added", comment: "Smart Collection Name")
                                   : name

@@ -133,8 +133,6 @@
 	<integer>1</integer>
 	<key>OEResponderClassKey</key>
 	<string>OEGBASystemResponder</string>
-	<key>OESystemIcon</key>
-	<string>gba_library</string>
 	<key>OESystemIdentifier</key>
 	<string>openemu.system.gba</string>
 	<key>OESystemName</key>

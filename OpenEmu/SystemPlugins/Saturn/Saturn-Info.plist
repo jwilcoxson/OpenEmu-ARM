@@ -229,8 +229,6 @@
 	<integer>12</integer>
 	<key>OEResponderClassKey</key>
 	<string>OESaturnSystemResponder</string>
-	<key>OESystemIcon</key>
-	<string>saturn_library</string>
 	<key>OESystemIdentifier</key>
 	<string>openemu.system.saturn</string>
 	<key>OESystemName</key>

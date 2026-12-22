@@ -61,11 +61,6 @@ final class LibraryController: NSTabViewController, NSMenuItemValidation {
         toolbar.centeredItemIdentifier = .oeCategory
         toolbar.allowsUserCustomization = true
         toolbar.autosavesConfiguration = true
-        if #available(macOS 10.15, *) {} else {
-            // avoids a crash on 10.14. (f0e12e8)
-            // TODO: remove when 10.14 support goes away
-            toolbar.allowsUserCustomization = false
-        }
         return toolbar
     }()
     private lazy var toolbarDelegate: LibraryToolbarDelegate = {
@@ -77,8 +72,8 @@ final class LibraryController: NSTabViewController, NSMenuItemValidation {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        //set initial zoom value
-        let zoomValue = UserDefaults.standard.float(forKey: OELastGridSizeKey)
+        UserDefaults.standard.register(defaults: [LibraryPaneController.gridSizeKey: 1])
+        let zoomValue = UserDefaults.standard.float(forKey: LibraryPaneController.gridSizeKey)
         toolbar.gridSizeSlider.floatValue = zoomValue
         
         tabView.autoresizingMask = [.width, .height]
@@ -86,71 +81,13 @@ final class LibraryController: NSTabViewController, NSMenuItemValidation {
         tabStyle = .unspecified
         transitionOptions = []
         setUpTabViews()
-        // HACK: force NIB to load, so GameScannerViewController is initialized
+        // Load the first category even if another is selected, so it follows imports.
         _ = tabViewItems[0].view
         
         if let category = Category(rawValue: UserDefaults.standard.integer(forKey: DefaultKeys.lastCategory.rawValue)) {
             selectedCatagory = category
         }
-        
-        newSaveStatesViewObserver = Self.$useNewSaveStatesViewController.observe { [weak self] _, newValue in
-            guard
-                let self = self,
-                let useNew = newValue
-            else { return }
-            
-            let idx = self.tabView.indexOfTabViewItem(withIdentifier: NSUserInterfaceItemIdentifier.savestatesViewController)
-            let item = self.tabView.tabViewItem(at: idx)
-            self.removeTabViewItem(item)
-            if useNew {
-                let ctrl = SaveStateViewController()
-                ctrl.database = self.database
-                ctrl.representedObject = OEDBSaveStatesMedia.shared
-                let item = NSTabViewItem(identifier: NSUserInterfaceItemIdentifier.savestatesViewController)
-                item.viewController = ctrl
-                self.insertTabViewItem(item, at: idx)
-            } else {
-                let ctrl = OEMediaViewController()
-                ctrl.database = self.database
-                ctrl.saveStateMode = true
-                ctrl.representedObject = OEDBSaveStatesMedia.shared
-                let item = NSTabViewItem(identifier: NSUserInterfaceItemIdentifier.savestatesViewController)
-                item.viewController = ctrl
-                self.insertTabViewItem(item, at: idx)
-            }
-            self.selectedTabViewItemIndex = idx
-        }
-        
-        newScreenshotsViewObserver = Self.$useNewScreenshotsViewController.observe { [weak self] _, newValue in
-            guard
-                let self = self,
-                let useNew = newValue
-            else { return }
-            
-            let idx = self.tabView.indexOfTabViewItem(withIdentifier: NSUserInterfaceItemIdentifier.screenshotsViewController)
-            let item = self.tabView.tabViewItem(at: idx)
-            self.removeTabViewItem(item)
-            if useNew {
-                let ctrl = ScreenshotViewController()
-                ctrl.database = self.database
-                ctrl.representedObject = OEDBScreenshotsMedia.shared
-                let item = NSTabViewItem(identifier: NSUserInterfaceItemIdentifier.screenshotsViewController)
-                item.viewController = ctrl
-                self.insertTabViewItem(item, at: idx)
-            } else {
-                let ctrl = OEMediaViewController()
-                ctrl.database = self.database
-                ctrl.representedObject = OEDBScreenshotsMedia.shared
-                let item = NSTabViewItem(identifier: NSUserInterfaceItemIdentifier.screenshotsViewController)
-                item.viewController = ctrl
-                self.insertTabViewItem(item, at: idx)
-            }
-            self.selectedTabViewItemIndex = idx
-        }
     }
-    
-    var newSaveStatesViewObserver: Any?
-    var newScreenshotsViewObserver: Any?
     
     override func tabView(_ tabView: NSTabView, didSelect tabViewItem: NSTabViewItem?) {
         super.tabView(tabView, didSelect: tabViewItem)
@@ -160,58 +97,15 @@ final class LibraryController: NSTabViewController, NSMenuItemValidation {
     }
     
     private func setUpTabViews() {
-        do {
-            let ctrl = LibraryGamesViewController()
-            ctrl.database = database
-            let item = NSTabViewItem(identifier: "org.openemu.category.library")
-            item.viewController = ctrl
-            addTabViewItem(item)
-        }
-        
-        if Self.useNewSaveStatesViewController {
-            do {
-                let ctrl = SaveStateViewController()
-                ctrl.database = database
-                ctrl.representedObject = OEDBSaveStatesMedia.shared
-                let item = NSTabViewItem(identifier: NSUserInterfaceItemIdentifier.savestatesViewController)
-                item.viewController = ctrl
-                addTabViewItem(item)
-            }
-        } else {
-            do {
-                let ctrl = OEMediaViewController()
-                ctrl.database = database
-                ctrl.saveStateMode = true
-                ctrl.representedObject = OEDBSaveStatesMedia.shared
-                let item = NSTabViewItem(identifier: NSUserInterfaceItemIdentifier.savestatesViewController)
-                item.viewController = ctrl
-                addTabViewItem(item)
-            }
-        }
-        
-        if Self.useNewScreenshotsViewController {
-            do {
-                let ctrl = ScreenshotViewController()
-                ctrl.database = database
-                ctrl.representedObject = OEDBScreenshotsMedia.shared
-                let item = NSTabViewItem(identifier: NSUserInterfaceItemIdentifier.screenshotsViewController)
-                item.viewController = ctrl
-                addTabViewItem(item)
-            }
-        } else {
-            do {
-                let ctrl = OEMediaViewController()
-                ctrl.database = database
-                ctrl.representedObject = OEDBScreenshotsMedia.shared
-                let item = NSTabViewItem(identifier: NSUserInterfaceItemIdentifier.screenshotsViewController)
-                item.viewController = ctrl
-                addTabViewItem(item)
-            }
-        }
-        do {
-            let ctrl = HomebrewViewController(database: database)
-            let item = NSTabViewItem(identifier: "org.openemu.category.homebrew")
-            item.viewController = ctrl
+        let categories: [(String, NSViewController)] = [
+            ("org.openemu.category.library", LibraryGamesViewController(database: database)),
+            ("org.openemu.category.savestates", MediaViewController(kind: .saveStates, database: database)),
+            ("org.openemu.category.screenshots", MediaViewController(kind: .screenshots, database: database)),
+            ("org.openemu.category.homebrew", HomebrewViewController(database: database)),
+        ]
+        for (identifier, controller) in categories {
+            let item = NSTabViewItem(identifier: identifier)
+            item.viewController = controller
             addTabViewItem(item)
         }
     }
@@ -441,24 +335,6 @@ final class LibraryController: NSTabViewController, NSMenuItemValidation {
         return OELibraryDatabase.default!
     }()
 }
-
-private extension NSUserInterfaceItemIdentifier {
-    static let savestatesViewController = NSUserInterfaceItemIdentifier("org.openemu.category.savestates")
-    static let screenshotsViewController = NSUserInterfaceItemIdentifier("org.openemu.category.screenshots")
-}
-
-extension Key {
-    static let useNewSaveStatesViewController: Key = "useNewSaveStatesViewController"
-    static let useNewScreenshotsViewController: Key = "useNewScreenshotsViewController"
-}
-
-extension LibraryController {
-    @UserDefault(.useNewSaveStatesViewController, defaultValue: false)
-    static var useNewSaveStatesViewController: Bool
-    @UserDefault(.useNewScreenshotsViewController, defaultValue: false)
-    static var useNewScreenshotsViewController: Bool
-}
-
 
 // MARK: - Protocols
 

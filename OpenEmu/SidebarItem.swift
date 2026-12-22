@@ -26,7 +26,6 @@ import Cocoa
 
 @objc(OESidebarItem)
 protocol SidebarItem: NSObjectProtocol {
-    var sidebarIcon: NSImage? { get }
     var sidebarName: String { get }
     var sidebarID: String? { get }
     var isEditableInSidebar: Bool { get }

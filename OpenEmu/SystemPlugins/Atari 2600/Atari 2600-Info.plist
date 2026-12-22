@@ -156,8 +156,6 @@
 	<integer>2</integer>
 	<key>OEResponderClassKey</key>
 	<string>OE2600SystemResponder</string>
-	<key>OESystemIcon</key>
-	<string>atari2600_library</string>
 	<key>OESystemIdentifier</key>
 	<string>openemu.system.2600</string>
 	<key>OESystemName</key>

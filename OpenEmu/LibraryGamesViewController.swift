@@ -22,12 +22,13 @@
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 // SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-import Cocoa
+import SwiftUI
 
 extension NSNotification.Name {
     static let OELibrarySplitViewResetSidebar = NSNotification.Name("OELibrarySplitViewResetSidebar")
 }
 
+/// The Library category: the sidebar next to the games of what is selected there.
 final class LibraryGamesViewController: NSSplitViewController {
     
     private static let skipDiscGuideMessageKey = "OESkipDiscGuideMessageKey"
@@ -38,81 +39,59 @@ final class LibraryGamesViewController: NSSplitViewController {
     private let sidebarMaxWidth: CGFloat = 450
     private let collectionViewMinWidth: CGFloat = 495
     
-    private var sidebarController: SidebarController!
-    private var collectionController: OEGameCollectionViewController!
+    private let sidebar: SidebarModel
+    private let importer: ImportModel
+    private let gamesController: GamesViewController
     
-    private var toolbar: LibraryToolbar? {
-        view.window?.toolbar as? LibraryToolbar
+    init(database: OELibraryDatabase) {
+        sidebar = SidebarModel(database: database)
+        importer = ImportModel(database: database)
+        gamesController = GamesViewController(database: database)
+        super.init(nibName: nil, bundle: nil)
     }
     
-    var database: OELibraryDatabase?
+    @available(*, unavailable)
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
     
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        sidebarController = SidebarController()
-        collectionController = OEGameCollectionViewController()
+        let sidebarController = NSHostingController(rootView: SidebarView(model: sidebar, importer: importer))
+        sidebarController.sizingOptions = []
+        let sidebarItem = NSSplitViewItem(sidebarWithViewController: sidebarController)
+        sidebarItem.minimumThickness = sidebarMinWidth
+        sidebarItem.maximumThickness = sidebarMaxWidth
+        sidebarItem.canCollapse = false
+        addSplitViewItem(sidebarItem)
         
-        setUpSplitView()
-        assignDatabase()
+        let gamesItem = NSSplitViewItem(viewController: gamesController)
+        gamesItem.minimumThickness = collectionViewMinWidth
+        gamesItem.titlebarSeparatorStyle = .line
+        addSplitViewItem(gamesItem)
         
-        NotificationCenter.default.addObserver(self, selector: #selector(updateCollectionContentsFromSidebar), name: .OESidebarSelectionDidChange, object: sidebarController)
+        sidebar.selectionDidChange = { [weak self] in self?.showSelectedCollection() }
     }
     
     override func viewWillAppear() {
         super.viewWillAppear()
         
         setUpSplitViewAutosave()
-        updateCollectionContentsFromSidebar()
-        
-        view.needsDisplay = true
+        showSelectedCollection()
     }
     
     override func viewDidAppear() {
         super.viewDidAppear()
-        
-        collectionController.updateBlankSlate()
-        
-        if #available(macOS 11.0, *) {
-            view.window?.titlebarSeparatorStyle = .automatic
-        }
+        view.window?.titlebarSeparatorStyle = .automatic
     }
     
     override func viewWillDisappear() {
         super.viewWillDisappear()
-        
-        if #available(macOS 11.0, *) {
-            view.window?.titlebarSeparatorStyle = .line
-        }
-    }
-    
-    private func assignDatabase() {
-        sidebarController.database = database
-        collectionController.database = database
+        view.window?.titlebarSeparatorStyle = .line
     }
     
     // MARK: - Split View
-    
-    private func setUpSplitView() {
-        
-        splitView.translatesAutoresizingMaskIntoConstraints = false
-        
-        let sidebarItem = NSSplitViewItem(sidebarWithViewController: sidebarController)
-        sidebarItem.minimumThickness = sidebarMinWidth
-        sidebarItem.maximumThickness = sidebarMaxWidth
-        sidebarItem.canCollapse = false
-        if #available(macOS 11.0, *) {
-            sidebarItem.titlebarSeparatorStyle = .automatic
-        }
-        addSplitViewItem(sidebarItem)
-        
-        let collectionItem = NSSplitViewItem(viewController: collectionController)
-        collectionItem.minimumThickness = collectionViewMinWidth
-        if #available(macOS 11.0, *) {
-            collectionItem.titlebarSeparatorStyle = .line
-        }
-        addSplitViewItem(collectionItem)
-    }
     
     private func setUpSplitViewAutosave() {
         
@@ -137,53 +116,34 @@ final class LibraryGamesViewController: NSSplitViewController {
     
     // MARK: - Actions
     
-    @IBAction func newCollection(_ sender: AnyObject?) {
-        sidebarController.newCollection(sender)
+    @IBAction func newCollection(_ sender: Any?) {
+        _ = sidebar.addCollection()
     }
     
     @IBAction func selectSystems(_ sender: Any?) {
-        sidebarController.selectSystems(sender)
+        NotificationCenter.default.post(name: .chooseSystems, object: nil)
     }
     
-    @IBAction func switchToGridView(_ sender: Any?) {
-        collectionController.showGridView()
+    func makeNewCollection(with games: [OEDBGame]) {
+        _ = sidebar.addCollection(with: games)
     }
     
-    @IBAction func switchToListView(_ sender: Any?) {
-        collectionController.showListView()
-    }
+    @IBAction func switchToGridView(_ sender: Any?) { gamesController.setViewMode(.grid) }
+    @IBAction func switchToListView(_ sender: Any?) { gamesController.setViewMode(.list) }
+    @IBAction func search(_ sender: NSSearchField?) { sender.map { gamesController.search($0.stringValue) } }
+    @IBAction func changeGridSize(_ sender: Any?) { gamesController.changeGridSize(sender) }
+    @IBAction func decreaseGridSize(_ sender: Any?) { gamesController.decreaseGridSize(sender) }
+    @IBAction func increaseGridSize(_ sender: Any?) { gamesController.increaseGridSize(sender) }
     
-    @IBAction func search(_ sender: NSSearchField?) {
-        guard let searchField = sender else { return }
-        collectionController.performSearch(searchField.stringValue)
-    }
-    
-    @IBAction func changeGridSize(_ sender: NSSlider?) {
-        guard let slider = toolbar?.gridSizeSlider else { return }
-        collectionController.zoomGridView(withValue: CGFloat(slider.doubleValue))
-    }
-    
-    @IBAction func decreaseGridSize(_ sender: AnyObject?) {
-        guard let slider = toolbar?.gridSizeSlider else { return }
-        slider.doubleValue -= sender?.tag == 199 ? 0.25 : 0.5
-        collectionController.zoomGridView(withValue: CGFloat(slider.doubleValue))
-    }
-    
-    @IBAction func increaseGridSize(_ sender: AnyObject?) {
-        guard let slider = toolbar?.gridSizeSlider else { return }
-        slider.doubleValue += sender?.tag == 199 ? 0.25 : 0.5
-        collectionController.zoomGridView(withValue: CGFloat(slider.doubleValue))
-    }
-    
-    @objc func updateCollectionContentsFromSidebar() {
+    private func showSelectedCollection() {
         
-        let selectedItem = sidebarController.selectedSidebarItem
-        collectionController.representedObject = selectedItem as? GameCollectionViewItemProtocol
+        let selectedItem = sidebar.selectedItem
+        gamesController.show(selectedItem as? GameCollectionViewItemProtocol)
         
         // For empty collections of disc-based games, display an alert to compel the user to read the disc-importing guide.
         // Delay disc alert by 200 ms to allow navigating past disc-based systems with arrow keys in the sidebar without triggering the alert.
         DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(200)) {
-            guard self.sidebarController.selectedSidebarItem === selectedItem else { return }
+            guard self.sidebar.selectedItem === selectedItem else { return }
             
             if let system = selectedItem as? OEDBSystem,
                system.plugin?.supportsDiscsWithDescriptorFile ?? false,
@@ -209,38 +169,11 @@ final class LibraryGamesViewController: NSSplitViewController {
             }
         }
     }
-    
-    @objc func makeNewCollectionWithSelectedGames(_ sender: Any?) {
-        assert(Thread.isMainThread, "Only call on main thread!")
-        
-        sidebarController.newCollection(games: selectedGames)
-    }
 }
 
 extension LibraryGamesViewController: LibrarySubviewControllerGameSelection {
     
     var selectedGames: [OEDBGame] {
-        collectionController.selectedGames
-    }
-}
-
-// MARK: - Validation
-
-extension LibraryGamesViewController: NSMenuItemValidation {
-    
-    func validateMenuItem(_ menuItem: NSMenuItem) -> Bool {
-        let isGridView = collectionController.selectedViewTag == .gridViewTag
-        let isBlankSlate = collectionController.shouldShowBlankSlate()
-        
-        switch menuItem.action {
-        case #selector(switchToGridView):
-            menuItem.state = isGridView ? .on : .off
-            return !isBlankSlate
-        case #selector(switchToListView):
-            menuItem.state = !isGridView ? .on : .off
-            return !isBlankSlate
-        default:
-            return true
-        }
+        gamesController.selectedGames
     }
 }

@@ -2,6 +2,18 @@
 
 Written 22 December 2026, from a read of the code on `remove-github-ci` (05016782b). The app was not run for this review, so anything about runtime behaviour is marked as something to test.
 
+## Status
+
+Phases 1 to 8 were carried out on the `swiftui-migration` branch on 22 December 2026. The rest of this document is the original plan. Differences and what is left:
+
+- **Simpler looks than planned.** The controller illustrations, console icons, Settings tab icons and nearly all other custom artwork are gone. Screens use text and SF Symbols. Only the app icon and the document icon remain.
+- **The sidebar groups consoles by manufacturer**, oldest first. The dates are in `Models/SystemCatalog.swift`.
+- **Grids** use a wrapped `NSCollectionView` with SwiftUI cells. `LazyVGrid` was not benchmarked against it.
+- **The library window shell and toolbar stay in AppKit** (`LibraryController`, `LibraryToolbarDelegate`). `NavigationSplitView`, `GameLauncher`, `LibraryModel` and `GameSessionModel` were not needed.
+- **The old screens were replaced directly**, not kept behind a switch for a release.
+- **Not done:** the final macOS 12 to 26 release, the String Catalog, unit tests for the models, snapshot and UI tests, menu lookups by position, and `OEAlert`. Touch Bar code stays, because some Apple silicon MacBook Pros have one.
+- **Not measured:** frame pacing and input latency, VoiceOver, light mode, right-to-left layout and physical controllers.
+
 ## 1. Recommendation
 
 Migrate the app from the outside in. Keep the AppKit app shell and the game window, and replace everything else with SwiftUI hosted in `NSHostingController`, one screen at a time. The app stays shippable after every phase.
@@ -25,10 +37,7 @@ The largest gain is removing the ImageKit library grid. It is about 5,700 lines 
 - The roughly 74 existing availability checks can be reviewed and mostly removed.
 - Anyone on macOS 12 to 26 stays on the last release before the change. That release needs to be a good one, because it is the last they get.
 
-### Decisions still needed
-
-1. **Custom looks. Recommended: retire them.** The Controls pane has three looks (wood by default, vibrant, vibrant wood) and the in-game bar has two. They are only selectable from the hidden Debug pane. Using the standard macOS 27 look for each removes a second nib and several custom-drawn controls. The controller illustrations stay.
-2. **Setup assistant. Recommended: replace it with one short welcome screen.** See section 3.
+**Custom looks: retired**, including the controller illustrations. **Setup assistant: replaced** with one welcome screen.
 
 ## 2. What exists today
 

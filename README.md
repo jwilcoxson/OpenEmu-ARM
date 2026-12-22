@@ -90,8 +90,7 @@ QEMU's TCG translates the Xbox's x86 code with its arm64 backend, under
 The audio DSP runs in its interpreter because
 its JIT is incompatible with the hardened macOS runtime. Both Xbox plug-ins
 require macOS 14 and are skipped on older versions. `Scripts/build-xbox.sh` builds the
-Xbox system plug-in; `draw-controller.swift` beside it draws its controller
-artwork. Xbox games import as XISO (`.iso`, `.xiso`, as made by extract-xiso),
+Xbox system plug-in. Xbox games import as XISO (`.iso`, `.xiso`, as made by extract-xiso),
 full disc images or CHD. The root directory must contain a default.xbe with
 an XBE header. Xbox 360 discs are unsupported. xemu needs the MCPX boot ROM `mcpx_1.0.bin` and the
 flash BIOS `Complex_4627.bin` in OpenEmu's BIOS folder. Importing a supported

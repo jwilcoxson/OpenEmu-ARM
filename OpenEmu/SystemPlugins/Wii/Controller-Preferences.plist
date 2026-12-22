@@ -1,47 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
-<dict>
-	<key>OEControllerImageKey</key>
-	<string>controller_wii</string>
-	<key>OEControllerImageMaskKey</key>
-	<string>controller_wii_mask</string>
-	<key>OEControllerKeyPositionKey</key>
-	<dict>
-		<key>OEWiiMoteButton1</key>
-		<string>{185, 155}</string>
-		<key>OEWiiMoteButton2</key>
-		<string>{185, 115}</string>
-		<key>OEWiiMoteButtonA</key>
-		<string>{185, 300}</string>
-		<key>OEWiiMoteButtonB</key>
-		<string>{224, 290}</string>
-		<key>OEWiiMoteButtonDown</key>
-		<string>{185, 348}</string>
-		<key>OEWiiMoteButtonHome</key>
-		<string>{185, 240}</string>
-		<key>OEWiiMoteButtonLeft</key>
-		<string>{168, 365}</string>
-		<key>OEWiiMoteButtonMinus</key>
-		<string>{162, 240}</string>
-		<key>OEWiiMoteButtonPlus</key>
-		<string>{208, 240}</string>
-		<key>OEWiiMoteButtonRight</key>
-		<string>{202, 365}</string>
-		<key>OEWiiMoteButtonUp</key>
-		<string>{185, 382}</string>
-		<key>OEWiiNunchukAnalogDown</key>
-		<string>{330, 290}</string>
-		<key>OEWiiNunchukAnalogLeft</key>
-		<string>{310, 310}</string>
-		<key>OEWiiNunchukAnalogRight</key>
-		<string>{350, 310}</string>
-		<key>OEWiiNunchukAnalogUp</key>
-		<string>{330, 330}</string>
-		<key>OEWiiNunchukButtonC</key>
-		<string>{310, 366}</string>
-		<key>OEWiiNunchukButtonZ</key>
-		<string>{350, 368}</string>
-	</dict>
-</dict>
+<dict/>
 </plist>

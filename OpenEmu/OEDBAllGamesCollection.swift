@@ -31,7 +31,6 @@ final class OEDBAllGamesCollection: NSObject, SidebarItem, GameCollectionViewIte
     
     // MARK: - SidebarItem
     
-    let sidebarIcon = NSImage(named: "collection_smart")
     let sidebarName = NSLocalizedString("All Games", comment: "")
     let sidebarID: String? = "OEDBAllGamesCollection"
     

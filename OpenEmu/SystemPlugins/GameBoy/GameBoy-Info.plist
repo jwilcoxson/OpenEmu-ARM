@@ -121,8 +121,6 @@
 	<integer>1</integer>
 	<key>OEResponderClassKey</key>
 	<string>OEGBSystemResponder</string>
-	<key>OESystemIcon</key>
-	<string>gameboy_library</string>
 	<key>OESystemIdentifier</key>
 	<string>openemu.system.gb</string>
 	<key>OESystemName</key>

@@ -197,8 +197,6 @@
 	<string>OEPSPSystemResponder</string>
 	<key>OESystemCoverAspectRatio</key>
 	<string>1.7</string>
-	<key>OESystemIcon</key>
-	<string>psp_library</string>
 	<key>OESystemIdentifier</key>
 	<string>openemu.system.psp</string>
 	<key>OESystemName</key>
