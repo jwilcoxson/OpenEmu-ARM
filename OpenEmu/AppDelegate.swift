@@ -913,7 +913,7 @@ extension AppDelegate: NSMenuDelegate {
     func application(_ sender: NSApplication, openFiles filenames: [String]) {
         let urls = filenames.compactMap { URL(fileURLWithPath: $0) }
         
-        guard UserDefaults.standard.bool(forKey: SetupAssistant.hasFinishedKey) else {
+        guard UserDefaults.standard.bool(forKey: WelcomeController.hasFinishedKey) else {
             NSApp.reply(toOpenOrPrint: .cancel)
             return
         }

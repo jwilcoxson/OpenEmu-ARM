@@ -22,7 +22,7 @@
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 // SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-import Cocoa
+import SwiftUI
 import Carbon.HIToolbox.Events
 import OpenEmuKit
 
@@ -301,12 +301,9 @@ final class SidebarController: NSViewController {
     @IBAction func selectSystems(_ sender: Any?) {
         guard let v = sender as? NSView else { return }
         
-        let selectLibraryController = AvailableLibrariesViewController()
         let po = NSPopover()
         po.behavior = .transient
-        po.contentSize = NSSize(width: 200, height: 500)
-        po.contentViewController = selectLibraryController
-        selectLibraryController.transparentBackground = true
+        po.contentViewController = NSHostingController(rootView: AvailableSystemsList().padding(8).frame(width: 220, height: 500))
         po.show(relativeTo: v.frame, of: sidebarView, preferredEdge: .maxX)
     }
     

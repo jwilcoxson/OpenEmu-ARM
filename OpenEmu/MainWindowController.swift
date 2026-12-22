@@ -81,7 +81,7 @@ final class MainWindowController: NSWindowController {
                 window.styleMask.insert(.closable)
                 overlapsTitleBar = true
             }
-            else if newController is SetupAssistant {
+            else if newController is WelcomeController {
                 window.toolbar = nil
                 window.titleVisibility = .hidden
                 window.titlebarAppearsTransparent = true
@@ -171,15 +171,14 @@ final class MainWindowController: NSWindowController {
     }
     
     private func setUpCurrentContentController() {
-        if !UserDefaults.standard.bool(forKey: SetupAssistant.hasFinishedKey) {
-            let setupAssistant = SetupAssistant()
-            setupAssistant.completionBlock = {
-                self.currentContentController = self.libraryController
+        if !UserDefaults.standard.bool(forKey: WelcomeController.hasFinishedKey) {
+            let welcome = WelcomeController { [unowned self] in
+                currentContentController = libraryController
             }
             
             window?.center()
             
-            currentContentController = setupAssistant
+            currentContentController = welcome
         } else {
             currentContentController = libraryController
         }

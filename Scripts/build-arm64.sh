@@ -46,12 +46,12 @@ mkdir -p "$derived/Library/Frameworks"
 DERIVED_DATA_PATH="$derived" Scripts/build-pcsx.sh --archive-only
 chd=("OE_CHD_HEADERS=\"$derived/pcsx_rearmed/deps/libchdr/include\"" "OE_CHD_LINK=\"$derived/pcsx_rearmed/libpcsx.a\" -lz")
 settings=(-configuration Release -arch arm64 ARCHS=arm64 ONLY_ACTIVE_ARCH=NO -derivedDataPath "$derived"
-          MACOSX_DEPLOYMENT_TARGET=12.0 CODE_SIGN_IDENTITY=- USER_LIBRARY_DIR="$derived/Library")
+          MACOSX_DEPLOYMENT_TARGET=27.0 CODE_SIGN_IDENTITY=- USER_LIBRARY_DIR="$derived/Library")
 xcodebuild -workspace OpenEmu.xcworkspace -scheme "$scheme" "${settings[@]}" "${chd[@]}"
 system_targets=()
 for system in "${extra_systems[@]}"; do system_targets+=(-target "$system"); done
 xcodebuild -project OpenEmu/OpenEmu.xcodeproj "${system_targets[@]}" "${chd[@]}" -configuration Release ARCHS=arm64 \
-    ONLY_ACTIVE_ARCH=NO MACOSX_DEPLOYMENT_TARGET=12.0 CODE_SIGN_IDENTITY=- \
+    ONLY_ACTIVE_ARCH=NO MACOSX_DEPLOYMENT_TARGET=27.0 CODE_SIGN_IDENTITY=- \
     SYMROOT="$derived/Build/Products" OBJROOT="$derived/Build/Intermediates.noindex"
 # SKIP_CORES=1 reuses cores already built into DerivedData (e.g. for a second scheme).
 if [[ ${SKIP_CORES:-0} != 1 ]]; then

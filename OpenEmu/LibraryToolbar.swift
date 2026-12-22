@@ -56,6 +56,28 @@ final class LibraryToolbar: NSToolbar {
         del.searchField
     }
     
+    /// Matches the controls to what the current category supports.
+    /// - Parameter viewMode: The selected view mode segment, or -1 where the mode can't be changed.
+    func update(viewMode: Int, canChangeViewMode: Bool, canResizeGrid: Bool, canSearch: Bool) {
+        viewModeSelector.isEnabled = canChangeViewMode
+        viewModeSelector.selectedSegment = viewMode
+        
+        gridSizeSlider.isEnabled = canResizeGrid
+        decreaseGridSizeButton.isEnabled = canResizeGrid
+        increaseGridSizeButton.isEnabled = canResizeGrid
+        
+        searchField.isEnabled = canSearch
+        items.first { $0.itemIdentifier == .oeSearch }?.isEnabled = canSearch
+    }
+    
+    /// For categories that have none of the grid, list or search features.
+    func disableLibraryControls() {
+        update(viewMode: -1, canChangeViewMode: false, canResizeGrid: false, canSearch: false)
+        searchField.searchMenuTemplate = nil
+        searchField.stringValue = ""
+        addButton.isEnabled = false
+    }
+    
     @objc func _allowsSizeMode(_ mode: NSToolbar.SizeMode) -> Bool {
         return mode != .small
     }

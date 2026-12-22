@@ -209,8 +209,7 @@ final class LibraryController: NSTabViewController, NSMenuItemValidation {
             }
         }
         do {
-            let ctrl = HomebrewViewController()
-            ctrl.database = database
+            let ctrl = HomebrewViewController(database: database)
             let item = NSTabViewItem(identifier: "org.openemu.category.homebrew")
             item.viewController = ctrl
             addTabViewItem(item)

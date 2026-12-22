@@ -44,7 +44,7 @@ in `Scripts/`, is in this repository.
 Building for Apple silicon
 --------------------------
 
-The native build targets macOS 12 or later. Use full Xcode with the macOS SDK
+The native build targets macOS 27 or later. Use full Xcode with the macOS SDK
 and Metal toolchain. From a fresh checkout, run
 
 ```sh

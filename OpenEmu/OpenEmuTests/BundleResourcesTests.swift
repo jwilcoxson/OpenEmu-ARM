@@ -39,9 +39,6 @@ class BundleResourcesTests: XCTestCase {
         
         let databaseModel = try XCTUnwrap(Bundle.main.url(forResource: "OEDatabase", withExtension: "momd"))
         XCTAssertNotNil(NSManagedObjectModel(contentsOf: databaseModel))
-        
-        let composition = try XCTUnwrap(Bundle.main.path(forResource: "OE Startup", ofType: "qtz"))
-        XCTAssertNotNil(QCComposition(file: composition))
     }
     
     func testAssetCatalogResources() {

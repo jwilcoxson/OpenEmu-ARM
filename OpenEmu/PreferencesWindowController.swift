@@ -160,17 +160,17 @@ final class PreferencesTabViewController: NSTabViewController {
         
         // The collection of preference panes to add.
         var preferencePanes: [PreferencePane] = [
-            PrefLibraryController(),
-            PrefGameplayController(),
+            SettingsPaneController("Library", icon: "library_tab_icon") { LibrarySettingsView() },
+            SettingsPaneController("Gameplay", icon: "gameplay_tab_icon") { GameplaySettingsView() },
             PrefControlsController(),
-            PrefCoresController(),
-            PrefBiosController()
+            SettingsPaneController("Cores", icon: "cores_tab_icon") { CoresSettingsView() },
+            SettingsPaneController("System Files", icon: "bios_tab_icon") { SystemFilesSettingsView() },
         ]
         
         // Check if the debug pane should be included.
         let defaults = UserDefaults.standard
         if defaults.bool(forKey: PreferencesWindowController.debugModeKey) {
-            preferencePanes.append(PrefDebugController())
+            preferencePanes.append(Self.makeDebugPane())
         }
         
         // Add tab view items for each preference pane.
@@ -263,9 +263,13 @@ final class PreferencesTabViewController: NSTabViewController {
     
     // MARK: - Debug Pane Visibility
     
+    private static func makeDebugPane() -> PreferencePane {
+        SettingsPaneController("Secrets", icon: "debug_tab_icon") { DebugSettingsView() }
+    }
+    
     func toggleDebugPaneVisibility() {
         
-        if let debugPaneIndex = children.firstIndex(where: { $0 is PrefDebugController }) {
+        if let debugPaneIndex = children.firstIndex(where: { $0 is SettingsPaneController<DebugSettingsView> }) {
             
             if selectedTabViewItemIndex == debugPaneIndex {
                 tabView.selectTabViewItem(at: 0)
@@ -275,7 +279,7 @@ final class PreferencesTabViewController: NSTabViewController {
             
         } else {
             
-            addTabViewItem(with: PrefDebugController())
+            addTabViewItem(with: Self.makeDebugPane())
         }
     }
 }
