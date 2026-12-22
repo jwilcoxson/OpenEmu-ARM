@@ -90,7 +90,7 @@ The app target has no SwiftUI at all. It has 26 xibs, one storyboard, and view c
 
 ## 3. Problems found during the review
 
-These affect the plan. Problems 1, 2, 4, 5 and 6 were fixed in code on 22 December 2026; 3 and 7 remain.
+These affect the plan. All seven have since been fixed.
 
 1. **The setup assistant can offer cores this fork does not ship.** It downloads upstream OpenEmu's core list (`OECoreListURL`), lists every core that is not installed, and ticks them all by default. The Cores pane uses the same list. This fork bundles one core per system and strips core update feeds at build time. Fixed: setup and the Cores pane now only know about bundled cores.
 2. **First launch depends on the network.** The assistant waits for that download and otherwise offers only Retry or Quit.
