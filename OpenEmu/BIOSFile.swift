@@ -42,38 +42,23 @@ enum BIOSFile {
     
     // MARK: - File Handling
     
-    /// Determine if BIOS file exists and has correct MD5 hash.
-    /// - Parameter fileInfo: Dictionary containing "Name" and "MD5" keys.
-    /// - Returns: Returns `true` if file exists with correct MD5.
-    static func isBIOSFileAvailable(withFileInfo fileInfo: [String: Any]) -> Bool {
-        
-        let biosSystemFilename = fileInfo["Name"] as! String
-        let biosSystemMD5 = fileInfo["MD5"] as! String
-        
-        let destinationURL = biosFolderURL.appendingPathComponent(biosSystemFilename, isDirectory: false)
-        
-        let isReachable = (try? destinationURL.checkResourceIsReachable()) ?? false
-        
-        do {
-            let md5 = try FileManager.default.hashFile(at: destinationURL)
-            
-            if isReachable {
-                
-                if md5.caseInsensitiveCompare(biosSystemMD5) == .orderedSame {
-                    return true
-                } else {
-                    DLog("Incorrect MD5, deleting \(destinationURL)")
-                    try? FileManager.default.removeItem(at: destinationURL)
-                }
-            }
-            
-            return false
-            
-        } catch {
-            return false
-        }
+    static func hashes(for file: [String: Any]) -> [String] {
+        guard let primary = file["MD5"] as? String else { return [] }
+        return [primary] + (file["AlternateMD5"] as? [String] ?? [])
     }
-    
+
+    private static func matches(_ md5: String, file: [String: Any]) -> Bool {
+        hashes(for: file).contains { md5.caseInsensitiveCompare($0) == .orderedSame }
+    }
+
+    /// Checking availability must never remove a user's firmware.
+    static func isBIOSFileAvailable(withFileInfo fileInfo: [String: Any]) -> Bool {
+        guard let name = fileInfo["Name"] as? String else { return false }
+        let url = biosFolderURL.appendingPathComponent(name, isDirectory: false)
+        guard let md5 = try? FileManager.default.hashFile(at: url) else { return false }
+        return matches(md5, file: fileInfo)
+    }
+
     /// Moves a BIOS file with the specified file name to the trash.
     /// - Parameter fileName: File name of the BIOS file to be deleted.
     /// - Returns: Returns `true` if a BIOS file with the given name was found and successfully moved to the trash.
@@ -161,11 +146,10 @@ enum BIOSFile {
         for validFile in OECorePlugin.requiredFiles {
             
             let biosSystemFilename = validFile["Name"] as! String
-            let biosSystemFileMD5 = validFile["MD5"] as! String
             
             let destinationURL = biosFolderURL.appendingPathComponent(biosSystemFilename, isDirectory: false)
             
-            if md5.caseInsensitiveCompare(biosSystemFileMD5) == .orderedSame {
+            if matches(md5, file: validFile) {
                 
                 do {
                     try fileManager.createDirectory(at: biosFolderURL, withIntermediateDirectories: true)
@@ -175,15 +159,22 @@ enum BIOSFile {
                 }
                 
                 do {
-                    try fileManager.copyItem(at: url, to: destinationURL)
+                    if !isBIOSFileAvailable(withFileInfo: validFile) {
+                        // A different file may hold this name. Keep it in the Trash rather than
+                        // letting it block the right one.
+                        if fileManager.fileExists(atPath: destinationURL.path) {
+                            try fileManager.trashItem(at: destinationURL, resultingItemURL: nil)
+                        }
+                        try fileManager.copyItem(at: url, to: destinationURL)
+                    }
                 } catch {
                     DLog("Could not copy BIOS file \(url) to \(destinationURL)")
                     DLog("\(error)")
                 }
                 
                 // The file is a BIOS either way, so it is not imported as a game, but only report it as
-                // imported (which marks it found in Preferences) if a copy is actually in the BIOS folder.
-                if fileManager.fileExists(atPath: destinationURL.path) {
+                // imported (which marks it found in Preferences) if a valid copy is in the BIOS folder.
+                if isBIOSFileAvailable(withFileInfo: validFile) {
                     NotificationCenter.default.post(Notification(name: .didImportBIOSFile, userInfo: validFile))
                 }
                 return true

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleExecutable</key>
+	<string>Xemu</string>
+	<key>CFBundleIdentifier</key>
+	<string>org.openemu.Xemu</string>
+	<key>CFBundleName</key>
+	<string>xemu</string>
+	<key>CFBundlePackageType</key>
+	<string>BNDL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0</string>
+	<key>CFBundleVersion</key>
+	<string>1.0</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>NSPrincipalClass</key>
+	<string>OEGameCoreController</string>
+	<key>OEGameCoreClass</key>
+	<string>OEXemuCore</string>
+	<key>OEGameCoreOptions</key>
+	<dict>
+		<key>openemu.system.xbox</key>
+		<dict>
+			<key>OEGameCoreRequiresFiles</key>
+			<true/>
+			<key>OERequiredFiles</key>
+			<array>
+				<dict>
+					<key>Description</key>
+					<string>Xbox MCPX 1.0 boot ROM</string>
+					<key>MD5</key>
+					<string>d49c52a4102f6df7bcf8d0617ac475ed</string>
+					<key>Name</key>
+					<string>mcpx_1.0.bin</string>
+					<key>Size</key>
+					<integer>512</integer>
+				</dict>
+				<dict>
+					<key>Description</key>
+					<string>Xbox flash BIOS (Complex 4627)</string>
+					<key>MD5</key>
+					<string>39cee882148a87f93cb440b99dde3ceb</string>
+					<key>AlternateMD5</key>
+					<array>
+						<string>21445c6f28fca7285b0f167ea770d1e5</string>
+						<string>ec00e31e746de2473acfe7903c5a4cb7</string>
+					</array>
+					<key>Name</key>
+					<string>Complex_4627.bin</string>
+					<key>Size</key>
+					<integer>1048576</integer>
+				</dict>
+			</array>
+		</dict>
+	</dict>
+	<key>OEGameCorePlayerCount</key>
+	<string>4</string>
+	<key>OEProjectURL</key>
+	<string>https://github.com/WizzardSK/xemu-libretro</string>
+	<key>OESystemIdentifiers</key>
+	<array>
+		<string>openemu.system.xbox</string>
+	</array>
+</dict>
+</plist>

@@ -11,6 +11,23 @@ do {
 } catch CocoaError.executableArchitectureMismatch {
     precondition(FileManager.default.fileExists(atPath: intel.path))
 }
+// Both core and system registration must reject incompatible bundles before loading code.
+for (ext, isCore) in [("oecoreplugin", true), ("oesystemplugin", false)] {
+    let future = intel.deletingLastPathComponent().appendingPathComponent("Future." + ext)
+    try FileManager.default.copyItem(at: intel, to: future)
+    let plist = future.appendingPathComponent("Contents/Info.plist")
+    let info = NSMutableDictionary(contentsOf: plist)!
+    info["LSMinimumSystemVersion"] = "999.0"
+    info["CFBundleIdentifier"] = "org.openemu.Future." + ext
+    precondition(info.write(to: plist, atomically: true))
+    try Data(contentsOf: native.appendingPathComponent("Contents/MacOS/SNES9x"))
+        .write(to: future.appendingPathComponent("Contents/MacOS/SNES9x"))
+    do {
+        if isCore { _ = try OECorePlugin.plugin(bundleAtURL: future) }
+        else { _ = try OESystemPlugin.plugin(bundleAtURL: future) }
+        fatalError("Accepted a plug-in requiring a newer macOS")
+    } catch CocoaError.executableRuntimeMismatch {}
+}
 guard let plugin = try OECorePlugin.plugin(bundleAtURL: native),
       plugin.controller != nil, plugin.gameCoreClass != nil else {
     fatalError("Could not load the native core")
@@ -22,7 +39,7 @@ let cores = try FileManager.default.contentsOfDirectory(at: native.deletingLastP
                                                         includingPropertiesForKeys: nil)
     .filter { $0.pathExtension == OECorePlugin.pluginExtension }
     .sorted { $0.lastPathComponent < $1.lastPathComponent }
-precondition(cores.count == 13, "Expected the 13 bundled cores, found \(cores.count)")
+precondition(cores.count == 14, "Expected the 14 bundled cores, found \(cores.count)")
 var supported = Set<String>()
 for url in cores {
     guard let core = try OECorePlugin.plugin(bundleAtURL: url),
@@ -40,6 +57,6 @@ let systemsFolder = native.deletingLastPathComponent().deletingLastPathComponent
 let systems = try FileManager.default.contentsOfDirectory(at: systemsFolder, includingPropertiesForKeys: nil)
     .filter { $0.pathExtension == "oesystemplugin" }
 let identifiers = systems.compactMap { Bundle(url: $0)?.infoDictionary?["OESystemIdentifier"] as? String }
-precondition(systems.count == 18 && identifiers.count == systems.count && Set(identifiers) == supported,
+precondition(systems.count == 19 && identifiers.count == systems.count && Set(identifiers) == supported,
              "System plug-ins and core support differ")
 print("Verified one core per system across \(systems.count) systems")

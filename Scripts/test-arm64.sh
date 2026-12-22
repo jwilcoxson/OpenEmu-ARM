@@ -17,6 +17,22 @@ head -c 16 /dev/zero >> "$intel/Contents/MacOS/SNES9x"
 xcrun swiftc -I "$products/include" -I "${DERIVED_DATA_PATH:-$PWD/DerivedData}/SourcePackages/checkouts/swift-atomics/Sources/_AtomicsShims/include" -F "$products" -Xlinker -rpath -Xlinker "$app/Contents/Frameworks" \
     Scripts/test-arm64.swift -o "$temp/test"
 "$temp/test" "$intel" "$native"
+# A core left in Application Support must not replace the bundled one of the same name.
+host="$temp/Host.app/Contents"
+user_cores="$temp/home/Library/Application Support/OpenEmu/Cores"
+mkdir -p "$host/MacOS" "$host/PlugIns/Cores" "$user_cores"
+ditto "$app/Contents/PlugIns/Cores/PPSSPP.oecoreplugin" "$host/PlugIns/Cores/PPSSPP.oecoreplugin"
+for name in PPSSPP Extra; do
+    ditto "$native" "$user_cores/$name.oecoreplugin"
+    plutil -replace CFBundleIdentifier -string "org.openemu.$name" "$user_cores/$name.oecoreplugin/Contents/Info.plist"
+    plutil -replace CFBundleVersion -string 999 "$user_cores/$name.oecoreplugin/Contents/Info.plist"
+done
+xcrun swiftc -I "$products/include" -I "${DERIVED_DATA_PATH:-$PWD/DerivedData}/SourcePackages/checkouts/swift-atomics/Sources/_AtomicsShims/include" -F "$products" -Xlinker -rpath -Xlinker "$app/Contents/Frameworks" \
+    Scripts/test-bundled-cores.swift -o "$host/MacOS/Host"
+CFFIXED_USER_HOME="$temp/home" "$host/MacOS/Host"
+for info in "$app"/Contents/PlugIns/Cores/*/Contents/Info.plist; do
+    if plutil -extract SUFeedURL raw "$info" > /dev/null 2>&1; then echo "Update feed left in $info" >&2; exit 1; fi
+done
 xcrun clang -fobjc-arc -F "$products" -framework OpenEmuBase -framework Cocoa \
     -Wl,-rpath,"$app/Contents/Frameworks" PCSXReARMed/SmokeTest.m -o "$temp/smoke"
 "$temp/smoke" "$app/Contents/PlugIns/Cores/PCSXReARMed.oecoreplugin" "$temp"
@@ -62,12 +78,44 @@ SMOKE_EXPECT_PICTURE=1 run_core Mesen nes test.nes
 SMOKE_EXPECT_PICTURE=1 run_core melonDS nds test.nds
 run_core Mupen64PlusNext n64 test.z64
 run_core Dolphin gc test.dol
+# Real Xbox tests use the plug-in's firmware allowlist and a fresh HDD, EEPROM and cache.
+xemu="$app/Contents/PlugIns/Cores/Xemu.oecoreplugin"
+mkdir -p "$temp/xbox-bios" "$temp/Xemu"
+if [[ -n ${XBOX_BIOS_DIR:-} || -n ${XBOX_GAME:-} ]]; then
+    : "${XBOX_BIOS_DIR:?Set XBOX_BIOS_DIR}" "${XBOX_GAME:?Set XBOX_GAME}"
+    python3 -I - "$xemu/Contents/Info.plist" "$XBOX_BIOS_DIR" "$temp/xbox-bios" <<'PYTHON'
+import hashlib, plistlib, shutil, sys
+from pathlib import Path
+info, source, target = map(Path, sys.argv[1:])
+files = plistlib.loads(info.read_bytes())['OEGameCoreOptions']['openemu.system.xbox']['OERequiredFiles']
+for f in files:
+    for path in sorted(source.rglob('*.bin'), reverse=True):
+        if path.stat().st_size != f['Size']:
+            continue
+        if hashlib.md5(path.read_bytes()).hexdigest() in [f['MD5']] + f.get('AlternateMD5', []):
+            shutil.copyfile(path, target/f['Name'])
+            break
+    else:
+        sys.exit('Missing or unrecognized ' + f['Description'])
+PYTHON
+    xbox_game="$XBOX_GAME"
+    xbox_seconds=40
+else
+    echo "Xbox firmware and game not supplied. Testing initialization only."
+    head -c 512 /dev/zero > "$temp/xbox-bios/mcpx_1.0.bin"
+    head -c 1048576 /dev/zero > "$temp/xbox-bios/Complex_4627.bin"
+    xbox_game="$temp/content/test.xiso"
+    python3 -I -c 'import sys; d = bytearray(0x20000); d[0x10000:0x10014] = b"MICROSOFT*XBOX*MEDIA"; open(sys.argv[1], "wb").write(d)' "$xbox_game"
+    xbox_seconds=3
+fi
+SMOKE_EXPECT_PICTURE=1 "$temp/lrsmoke" "$xemu" openemu.system.xbox "$temp/Xemu" "$temp/xbox-bios" \
+    "$xbox_game" "$xbox_seconds" ${XBOX_SNAPSHOT:+"$XBOX_SNAPSHOT"}
 if command -v chdman >/dev/null; then
     cp "$temp/PSX.EXE" "$temp/content/"
     python3 -I Scripts/make-disc-tests.py "$temp/content" > /dev/null
     xcrun clang -fmodules -fobjc-arc -F "$products" -framework OpenEmuSystem -framework Cocoa \
         -Wl,-rpath,"$app/Contents/Frameworks" Scripts/TestDiscImport.m -o "$temp/disc-import"
-    "$temp/disc-import" "$app/Contents/PlugIns/Systems" "$temp/content"
+    "$temp/disc-import" "$app/Contents/PlugIns/Systems" "$temp/content" ${XBOX_GAME:+"$XBOX_GAME"}
     "$temp/smoke" "$app/Contents/PlugIns/Cores/PCSXReARMed.oecoreplugin" "$temp" "$temp/content/psx.chd"
     SMOKE_EXPECT_PICTURE=1 run_core PPSSPP psp psp.iso
     SMOKE_EXPECT_PICTURE=1 run_core PPSSPP psp psp.cso

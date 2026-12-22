@@ -1,0 +1,22 @@
+--- a/Source/OEPlugin.swift
++++ b/Source/OEPlugin.swift
+@@ -91,6 +91,19 @@
+             throw OEGameCorePluginError.invalid
+         }
+         
++        // Check both system and core bundles before loading their executable.
++        if let minimum = infoDictionary["LSMinimumSystemVersion"] as? String {
++            let parts = minimum.split(separator: ".").compactMap { Int($0) }
++            if let major = parts.first {
++                let required = OperatingSystemVersion(majorVersion: major,
++                    minorVersion: parts.count > 1 ? parts[1] : 0,
++                    patchVersion: parts.count > 2 ? parts[2] : 0)
++                guard ProcessInfo.processInfo.isOperatingSystemAtLeast(required) else {
++                    throw CocoaError(.executableRuntimeMismatch, userInfo: [NSURLErrorKey: bundleURL])
++                }
++            }
++        }
++
+         let name = name ?? (bundleURL.lastPathComponent as NSString).deletingPathExtension
+         
+         let existing = Self.pluginsForNames(createIfNeeded: false)?[name]

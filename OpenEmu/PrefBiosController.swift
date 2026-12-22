@@ -223,7 +223,7 @@ extension PrefBiosController: NSTableViewDelegate {
             let availabilityIndicator = fileCell?.viewWithTag(3) as? NSImageView
             
             let description = file["Description"] as? String ?? ""
-            let md5 = file["MD5"] as? String ?? ""
+            let md5 = BIOSFile.hashes(for: file).joined(separator: ", ")
             let name = file["Name"] as? String ?? ""
             let size = file["Size"] as AnyObject
             

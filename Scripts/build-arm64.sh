@@ -16,8 +16,11 @@ apply_patch_once() {
 }
 apply_patch_once OpenEmu-Shaders zipfoundation
 apply_patch_once OpenEmuKit core-architecture
+apply_patch_once OpenEmuKit plugin-minimum-os
 apply_patch_once OpenEmuKit load-error-reason
 apply_patch_once OpenEmuKit metal-core-pacing
+apply_patch_once OpenEmuKit gl-viewport
+apply_patch_once OpenEmuKit bundled-plugins-first
 
 # The app ships one core per system. Xcode cores: plug-in name, project, scheme.
 core_list=(
@@ -28,11 +31,12 @@ core_list=(
     "mGBA|mGBA/mGBA.xcodeproj|mGBA"
 )
 # Cores built from upstream sources by their own scripts.
-script_cores=(PPSSPP PCSXReARMed ARMSX2 Mesen Mupen64PlusNext Dolphin Flycast melonDS)
+script_cores=(PPSSPP PCSXReARMed ARMSX2 Mesen Mupen64PlusNext Dolphin Flycast melonDS Xemu)
 
 # The systems those cores run. Everything else the scheme builds is left out of the app.
 systems=("Atari 2600" "NES" "SuperNES" "GameBoy" "GameBoy Advance" "Genesis" "Sega CD" "SegaMasterSystem"
-         "GameGear" "SG-1000" "PSP" "PlayStation" "PlayStation 2" "N64" "GameCube" "Wii" "Dreamcast" "NDS")
+         "GameGear" "SG-1000" "PSP" "PlayStation" "PlayStation 2" "N64" "GameCube" "Wii" "Dreamcast" "NDS"
+         "Xbox")
 # Systems the standard scheme leaves out (they ship only with the Experimental schemes).
 extra_systems=("Dreamcast" "PlayStation 2")
 
@@ -57,8 +61,10 @@ done
 DERIVED_DATA_PATH="$derived" Scripts/build-pcsx.sh
 DERIVED_DATA_PATH="$derived" Scripts/build-armsx2.sh
 DERIVED_DATA_PATH="$derived" Scripts/build-libretro.sh
+DERIVED_DATA_PATH="$derived" Scripts/build-xemu.sh
 fi
 DERIVED_DATA_PATH="$derived" Scripts/build-wii.sh
+DERIVED_DATA_PATH="$derived" Scripts/build-xbox.sh
 
 # Replace whatever the scheme copied in with exactly the lineup above.
 plugins="$app/Contents/PlugIns"
@@ -70,6 +76,8 @@ done
 for entry in "${core_list[@]}" "${script_cores[@]}"; do
     core=${entry%%|*}
     ditto "$products/$core.oecoreplugin" "$plugins/Cores/$core.oecoreplugin"
+    # Bundled cores change only with the app. Upstream's feeds would download other builds of them.
+    plutil -remove SUFeedURL "$plugins/Cores/$core.oecoreplugin/Contents/Info.plist" 2> /dev/null || true
 done
 # Strip every non-arm64 slice, including prebuilt package binaries, so the app is pure arm64.
 while IFS= read -r -d '' binary; do

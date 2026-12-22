@@ -18,6 +18,12 @@ int main(int argc, char **argv)
         assert(!OEEnsureSystemDirectory(marker, root, NULL));
         assert([[NSString stringWithContentsOfFile:marker encoding:NSUTF8StringEncoding error:nil] isEqual:@"keep"]);
 
+        assert(OEEnsureSystemLink(marker, @"/unused", NO, NULL));
+        assert(!OEEnsureSystemLink(bios, marker, NO, NULL));
+        assert(OEEnsureSystemLink(link, @"/old-rom", NO, NULL));
+        assert(OEEnsureSystemLink(link, marker, NO, NULL));
+        assert([[fm destinationOfSymbolicLinkAtPath:link error:nil] isEqual:marker]);
+        assert([[NSString stringWithContentsOfFile:link encoding:NSUTF8StringEncoding error:nil] isEqual:@"keep"]);
         assert(OEEnsureSystemDirectory(link, @"/nonexistent/old-firmware", NULL));
         assert(OEEnsureSystemDirectory(link, bios, NULL));
         assert([[fm destinationOfSymbolicLinkAtPath:link error:nil] isEqual:bios]);

@@ -70,7 +70,7 @@ enum ArchiveHelper {
     static func decompressFileInArchive(at url: URL, atIndex index: Int = 0, withHash hash: String? = nil, didDecompress: UnsafeMutablePointer<ObjCBool>? = nil) -> URL? {
         
         didDecompress?.pointee = false
-        if ["chd", "cso"].contains(url.pathExtension.lowercased()) { return nil }
+        if ["xiso", "chd", "cso"].contains(url.pathExtension.lowercased()) { return nil }
         
         let entryIndex = Int32(index)
         

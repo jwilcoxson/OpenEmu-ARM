@@ -1,10 +1,11 @@
 // Read only the disc metadata and ISO boot record needed to route an import.
 // The emulator opens the original CHD itself.
 #pragma once
+#import "Xbox/OEXboxDisc.h"
 #import <Foundation/Foundation.h>
 
 typedef NS_ENUM(int, OECHDSystem) {
-    OECHDInvalid, OECHDUnknown, OECHDPSX, OECHDPS2, OECHDDreamcast
+    OECHDInvalid, OECHDUnknown, OECHDPSX, OECHDPS2, OECHDDreamcast, OECHDXbox
 };
 
 #if __has_include(<libchdr/chd.h>)
@@ -77,8 +78,22 @@ static NSString *OECHDSystemConfig(chd_file *disc, void *buffer, BOOL *psxExe)
     return nil;
 }
 
-static OECHDSystem OECHDIdentifyCD(chd_file *disc, void *buffer)
+static OECHDSystem OECHDIdentifyCD(chd_file *disc, void *buffer, uint32_t *titleID)
 {
+    // xemu accepts DVD hunks as well as cooked and raw Mode 1 CD frames.
+    uint32_t unit = chd_get_header(disc)->unitbytes;
+    for (unsigned i = 0; i < 2 && unit >= OECHDSectorStarts[i] + 2048; ++i) {
+        unsigned start = OECHDSectorStarts[i];
+        OEXboxDiscKind kind = OEXboxIdentify(titleID, ^BOOL(uint64_t lba, uint8_t *destination) {
+            if (lba > UINT32_MAX) return NO;
+            const uint8_t *data = OECHDSector(disc, buffer, (uint32_t)lba);
+            if (!data) return NO;
+            memcpy(destination, data + start, 2048);
+            return YES;
+        });
+        if (kind == OEXboxOriginal) return OECHDXbox;
+        if (kind == OEXboxUnsupported) return OECHDInvalid; // Avoid the PS2 DVD fallback.
+    }
     const uint8_t *sector = OECHDSector(disc, buffer, 0);
     if (!sector) return OECHDInvalid;
     for (unsigned i = 0; i < 3; ++i)
@@ -125,7 +140,7 @@ static NSString *OECHDSerial(NSURL *url)
     return serial;
 }
 
-static OECHDSystem OECHDIdentify(NSURL *url)
+static OECHDSystem OECHDIdentify(NSURL *url, uint32_t *titleID)
 {
     chd_file *disc = NULL;
     if (chd_open(url.fileSystemRepresentation, CHD_OPEN_READ, NULL, &disc) != CHDERR_NONE)
@@ -134,12 +149,12 @@ static OECHDSystem OECHDIdentify(NSURL *url)
     OECHDSystem result = OECHDInvalid;
     if (OECHDHasTag(disc, GDROM_TRACK_METADATA_TAG) || OECHDHasTag(disc, GDROM_OLD_METADATA_TAG))
         result = OECHDDreamcast;
-    else if (OECHDHasTag(disc, DVD_METADATA_TAG))
-        result = OECHDPS2;
     else if (h->unitbytes >= 2048 && h->hunkbytes && h->hunkbytes <= 16 * 1024 * 1024 &&
              h->hunkbytes % h->unitbytes == 0 && !OECHDHasTag(disc, HARD_DISK_METADATA_TAG)) {
         void *buffer = malloc(h->hunkbytes);
-        if (buffer) result = OECHDIdentifyCD(disc, buffer);
+        if (buffer) result = OECHDIdentifyCD(disc, buffer, titleID);
+        // A DVD that is neither an Xbox disc nor a recognised CD layout is a PlayStation 2 DVD.
+        if (result == OECHDUnknown && OECHDHasTag(disc, DVD_METADATA_TAG)) result = OECHDPS2;
         free(buffer);
     }
     chd_close(disc);
@@ -147,13 +162,13 @@ static OECHDSystem OECHDIdentify(NSURL *url)
 }
 #else
 // Xcode-only builds without the optional static disc reader can still ask the user.
-static OECHDSystem OECHDIdentify(NSURL *url) { return OECHDUnknown; }
+static OECHDSystem OECHDIdentify(NSURL *url, uint32_t *titleID) { return OECHDUnknown; }
 static NSString *OECHDSerial(NSURL *url) { return nil; }
 #endif
 
 static OEFileSupport OECHDSupport(NSURL *url, OECHDSystem system)
 {
-    OECHDSystem detected = OECHDIdentify(url);
+    OECHDSystem detected = OECHDIdentify(url, NULL);
     if (detected == OECHDUnknown) return OEFileSupportUncertain;
     return detected == system ? OEFileSupportYes : OEFileSupportNo;
 }

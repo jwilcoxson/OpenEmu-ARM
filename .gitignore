@@ -25,3 +25,5 @@ CodeSign.xcconfig
 /OpenEmu.xcworkspace/xcshareddata/swiftpm/Package.resolved
 dist/
 bios/
+/XEMU FILES/
+/*.xiso.iso
