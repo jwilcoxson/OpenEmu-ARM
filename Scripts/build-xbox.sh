@@ -18,14 +18,14 @@ plutil -replace CFBundleName -string Xbox "$contents/Info.plist"
 plutil -replace CFBundleIdentifier -string org.openemu.Xbox "$contents/Info.plist"
 plutil -replace CFBundlePackageType -string BNDL "$contents/Info.plist"
 plutil -replace CFBundleDevelopmentRegion -string en "$contents/Info.plist"
-plutil -insert LSMinimumSystemVersion -string 12.0 "$contents/Info.plist"
+plutil -insert LSMinimumSystemVersion -string 14.0 "$contents/Info.plist"
 plutil -lint "$contents/Info.plist" > /dev/null
 cp "$src/Controller-Mappings.plist" "$src/Controller-Preferences.plist" "$src/Keyboard-Mappings.plist" \
     "$contents/Resources/"
 xcrun actool "$src/Images.xcassets" --compile "$contents/Resources" --platform macosx \
-    --minimum-deployment-target 12.0 --output-format human-readable-text \
+    --minimum-deployment-target 14.0 --output-format human-readable-text \
     --output-partial-info-plist "$derived/Xbox-assets.plist" > /dev/null
-xcrun clang -arch arm64 -mmacosx-version-min=12.0 -fobjc-arc -fmodules -bundle \
+xcrun clang -arch arm64 -mmacosx-version-min=14.0 -fobjc-arc -fmodules -bundle \
     -F "$products" -framework OpenEmuSystem -framework Cocoa -I "$src" \
     -I "$derived/pcsx_rearmed/deps/libchdr/include" \
     "$src/OEXboxSystemController.m" "$src/OEXboxSystemResponder.m" \

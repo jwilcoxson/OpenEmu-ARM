@@ -23,6 +23,7 @@
 // SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 import Cocoa
+import OpenEmuKit
 
 @objc extension OELibraryDatabase {
     static var locationDidChangeNotification: NSString {
@@ -175,6 +176,18 @@ final class OELibraryDatabase: NSObject {
         romImporter.loadQueue()
         
         DispatchQueue.main.asyncAfter(deadline: DispatchTime.now() + .seconds(2)) {
+            // Older Xbox imports have no title ID. Only queue games without existing artwork.
+            if UserDefaults.standard.bool(forKey: OEAutomaticallyGetInfoKey),
+               OESystemPlugin.systemPlugin(forIdentifier: "openemu.system.xbox") != nil {
+                let request = OEDBGame.fetchRequest()
+                request.predicate = NSPredicate(format: "system.systemIdentifier == %@ AND boxImage == nil AND status == %d AND ANY roms.serial == nil",
+                                                "openemu.system.xbox", OEDBGame.Status.ok.rawValue)
+                let context = defaultDB.mainThreadContext
+                if let games = try? context.fetch(request) as? [OEDBGame], !games.isEmpty {
+                    games.forEach { $0.status = .processing }
+                    try? context.save()
+                }
+            }
             defaultDB.startOpenVGDBSync()
             romImporter.start()
         }
@@ -702,7 +715,7 @@ final class OELibraryDatabase: NSObject {
                     }
                     if rom.serial == nil,
                        let serial = serial {
-                        rom.md5 = serial
+                        rom.serial = serial
                     }
                     if rom.header == nil,
                        let header = header {

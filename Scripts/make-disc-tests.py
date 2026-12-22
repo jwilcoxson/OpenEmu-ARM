@@ -99,7 +99,28 @@ bootstrap = (root/'test.elf').read_bytes()[0x100:-40]
 dc[0x300:0x300+len(bootstrap)] = bootstrap
 dc[0x60:0x70] = b'1ST_READ.BIN    '
 compress('dc', dc)
-# An Xbox XISO: just the XDVDFS volume descriptor at sector 32, as a plain image and as a DVD CHD.
+# XDVDFS root with the executable in a child entry. The two consoles share the descriptor.
 xbox = bytearray(64 * sector)
 xbox[32 * sector:32 * sector + 20] = b'MICROSOFT*XBOX*MEDIA'
+struct.pack_into('<II', xbox, 32 * sector + 20, 33, sector)
+struct.pack_into('<HHIIBB4s', xbox, 33 * sector, 0, 5, 35, 4, 0, 4, b'data')
+struct.pack_into('<HHIIBB11s', xbox, 33 * sector + 20, 0, 0, 34, sector, 0, 11, b'DEFAULT.XBE')
+xbox[34 * sector:34 * sector + 4] = b'XBEH'
+# Put the certificate in a second sector, as a virtual address relative to the XBE base.
+struct.pack_into('<I', xbox, 33 * sector + 28, 2 * sector)
+struct.pack_into('<I', xbox, 34 * sector + 0x104, 0x10000)
+struct.pack_into('<I', xbox, 34 * sector + 0x118, 0x10800)
+struct.pack_into('<I', xbox, 35 * sector + 8, 0x4D530004)
 compress('xbox', xbox, True)
+compress('xbox-cd', xbox)
+(root/'xbox.xiso').write_bytes(xbox)
+with (root/'full.iso').open('wb') as disc:
+    disc.seek(0x18300000)
+    disc.write(xbox)
+xbox[34 * sector:34 * sector + 4] = b'XEX2'
+(root/'bad-xbe.iso').write_bytes(xbox)
+xbox[33 * sector + 34:33 * sector + 45] = b'default.xex'
+compress('xbox360', xbox, True)
+# A cyclic link must terminate even when no executable matches.
+struct.pack_into('<H', xbox, 33 * sector + 20, 5)
+(root/'cycle.xiso').write_bytes(xbox)

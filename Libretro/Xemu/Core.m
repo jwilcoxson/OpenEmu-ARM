@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Xbox: xemu (xemu-libretro), x86 emulated with QEMU's TCG, NV2A over OpenGL.
 #import "LibretroCore.h"
+#import "SystemDirectory.h"
 #import "OEXboxSystemResponderClient.h"
 
 OE_EXPORTED_CLASS
@@ -36,9 +37,7 @@ static NSString *const OEXemuBIOSFiles[][2] = {
     for (size_t i = 0; i < sizeof(OEXemuBIOSFiles) / sizeof(*OEXemuBIOSFiles); ++i) {
         NSString *link = [xemu stringByAppendingPathComponent:OEXemuBIOSFiles[i][0]];
         NSString *target = [self.biosDirectoryPath stringByAppendingPathComponent:OEXemuBIOSFiles[i][1]];
-        if ([[fm destinationOfSymbolicLinkAtPath:link error:nil] isEqualToString:target]) continue;
-        [fm removeItemAtPath:link error:nil];
-        if (![fm createSymbolicLinkAtPath:link withDestinationPath:target error:error]) return nil;
+        if (!OEEnsureSystemLink(link, target, NO, error)) return nil;
     }
     return system;
 }

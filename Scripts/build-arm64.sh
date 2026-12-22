@@ -16,8 +16,10 @@ apply_patch_once() {
 }
 apply_patch_once OpenEmu-Shaders zipfoundation
 apply_patch_once OpenEmuKit core-architecture
+apply_patch_once OpenEmuKit plugin-minimum-os
 apply_patch_once OpenEmuKit load-error-reason
 apply_patch_once OpenEmuKit metal-core-pacing
+apply_patch_once OpenEmuKit gl-viewport
 
 # The app ships one core per system. Xcode cores: plug-in name, project, scheme.
 core_list=(

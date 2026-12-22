@@ -43,8 +43,15 @@
 					<string>Xbox flash BIOS (Complex 4627)</string>
 					<key>MD5</key>
 					<string>39cee882148a87f93cb440b99dde3ceb</string>
+					<key>AlternateMD5</key>
+					<array>
+						<string>21445c6f28fca7285b0f167ea770d1e5</string>
+						<string>ec00e31e746de2473acfe7903c5a4cb7</string>
+					</array>
 					<key>Name</key>
 					<string>Complex_4627.bin</string>
+					<key>Size</key>
+					<integer>1048576</integer>
 				</dict>
 			</array>
 		</dict>

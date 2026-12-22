@@ -82,11 +82,15 @@ DerivedData, builds the core, and bundles those libraries in the plug-in.
 QEMU's TCG translates the Xbox's x86 code with its arm64 backend, under
 `allow-jit`, and the NV2A GPU is drawn with OpenGL into OpenEmu's context
 (macOS has no Vulkan with the geometry shaders xemu's Vulkan renderer needs).
-The core and its libraries need macOS 14. `Scripts/build-xbox.sh` builds the
+The audio DSP runs in its interpreter because
+its JIT is incompatible with the hardened macOS runtime. Both Xbox plug-ins
+require macOS 14 and are skipped on older versions. `Scripts/build-xbox.sh` builds the
 Xbox system plug-in; `draw-controller.swift` beside it draws its controller
 artwork. Xbox games import as XISO (`.iso`, `.xiso`, as made by extract-xiso),
-full disc images or CHD. xemu needs the MCPX boot ROM `mcpx_1.0.bin` and the
-flash BIOS `Complex_4627.bin` in OpenEmu's BIOS folder; it writes a ready-made
+full disc images or CHD. The root directory must contain a default.xbe with
+an XBE header. Xbox 360 discs are unsupported. xemu needs the MCPX boot ROM `mcpx_1.0.bin` and the
+flash BIOS `Complex_4627.bin` in OpenEmu's BIOS folder. Importing a supported
+Complex 4627 v1.03 image also installs it under that name. On startup, xemu writes a ready-made
 hard disk image (with game saves) and its EEPROM to the core's own
 Application Support folder the first time it runs.
 
@@ -116,6 +120,13 @@ programs must also show a picture. With `chdman`, the Dreamcast CHD must
 draw too. Set `PS2_BIOS_DIR` to test both PS2 CD and DVD CHDs. Set `PS2_BIOS_DIR` and `PS2_GAME` to
 boot a PS2 game and check its picture and save states. Downloaded or imported cores must contain arm64 code.
 Intel-only cores in Application Support are skipped and left on disk.
+
+For an Xbox boot test, set `XBOX_BIOS_DIR` to a directory containing the boot
+ROM and flash BIOS (subdirectories are searched) and `XBOX_GAME` to a game
+image. The test validates both hashes, uses a fresh temporary HDD and EEPROM,
+runs 40 seconds of frames and checks for video and a save-state round trip.
+Set `XBOX_SNAPSHOT` to a PNG output path to inspect the final frame. A lit
+frame alone cannot distinguish a firmware screen from a running game.
 
 The script applies tracked patches from `Scripts/` inside the pinned
 submodules. They replace the retired ZIPFoundation development branch,

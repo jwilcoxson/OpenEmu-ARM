@@ -1,0 +1,20 @@
+diff --git a/ui/libretro.c b/ui/libretro.c
+index 83da52a..3a44bde 100644
+--- a/ui/libretro.c
++++ b/ui/libretro.c
+@@ -586,12 +586,9 @@ static int  opt_avpack = CONFIG_SYS_AVPACK_HDTV;
+ /* OpenGL's shader cache, always on, as Vulkan's is (NNshi): turning it off
+  * only made the next start compile everything again */
+ static const bool opt_cache_shaders = true;
+-/* audio.use_dsp on (NNshi), audio.use_dsp_jit always on (no longer an
+- * option, NNshi); use_dsp switches while a game runs (gp_ep.c follows
+- * g_config each frame). audio.hrtf and
+- * audio.vp.num_workers as standalone's defaults, HRTF taken as the audio
+- * runs, the threads when the voice processor starts */
+-static const bool opt_dsp_jit = true;
++/* The DSP56300 JIT emits unsigned executable pages incompatible with the
++ * hardened macOS helper. Use the DSP interpreter, retaining the CPU TCG JIT. */
++static const bool opt_dsp_jit = false;
+ static bool opt_hrtf = true;
+ static int  opt_vp_workers = 0;
+ static int  opt_network_backend = 0; /* 0=disabled, 1=nat, 2=udp */

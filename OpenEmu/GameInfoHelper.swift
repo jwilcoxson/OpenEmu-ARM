@@ -37,6 +37,19 @@ final class GameInfoHelper {
         
         DispatchQueue(label: "org.openemu.OpenEmu.GameInfoHelper").sync {
             
+            // OpenVGDB has no Xbox entries. XDB keys covers by publisher and title number.
+            if gameInfo["systemIdentifier"] as? String == "openemu.system.xbox" {
+                var serial = gameInfo["serial"] as? String
+                if serial == nil, let url = gameInfo["URL"] as? URL, let file = try? OEFile(url: url) {
+                    serial = OEDBSystem.serial(for: file, forSystem: "openemu.system.xbox")
+                }
+                guard let serial = serial,
+                      serial.range(of: #"^[A-Z]{2}-[0-9]{3,5}\z"#, options: .regularExpression) != nil else { return [:] }
+                let path = serial.replacingOccurrences(of: "-", with: "/")
+                return ["serial": serial,
+                        "boxImageURL": "https://raw.githubusercontent.com/xemu-project/xdb/master/titles/\(path)/cover_front.jpg"]
+            }
+
             guard let database = database else {
                 return [:]
             }

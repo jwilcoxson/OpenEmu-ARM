@@ -5,30 +5,43 @@
 #import "OEXboxSystemController.h"
 #import "../OECHD.h"
 
-static const uint64_t OEXboxPartitions[] = {0, 0x18300000 /* XGD1 */, 0xFD90000 /* XGD2 */, 0x2080000 /* XGD3 */};
-static const char OEXboxMagic[] = "MICROSOFT*XBOX*MEDIA";
-
 @implementation OEXboxSystemController
 
-- (OEFileSupport)canHandleFile:(__kindof OEFile *)file
+static OEFileSupport XboxSupport(OEFile *file, uint32_t *titleID)
 {
     NSString *extension = file.fileExtension.lowercaseString;
-    if ([extension isEqualToString:@"chd"]) return OECHDSupport(file.fileURL, OECHDXbox);
+    if ([extension isEqualToString:@"chd"]) {
+        OECHDSystem system = OECHDIdentify(file.fileURL, titleID);
+        if (system == OECHDUnknown) return OEFileSupportUncertain;
+        return system == OECHDXbox ? OEFileSupportYes : OEFileSupportNo;
+    }
     if (![extension isEqualToString:@"iso"] && ![extension isEqualToString:@"xiso"]) return OEFileSupportNo;
 
     NSFileHandle *handle = [NSFileHandle fileHandleForReadingFromURL:file.fileURL error:nil];
     if (!handle) return OEFileSupportNo;
-    OEFileSupport support = OEFileSupportNo;
-    for (size_t i = 0; i < sizeof(OEXboxPartitions) / sizeof(*OEXboxPartitions); ++i) {
-        if (![handle seekToOffset:OEXboxPartitions[i] + 32 * 2048 error:nil]) continue;
-        NSData *data = [handle readDataUpToLength:sizeof(OEXboxMagic) - 1 error:nil];
-        if (data.length == sizeof(OEXboxMagic) - 1 && !memcmp(data.bytes, OEXboxMagic, data.length)) {
-            support = OEFileSupportYes;
-            break;
-        }
-    }
+    OEXboxDiscKind kind = OEXboxIdentify(titleID, ^BOOL(uint64_t sector, uint8_t *destination) {
+        if (![handle seekToOffset:sector * 2048 error:nil]) return NO;
+        NSData *data = [handle readDataUpToLength:2048 error:nil];
+        if (data.length != 2048) return NO;
+        memcpy(destination, data.bytes, 2048);
+        return YES;
+    });
     [handle closeFile];
-    return support;
+    return kind == OEXboxOriginal ? OEFileSupportYes : OEFileSupportNo;
+}
+
+- (OEFileSupport)canHandleFile:(__kindof OEFile *)file
+{
+    return XboxSupport(file, NULL);
+}
+
+- (NSString *)serialLookupForFile:(__kindof OEFile *)file
+{
+    uint32_t titleID = 0;
+    if (XboxSupport(file, &titleID) != OEFileSupportYes || !titleID) return nil;
+    unsigned a = titleID >> 24, b = (titleID >> 16) & 255;
+    if (a < 'A' || a > 'Z' || b < 'A' || b > 'Z') return nil;
+    return [NSString stringWithFormat:@"%c%c-%03u", a, b, titleID & 0xffff];
 }
 
 @end
