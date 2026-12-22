@@ -168,7 +168,11 @@ enum BIOSFile {
                     return false
                 }
                 
-                NotificationCenter.default.post(Notification(name: .didImportBIOSFile, userInfo: validFile))
+                // The file is a BIOS either way, so it is not imported as a game, but only report it as
+                // imported (which marks it found in Preferences) if a copy is actually in the BIOS folder.
+                if fileManager.fileExists(atPath: destinationURL.path) {
+                    NotificationCenter.default.post(Notification(name: .didImportBIOSFile, userInfo: validFile))
+                }
                 return true
             }
         }
@@ -180,11 +184,21 @@ enum BIOSFile {
     /// their contents instead and copied under their own name; the PS2 core boots the first valid one.
     private static func importPS2BIOS(at url: URL, md5: String) -> Bool {
         guard isPS2BIOS(at: url) else { return false }
-        let destinationURL = biosFolderURL.appendingPathComponent(url.lastPathComponent, isDirectory: false)
+        let fileManager = FileManager.default
+        var destinationURL = biosFolderURL.appendingPathComponent(url.lastPathComponent, isDirectory: false)
+        // A different dump with the same file name is already there (e.g. two regions both named
+        // "bios.bin"): keep both rather than silently dropping this one.
+        if fileManager.fileExists(atPath: destinationURL.path),
+           (try? fileManager.hashFile(at: destinationURL))?.caseInsensitiveCompare(md5) != .orderedSame {
+            let stem = destinationURL.deletingPathExtension().lastPathComponent
+            let renamed = "\(stem) (\(md5.prefix(8)))"
+            destinationURL = biosFolderURL.appendingPathComponent(renamed, isDirectory: false)
+                .appendingPathExtension(url.pathExtension)
+        }
         do {
-            try FileManager.default.createDirectory(at: biosFolderURL, withIntermediateDirectories: true)
-            if !FileManager.default.fileExists(atPath: destinationURL.path) {
-                try FileManager.default.copyItem(at: url, to: destinationURL)
+            try fileManager.createDirectory(at: biosFolderURL, withIntermediateDirectories: true)
+            if !fileManager.fileExists(atPath: destinationURL.path) {
+                try fileManager.copyItem(at: url, to: destinationURL)
             }
         } catch {
             DLog("Could not copy PS2 BIOS \(url) to \(destinationURL)")
@@ -192,7 +206,7 @@ enum BIOSFile {
             return false
         }
         NotificationCenter.default.post(Notification(name: .didImportBIOSFile, userInfo: [
-            "Name": url.lastPathComponent,
+            "Name": destinationURL.lastPathComponent,
             "MD5": md5,
             "Description": NSLocalizedString("PlayStation 2 BIOS", comment: "Imported BIOS file description"),
         ]))
