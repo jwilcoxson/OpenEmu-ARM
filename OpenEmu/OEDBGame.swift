@@ -293,7 +293,9 @@ final class OEDBGame: OEDBItem {
     
     @objc(setBoxImageByImage:)
     func setBoxImage(image: NSImage) {
-        let dictionary = OEDBImage.prepareImage(with: image)
+        guard let dictionary = OEDBImage.prepareImage(with: image)
+        else { return }
+        
         let context = managedObjectContext
         context?.performAndWait {
             if let currentImage = boxImage {
