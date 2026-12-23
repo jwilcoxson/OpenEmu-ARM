@@ -815,6 +815,9 @@ extension AppDelegate: NSMenuDelegate {
         
         // Set up HID support.
         setUpHIDSupport()
+#if PHASE0_TEST
+        Task { await WindowBaseline.run(self) }
+#endif
         
         // Replace quicksave/quickload items with menus if required.
         updateControlsMenu()
