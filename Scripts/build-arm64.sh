@@ -29,7 +29,7 @@ apply_patches() {
 }
 apply_patches OpenEmu-Shaders zipfoundation
 apply_patches OpenEmuKit core-architecture plugin-minimum-os load-error-reason metal-core-pacing gl-viewport \
-    bundled-plugins-first keyboard-events game-controller
+    bundled-plugins-first keyboard-events phase0-signposts game-controller
 apply_patches OpenEmu-SDK keyboard-events-sdk game-controller-sdk
 
 # The app ships one core per system. Xcode cores: plug-in name, project, scheme.

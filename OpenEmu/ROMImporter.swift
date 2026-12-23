@@ -245,11 +245,16 @@ final class ROMImporter: NSObject {
             }
             
             if let block = operation.completionHandler {
-                // save so changes propagate to other stores
-                try? importer.context?.save()
+                // The context and its objects may only be used on its own queue.
+                var romObjectID: NSManagedObjectID?
+                importer.context?.performAndWait {
+                    // save so changes propagate to other stores
+                    try? importer.context?.save()
+                    romObjectID = operation.romObjectID
+                }
                 
-                DispatchQueue.main.asyncAfter(deadline: DispatchTime(uptimeNanoseconds: 1)) {
-                    block(operation.romObjectID)
+                DispatchQueue.main.async {
+                    block(romObjectID)
                 }
             }
             

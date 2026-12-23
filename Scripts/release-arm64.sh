@@ -32,6 +32,9 @@ if [[ ${SKIP_BUILD:-0} != 1 ]]; then
 fi
 [[ -d $built ]] || fail "No app at $built: run without SKIP_BUILD."
 
+if LC_ALL=C grep -aFq 'PASS existing game' "$built/Contents/MacOS/OpenEmu"; then
+    fail "Rebuild without Phase 0 instrumentation before release."
+fi
 version=$(/usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" "$built/Contents/Info.plist")
 build=$(/usr/libexec/PlistBuddy -c "Print CFBundleVersion" "$built/Contents/Info.plist")
 name=OpenEmu-ARM-$version
