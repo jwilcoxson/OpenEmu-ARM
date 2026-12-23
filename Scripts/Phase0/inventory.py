@@ -16,7 +16,7 @@ plugins = app / 'PlugIns'
 cores = {}
 for bundle in sorted((plugins / 'Cores').glob('*.oecoreplugin')):
     info = plistlib.loads((bundle / 'Contents/Info.plist').read_bytes())
-    cores[bundle.stem] = info['CFBundleShortVersionString']
+    cores[bundle.stem] = info.get('CFBundleShortVersionString') or info.get('CFBundleVersion', 'unknown')
 displays = []
 for gpu in json.loads(output('system_profiler', 'SPDisplaysDataType', '-json'))['SPDisplaysDataType']:
     for display in gpu.get('spdisplays_ndrvs', []):

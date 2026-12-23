@@ -1,0 +1,43 @@
+--- a/Source/OpenEmuHelperApp.swift
++++ b/Source/OpenEmuHelperApp.swift
+@@ -29,6 +29,10 @@
+ import OpenEmuKitPrivate
+ import OpenEmuShaders
+ import os.log
++#if PHASE0_TEST
++import os.signpost
++let baselineLog = OSLog(subsystem: "org.openemu.baseline", category: .pointsOfInterest)
++#endif
+ 
+ extension OSLog {
+     static let display  = OSLog(subsystem: "org.openemu.OpenEmuKit", category: "display")
+@@ -796,6 +800,15 @@
+                 }
+             }
+ #endif
++#if PHASE0_TEST
++            drawable.addPresentedHandler { frame in
++                os_signpost(.event, log: baselineLog, name: "FramePresented", "time=%{public}f", frame.presentedTime)
++            }
++            finalCB.addCompletedHandler { buffer in
++                os_signpost(.event, log: baselineLog, name: "FinalGPU", "seconds=%{public}f",
++                            buffer.gpuEndTime - buffer.gpuStartTime)
++            }
++#endif
+             finalCB.commit()
+         }
+     }
+--- a/Source/GameAudio2.swift
++++ b/Source/GameAudio2.swift
+@@ -157,6 +157,11 @@
+             let bytesRequested = UInt(frameCount * bytesPerFrame)
+             let bytesCopied    = read(inputData.pointee.mBuffers.mData, bytesRequested)
+             
++#if PHASE0_TEST
++            if bytesCopied < bytesRequested {
++                os_signpost(.event, log: baselineLog, name: "AudioShortRead")
++            }
++#endif
+             inputData.pointee.mBuffers.mDataByteSize    = UInt32(bytesCopied)
+             inputData.pointee.mBuffers.mNumberChannels  = channelCount
+             

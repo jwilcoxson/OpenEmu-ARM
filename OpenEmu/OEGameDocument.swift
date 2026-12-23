@@ -703,7 +703,13 @@ final class OEGameDocument: NSDocument {
            managerClass == OEThreadGameCoreManager.self {
             return OEThreadGameCoreManager(startupInfo: info, gameCoreOwner: self)
         } else {
-            return OEXPCGameCoreManager(startupInfo: info, gameCoreOwner: self, serviceName: "org.openemu.broker", helperExecutableName: "OpenEmuHelperApp")
+#if PHASE0_TEST
+            // Services are registered for the whole user, not for one copy of the app. See Scripts/Phase0/window.py.
+            let serviceName = "org.openemu.broker.baseline"
+#else
+            let serviceName = "org.openemu.broker"
+#endif
+            return OEXPCGameCoreManager(startupInfo: info, gameCoreOwner: self, serviceName: serviceName, helperExecutableName: "OpenEmuHelperApp")
         }
     }
     
