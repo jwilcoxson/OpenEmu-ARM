@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 #import "LibretroCore.h"
+#import "Rumble.h"
 #import <OpenEmuBase/OERingBuffer.h>
 #import <OpenGL/gl3.h>
 #include <dlfcn.h>
@@ -93,6 +94,8 @@ static bool environment(unsigned cmd, void *data)
         case RETRO_ENVIRONMENT_GET_LOG_INTERFACE:
             ((struct retro_log_callback *)data)->log = logMessage;
             return true;
+        case RETRO_ENVIRONMENT_GET_RUMBLE_INTERFACE:
+            return OEGetRumbleInterface(active, data);
         case RETRO_ENVIRONMENT_GET_CAN_DUPE:
             *(bool *)data = true;
             return true;
@@ -361,7 +364,11 @@ static int16_t input(unsigned port, unsigned device, unsigned index, unsigned id
     retro_run();
 }
 
-- (void)resetEmulation { retro_reset(); }
+- (void)resetEmulation
+{
+    retro_reset();
+    OEStopRumble();
+}
 
 - (void)stopEmulation
 {
@@ -370,6 +377,7 @@ static int16_t input(unsigned port, unsigned device, unsigned index, unsigned id
             NSLog(@"%@: %lu OpenGL frames, %lu software frames, %lu repeats; last %dx%d", self.class,
                   _hwFrames, _swFrames, _dupFrames, _size.width, _size.height);
         [self writeSaveRAM];
+        OEStopRumble();
         if (_contextReady && _hw.context_destroy) _hw.context_destroy();
         retro_unload_game();
         retro_deinit();
@@ -432,7 +440,10 @@ static int16_t input(unsigned port, unsigned device, unsigned index, unsigned id
 
 - (BOOL)deserializeState:(NSData *)state withError:(NSError **)error
 {
-    if (state.length && retro_unserialize(state.bytes, state.length)) return YES;
+    if (state.length && retro_unserialize(state.bytes, state.length)) {
+        OEStopRumble();
+        return YES;
+    }
     if (error) *error = coreError(OEGameCoreCouldNotLoadStateError, nil);
     return NO;
 }

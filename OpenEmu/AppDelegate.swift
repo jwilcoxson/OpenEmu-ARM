@@ -445,12 +445,14 @@ class AppDelegate: NSObject {
     }
     
     fileprivate func setUpHIDSupport() {
+        ControllerInput.current.start()
+        
         // Set up OEBindingsController.
         _ = OEBindingsController.self
         
-        // Only this process receives key events, so pass them on to the games.
+        // Only this process receives these events, so pass them on to the games.
         unhandledEventsMonitor = OEDeviceManager.shared.addUnhandledEventMonitorHandler { [weak self] _, event in
-            guard event.type == .keyboard else { return }
+            guard event.isDeliveredByApp else { return }
             self?.documentController.documents.forEach {
                 ($0 as? OEGameDocument)?.didReceiveKeyboardEvent(event)
             }

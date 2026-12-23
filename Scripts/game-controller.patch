@@ -1,0 +1,102 @@
+diff --git a/Source/OEGameCoreHelper.swift b/Source/OEGameCoreHelper.swift
+index f68fc96..cd62cd4 100644
+--- a/Source/OEGameCoreHelper.swift
++++ b/Source/OEGameCoreHelper.swift
+@@ -79,6 +79,8 @@ import AudioToolbox
+     func insertFile(at url: URL, completionHandler block: @escaping (Bool, Error?) -> Void)
+     
+     func handleMouseEvent(_ event: OEEvent)
++    /// Passes on an event that only the app receives: from the keyboard, or from a controller that is
++    /// read through Game Controller. See `OEHIDEvent.isDeliveredByApp`.
+     func handleKeyboardEvent(_ event: OEHIDEvent)
+     func setHandleEvents(_ handleEvents: Bool)
+     func setHandleKeyboardEvents(_ handleKeyboardEvents: Bool)
+diff --git a/Source/OEGameCoreOwner.swift b/Source/OEGameCoreOwner.swift
+index d697942..36a99fa 100644
+--- a/Source/OEGameCoreOwner.swift
++++ b/Source/OEGameCoreOwner.swift
+@@ -64,6 +64,14 @@ public typealias OEContextID = UInt32
+     func setDisplayModes(_ displayModes: [[String: Any]])
+     func setRemoteContextID(_ contextID: OEContextID)
+     
++    /// The game changed how strong a player's controller vibrates.
++    ///
++    /// - Parameters:
++    ///   - strong: The intensity of the low-frequency motor, from 0 to 1.
++    ///   - weak: The intensity of the high-frequency motor, from 0 to 1.
++    ///   - player: The player, counting from 1.
++    func setRumble(strong: Float, weak: Float, forPlayer player: UInt)
++    
+     /// Invoked when the game core execution has terminated.
+     ///
+     /// This may occur either because it was asked to stop, or because it
+diff --git a/Source/OpenEmuHelperApp.swift b/Source/OpenEmuHelperApp.swift
+index 49c606e..ad271b6 100644
+--- a/Source/OpenEmuHelperApp.swift
++++ b/Source/OpenEmuHelperApp.swift
+@@ -90,6 +90,8 @@ extension OSLog {
+     
+     var loadedRom = false
+     
++    private let rumbleRelay = RumbleRelay()
++    
+     // frame rate debugging
+     var previous    = CFTimeInterval()
+     var frameRate   = CFTimeInterval()
+@@ -298,7 +300,7 @@ extension OSLog {
+                 let self = self,
+                 self._handleEvents,
+                 // The host app sends these; see handleKeyboardEvent(_:).
+-                event.type != .keyboard
++                !event.isDeliveredByApp
+             else { return }
+             
+             self._systemResponder.handle(event)
+@@ -528,7 +530,8 @@ extension OSLog {
+     
+     public func handleKeyboardEvent(_ event: OEHIDEvent) {
+         // Releases always count, so that no key stays pressed when the game loses the keyboard.
+-        guard event.hasOffState || (_handleEvents && _handleKeyboardEvents) else { return }
++        let isHandled = _handleEvents && (_handleKeyboardEvents || event.type != .keyboard)
++        guard event.hasOffState || isHandled else { return }
+         DispatchQueue.main.async {
+             self._systemResponder?.handle(event)
+         }
+@@ -696,7 +699,37 @@ extension OSLog {
+     }
+ }
+ 
++/// Passes rumble on to the app at most 60 times a second, whatever the core does. Only the newest
++/// intensities of each player count, so a motor that was turned off can't stay on.
++private final class RumbleRelay: @unchecked Sendable {
++    private let lock = NSLock()
++    private var pending: [UInt: (strong: Float, weak: Float)] = [:]
++    
++    func set(strong: Float, weak: Float, forPlayer player: UInt, owner: OEGameCoreOwner) {
++        lock.lock()
++        defer { lock.unlock() }
++        let isScheduled = !pending.isEmpty
++        pending[player] = (strong, weak)
++        guard !isScheduled else { return }
++        
++        DispatchQueue.global(qos: .userInteractive).asyncAfter(deadline: .now() + 1.0 / 60) { [self] in
++            lock.lock()
++            let changes = pending
++            pending = [:]
++            lock.unlock()
++            for (player, intensity) in changes {
++                owner.setRumble(strong: intensity.strong, weak: intensity.weak, forPlayer: player)
++            }
++        }
++    }
++}
++
+ @objc extension OpenEmuHelperApp: OEGameCoreDelegate {
++    public func gameCore(_ gameCore: OEGameCore, rumbleForPlayer player: UInt, strongIntensity: Float, weakIntensity: Float) {
++        guard let gameCoreOwner else { return }
++        rumbleRelay.set(strong: strongIntensity, weak: weakIntensity, forPlayer: player, owner: gameCoreOwner)
++    }
++    
+     public func gameCoreDidFinishFrameRefreshThread(_ gameCore: OEGameCore) {
+         os_log(.debug, log: .helper, "Finishing separate thread, stopping")
+         CFRunLoopStop(CFRunLoopGetCurrent())

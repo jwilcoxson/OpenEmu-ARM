@@ -162,6 +162,7 @@
 		8F071F391C25534E007B76DA /* Preferences.xib in Resources */ = {isa = PBXBuildFile; fileRef = 8F071F381C25534E007B76DA /* Preferences.xib */; };
 		8F071F3B1C255362007B76DA /* Credits.rtf in Resources */ = {isa = PBXBuildFile; fileRef = 8F071F3A1C255362007B76DA /* Credits.rtf */; };
 		8F0C1C252A09E01A00343B6C /* BundleResourcesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F0C1C242A09E01A00343B6C /* BundleResourcesTests.swift */; };
+		0E6C0000000000000000B101 /* ControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E6C0000000000000000F101 /* ControllerTests.swift */; };
 		8F3062DB251A897F00BDFF1F /* OESearchField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F3062DA251A897E00BDFF1F /* OESearchField.swift */; };
 		8F3A184E2860B5D9008A7AC9 /* OELibraryDatabase+Moving.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F3A184D2860B5D9008A7AC9 /* OELibraryDatabase+Moving.swift */; };
 		8F4198B025B68B7500A7F0BE /* OELibraryDatabase+Maintenance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F4198AF25B68B7500A7F0BE /* OELibraryDatabase+Maintenance.swift */; };
@@ -778,6 +779,7 @@
 		8F071F381C25534E007B76DA /* Preferences.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = Preferences.xib; sourceTree = "<group>"; };
 		8F071F3A1C255362007B76DA /* Credits.rtf */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.rtf; path = Credits.rtf; sourceTree = "<group>"; };
 		8F0C1C242A09E01A00343B6C /* BundleResourcesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BundleResourcesTests.swift; sourceTree = "<group>"; };
+		0E6C0000000000000000F101 /* ControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ControllerTests.swift; sourceTree = "<group>"; };
 		8F22764529D2FDE3001FB9F8 /* CodeSign.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; name = CodeSign.xcconfig; path = ../CodeSign.xcconfig; sourceTree = "<group>"; };
 		8F22764629D301FC001FB9F8 /* Config.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
 		8F22765029D30551001FB9F8 /* CodeSignDefault.xcconfig */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xcconfig; path = CodeSignDefault.xcconfig; sourceTree = "<group>"; };
@@ -1292,6 +1294,7 @@
 			isa = PBXGroup;
 			children = (
 				8F0C1C242A09E01A00343B6C /* BundleResourcesTests.swift */,
+				0E6C0000000000000000F101 /* ControllerTests.swift */,
 				8F93FDD927374F2000B59F3E /* GameInfoHelperTests.swift */,
 				8F49E2592A1A9A6500365A9B /* ImportFailureTests.swift */,
 				8F93FDDF2737506900B59F3E /* ROMImporterTests.swift */,
@@ -3181,6 +3184,7 @@
 				8F49E25A2A1A9A6500365A9B /* ImportFailureTests.swift in Sources */,
 				8F93FDDA27374F2000B59F3E /* GameInfoHelperTests.swift in Sources */,
 				8F0C1C252A09E01A00343B6C /* BundleResourcesTests.swift in Sources */,
+				0E6C0000000000000000B101 /* ControllerTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

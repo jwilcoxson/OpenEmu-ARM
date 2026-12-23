@@ -11,6 +11,7 @@
 #import "OEPS2SystemResponderClient.h"
 #include "libretro.h"
 #import "../Libretro/SystemDirectory.h"
+#import "../Libretro/Rumble.h"
 
 extern "C" void armsx2_set_metal_target(void *texture, unsigned width, unsigned height);
 extern "C" void armsx2_set_resources_path(const char *path);
@@ -54,6 +55,8 @@ static bool environment(unsigned cmd, void *data)
         case RETRO_ENVIRONMENT_GET_LOG_INTERFACE:
             ((struct retro_log_callback *)data)->log = logMessage;
             return true;
+        case RETRO_ENVIRONMENT_GET_RUMBLE_INTERFACE:
+            return OEGetRumbleInterface(core, data);
         case RETRO_ENVIRONMENT_SET_PIXEL_FORMAT:
             return *(enum retro_pixel_format *)data == RETRO_PIXEL_FORMAT_XRGB8888;
         case RETRO_ENVIRONMENT_SET_SYSTEM_AV_INFO: {
@@ -196,10 +199,15 @@ static NSData *pathBytes(NSString *path)
 }
 
 - (void)executeFrame { retro_run(); }
-- (void)resetEmulation { retro_reset(); }
+- (void)resetEmulation
+{
+    retro_reset();
+    OEStopRumble();
+}
 - (void)stopEmulation
 {
     if (_loaded) {
+        OEStopRumble();
         retro_unload_game();
         retro_deinit();
         active = nil;
@@ -239,6 +247,7 @@ static NSData *pathBytes(NSString *path)
     NSError *error = nil;
     NSData *state = [NSData dataWithContentsOfFile:path options:0 error:&error];
     BOOL ok = state.length && retro_unserialize(state.bytes, state.length);
+    if (ok) OEStopRumble();
     if (!ok && !error) error = coreError(OEGameCoreCouldNotLoadStateError, nil);
     block(ok, error);
 }

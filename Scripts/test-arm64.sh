@@ -8,6 +8,11 @@ temp=$(mktemp -d)
 trap 'rm -rf "$temp"' EXIT
 xcrun clang -fobjc-arc -framework Foundation Libretro/SystemDirectoryTest.m -o "$temp/directories"
 "$temp/directories" "$temp"
+xcrun clang -fobjc-arc -DOELibretroCore=OELibretroCore_RumbleTest -I Libretro -F "$products" -framework OpenEmuBase \
+    -framework Cocoa -framework OpenGL -Wl,-rpath,"$app/Contents/Frameworks" \
+    Libretro/LibretroCore.m Libretro/RumbleTest.m -o "$temp/rumble"
+mkdir -p "$temp/rumble-support"
+"$temp/rumble" "$temp/rumble-support"
 intel="$temp/SNES9x.oecoreplugin"
 mkdir -p "$intel/Contents/MacOS"
 cp "$native/Contents/Info.plist" "$intel/Contents/"

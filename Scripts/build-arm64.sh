@@ -7,23 +7,30 @@ products="$derived/Build/Products/Release"
 app="$products/OpenEmu.app"
 scheme=${1:-OpenEmu}
 
-# Keep the Xcode projects usable in the IDE after the first build.
-apply_patch_once() {
-    local module=$1 patch="$root/Scripts/$2.patch"
-    if ! git -C "$module" apply --reverse --check --quiet "$patch"; then
-        git -C "$module" apply "$patch"
-    fi
+# Keep the Xcode projects usable in the IDE after the first build. The patches of a module are a stack:
+# a later one may change lines an earlier one added. So find how many are applied, by taking them off
+# again one by one in a scratch copy of the index, and add the rest.
+apply_patches() {
+    local module=$1 count i index patches=() name
+    shift
+    for name in "$@"; do patches+=("$root/Scripts/$name.patch"); done
+    index=$(mktemp -d)
+    for ((count = $#; count > 0; count--)); do
+        rm -f "$index/index"
+        GIT_INDEX_FILE="$index/index" git -C "$module" read-tree HEAD
+        GIT_INDEX_FILE="$index/index" git -C "$module" add -A
+        for ((i = count - 1; i >= 0; i--)); do
+            GIT_INDEX_FILE="$index/index" git -C "$module" apply --cached --reverse "${patches[i]}" 2> /dev/null || break
+        done
+        if ((i < 0)); then break; fi
+    done
+    rm -rf "$index"
+    for name in "${patches[@]:count}"; do git -C "$module" apply "$name"; done
 }
-apply_patch_once OpenEmu-Shaders zipfoundation
-apply_patch_once OpenEmuKit core-architecture
-apply_patch_once OpenEmuKit plugin-minimum-os
-apply_patch_once OpenEmuKit load-error-reason
-apply_patch_once OpenEmuKit metal-core-pacing
-apply_patch_once OpenEmuKit gl-viewport
-apply_patch_once OpenEmuKit bundled-plugins-first
-apply_patch_once OpenEmuKit keyboard-events
-apply_patch_once OpenEmuKit phase0-signposts
-apply_patch_once OpenEmu-SDK keyboard-events-sdk
+apply_patches OpenEmu-Shaders zipfoundation
+apply_patches OpenEmuKit core-architecture plugin-minimum-os load-error-reason metal-core-pacing gl-viewport \
+    bundled-plugins-first keyboard-events phase0-signposts game-controller
+apply_patches OpenEmu-SDK keyboard-events-sdk game-controller-sdk
 
 # The app ships one core per system. Xcode cores: plug-in name, project, scheme.
 core_list=(

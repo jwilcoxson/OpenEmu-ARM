@@ -112,6 +112,21 @@ PSP games use the bundled PPSSPP core by default. Import ISO or CSO files.
 The core includes its runtime fonts, flash0 assets and compatibility database.
 The joystick artwork in `OpenEmu/Arcade.icon` uses the macOS Icon Composer mask.
 
+Controllers are read through HID, which works with every controller and all saved bindings. For the
+controllers that macOS also supports itself (Xbox, DualShock 4, DualSense, Switch Pro and others),
+the app adds their battery and vibration from Apple's Game Controller framework. The two don't say
+which device is which, so identical controllers get theirs once a button is pressed on each. Only the
+app uses Game Controller; the game's process never does. Settings > Controls has the strength of the
+vibration for each player. Flycast, Dolphin, melonDS DS, xemu, ARMSX2 and PCSX-ReARMed can vibrate.
+The Nintendo 64 can't, because the Controller Pak with the saves takes the place of the Rumble Pak.
+Controllers without a motor macOS can reach, and the battery of controllers that only HID knows, are
+left out, and so is motion input.
+
+The hidden Debug settings can read controllers through Game Controller instead, or leave it out
+altogether, from the next launch. The same as a command:
+`defaults write org.openemu.OpenEmu OEControllerInput GameController` (or `HIDOnly`; delete the key for
+the default). The console then shows how many controllers each of the two sees, without names.
+
 Import CHD files directly for PlayStation, PlayStation 2, Dreamcast, Saturn and Xbox. The
 system plug-ins use the pinned PCSX-ReARMed libchdr reader to inspect the disc
 metadata and ISO boot record. If a CD cannot be identified, select its system

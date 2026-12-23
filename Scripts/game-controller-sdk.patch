@@ -1,0 +1,1631 @@
+diff --git a/OpenEmu-SDK.xcodeproj/project.pbxproj b/OpenEmu-SDK.xcodeproj/project.pbxproj
+index 586491c..8ba7c78 100644
+--- a/OpenEmu-SDK.xcodeproj/project.pbxproj
++++ b/OpenEmu-SDK.xcodeproj/project.pbxproj
+@@ -7,6 +7,10 @@
+ 	objects = {
+ 
+ /* Begin PBXBuildFile section */
++		0E6C0000000000000000B004 /* OEGameControllerDeviceHandler.m in Sources */ = {isa = PBXBuildFile; fileRef = 0E6C0000000000000000F004 /* OEGameControllerDeviceHandler.m */; };
++		0E6C0000000000000000B003 /* OEGameControllerDeviceHandler.h in Headers */ = {isa = PBXBuildFile; fileRef = 0E6C0000000000000000F003 /* OEGameControllerDeviceHandler.h */; };
++		0E6C0000000000000000B002 /* OEGameController.m in Sources */ = {isa = PBXBuildFile; fileRef = 0E6C0000000000000000F002 /* OEGameController.m */; };
++		0E6C0000000000000000B001 /* OEGameController.h in Headers */ = {isa = PBXBuildFile; fileRef = 0E6C0000000000000000F001 /* OEGameController.h */; };
+ 		0109BBA5209F25EB002419C1 /* OEDiffQueueTests.m in Sources */ = {isa = PBXBuildFile; fileRef = 0109BBA4209F25EB002419C1 /* OEDiffQueueTests.m */; };
+ 		0109BBA7209F25EB002419C1 /* OpenEmuBase.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C6772A261710A4BA00ED580A /* OpenEmuBase.framework */; };
+ 		011829A720ACA8AA0030B347 /* OEAudioBuffer.h in Headers */ = {isa = PBXBuildFile; fileRef = 011829A620ACA8AA0030B347 /* OEAudioBuffer.h */; settings = {ATTRIBUTES = (Public, ); }; };
+@@ -142,6 +146,10 @@
+ /* End PBXContainerItemProxy section */
+ 
+ /* Begin PBXFileReference section */
++		0E6C0000000000000000F004 /* OEGameControllerDeviceHandler.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OEGameControllerDeviceHandler.m; sourceTree = "<group>"; };
++		0E6C0000000000000000F003 /* OEGameControllerDeviceHandler.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OEGameControllerDeviceHandler.h; sourceTree = "<group>"; };
++		0E6C0000000000000000F002 /* OEGameController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = OEGameController.m; sourceTree = "<group>"; };
++		0E6C0000000000000000F001 /* OEGameController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = OEGameController.h; sourceTree = "<group>"; };
+ 		0109BBA2209F25EB002419C1 /* OpenEmuBaseTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = OpenEmuBaseTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+ 		0109BBA4209F25EB002419C1 /* OEDiffQueueTests.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = OEDiffQueueTests.m; sourceTree = "<group>"; };
+ 		011829A620ACA8AA0030B347 /* OEAudioBuffer.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = OEAudioBuffer.h; sourceTree = "<group>"; };
+@@ -484,6 +492,10 @@
+ 				01A9FD2423187747007CD1E7 /* OESwitchProControllerHIDDeviceHandler.m */,
+ 				C6772BB21710E28900ED580A /* OEPS3HIDDeviceHandler.h */,
+ 				C6772BB31710E28900ED580A /* OEPS3HIDDeviceHandler.m */,
++				0E6C0000000000000000F001 /* OEGameController.h */,
++				0E6C0000000000000000F002 /* OEGameController.m */,
++				0E6C0000000000000000F003 /* OEGameControllerDeviceHandler.h */,
++				0E6C0000000000000000F004 /* OEGameControllerDeviceHandler.m */,
+ 				878B34C420C4AD0000A174B0 /* OEPS4HIDDeviceHandler.h */,
+ 				878B34C520C4AD0000A174B0 /* OEPS4HIDDeviceHandler.m */,
+ 				C6772BB41710E28900ED580A /* OEXBox360HIDDeviceHander.h */,
+@@ -584,6 +596,8 @@
+ 				C6772BBC1710E28900ED580A /* OEMultiHIDDeviceHandler.h in Headers */,
+ 				0166211220D8522700D0368A /* OETouchbarHIDDeviceHandler.h in Headers */,
+ 				C6772BC71710E28900ED580A /* OEPS3HIDDeviceHandler.h in Headers */,
++				0E6C0000000000000000B001 /* OEGameController.h in Headers */,
++				0E6C0000000000000000B003 /* OEGameControllerDeviceHandler.h in Headers */,
+ 				878B34C620C4AD0100A174B0 /* OEPS4HIDDeviceHandler.h in Headers */,
+ 				C6605B881D7260E3009C7E91 /* OEDiscDescriptor.h in Headers */,
+ 				C6772BBE1710E28900ED580A /* OEWiimoteHIDDeviceHandler.h in Headers */,
+@@ -807,6 +821,8 @@
+ 				C6772BC31710E28900ED580A /* OEHIDEvent.m in Sources */,
+ 				C6772BC51710E28900ED580A /* NSResponder+OEHIDAdditions.m in Sources */,
+ 				C6772BC81710E28900ED580A /* OEPS3HIDDeviceHandler.m in Sources */,
++				0E6C0000000000000000B002 /* OEGameController.m in Sources */,
++				0E6C0000000000000000B004 /* OEGameControllerDeviceHandler.m in Sources */,
+ 				878B34C720C4AD0100A174B0 /* OEPS4HIDDeviceHandler.m in Sources */,
+ 				C6772BCA1710E28900ED580A /* OEXBox360HIDDeviceHander.m in Sources */,
+ 				C6772BD41710E29C00ED580A /* OEControllerDescription.m in Sources */,
+diff --git a/OpenEmuBase/OEGameCore.h b/OpenEmuBase/OEGameCore.h
+index 9905367..bc38f2b 100644
+--- a/OpenEmuBase/OEGameCore.h
++++ b/OpenEmuBase/OEGameCore.h
+@@ -181,6 +181,16 @@ typedef NS_ENUM(NSUInteger, OEGameCoreRendering) {
+ ///
+ /// - Parameter isExecuting: ``YES`` if the core will execute the next frame.
+ - (void)gameCoreWillEndFrame:(BOOL)isExecuting;
++
++@optional
++
++/*!
++ * @method gameCore:rumbleForPlayer:strongIntensity:weakIntensity:
++ * @abstract The game changed how strong a player's controller vibrates.
++ * @discussion Intensities go from 0 to 1 and last until the next call. May be called on any thread, and
++ *    for every frame. Players count from 1.
++ */
++- (void)gameCore:(OEGameCore *)gameCore rumbleForPlayer:(NSUInteger)player strongIntensity:(float)strongIntensity weakIntensity:(float)weakIntensity;
+ @end
+ 
+ #pragma mark -
+diff --git a/OpenEmuSystem/OEDeviceHandler.h b/OpenEmuSystem/OEDeviceHandler.h
+index 7ca8bde..3ed786b 100644
+--- a/OpenEmuSystem/OEDeviceHandler.h
++++ b/OpenEmuSystem/OEDeviceHandler.h
+@@ -40,8 +40,18 @@ NS_ASSUME_NONNULL_BEGIN
+ @class OEControlDescription;
+ 
+ extern NSNotificationName const OEDeviceHandlerDidReceiveLowBatteryWarningNotification;
++/// Posted when the battery changes, or when it turns out that the device has one or can rumble.
++extern NSNotificationName const OEDeviceHandlerStatusDidChangeNotification;
+ extern NSNotificationName const OEDeviceHandlerPlaceholderOriginalDeviceDidBecomeAvailableNotification;
+ 
++typedef NS_ENUM(NSInteger, OEDeviceBatteryState) {
++    /// The device has no battery, or doesn't say how it is doing.
++    OEDeviceBatteryStateUnreported,
++    OEDeviceBatteryStateDischarging,
++    OEDeviceBatteryStateCharging,
++    OEDeviceBatteryStateFull,
++};
++
+ typedef struct {
+     NSInteger min;
+     NSInteger center;
+@@ -95,6 +105,14 @@ CGFloat OEScaledValueWithCalibration(OEAxisCalibration cal, NSInteger rawValue);
+ 
+ @property(readonly) BOOL isPlaceholder;
+ 
++@property(readonly) OEDeviceBatteryState batteryState;
++/// From 0 to 1. Meaningless while the state is unreported.
++@property(readonly) CGFloat batteryLevel;
++
++@property(readonly) BOOL supportsRumble;
++/// Runs the motors until the next call, with intensities from 0 to 1. Zero stops them.
++- (void)rumbleWithStrongIntensity:(CGFloat)strongIntensity weakIntensity:(CGFloat)weakIntensity;
++
+ @property(nonatomic) CGFloat defaultDeadZone;
+ 
+ - (CGFloat)deadZoneForControlCookie:(NSUInteger)controlCookie;
+diff --git a/OpenEmuSystem/OEDeviceHandler.m b/OpenEmuSystem/OEDeviceHandler.m
+index da371d8..6aff221 100644
+--- a/OpenEmuSystem/OEDeviceHandler.m
++++ b/OpenEmuSystem/OEDeviceHandler.m
+@@ -35,6 +35,7 @@
+ #import "OEHIDEvent_Internal.h"
+ #import "OEHIDDeviceHandler.h"
+ #import "OEControlDescription.h"
++#import "OEGameController.h"
+ 
+ NS_ASSUME_NONNULL_BEGIN
+ 
+@@ -46,6 +47,7 @@
+ #endif
+ 
+ NSNotificationName const OEDeviceHandlerDidReceiveLowBatteryWarningNotification = @"OEDeviceHandlerDidReceiveLowBatteryWarningNotification";
++NSNotificationName const OEDeviceHandlerStatusDidChangeNotification = @"OEDeviceHandlerStatusDidChangeNotification";
+ NSNotificationName const OEDeviceHandlerPlaceholderOriginalDeviceDidBecomeAvailableNotification = @"OEDeviceHandlerPlaceholderOriginalDeviceDidBecomeAvailableNotification";
+ 
+ static NSString *const OEDeviceHandlerUniqueIdentifierKey = @"OEDeviceHandlerUniqueIdentifier";
+@@ -195,6 +197,26 @@ - (void)disconnect;
+ {
+ }
+ 
++- (OEDeviceBatteryState)batteryState
++{
++    return [[self gameController] batteryState];
++}
++
++- (CGFloat)batteryLevel
++{
++    return [[self gameController] batteryLevel];
++}
++
++- (BOOL)supportsRumble
++{
++    return [[self gameController] supportsRumble];
++}
++
++- (void)rumbleWithStrongIntensity:(CGFloat)strongIntensity weakIntensity:(CGFloat)weakIntensity
++{
++    [[self gameController] rumbleWithStrongIntensity:strongIntensity weakIntensity:weakIntensity];
++}
++
+ - (CGFloat)deadZoneForControlCookie:(NSUInteger)controlCookie;
+ {
+     NSNumber *deadZone = _deadZones[@(controlCookie)];
+diff --git a/OpenEmuSystem/OEDeviceManager.h b/OpenEmuSystem/OEDeviceManager.h
+index c714a34..0f10477 100644
+--- a/OpenEmuSystem/OEDeviceManager.h
++++ b/OpenEmuSystem/OEDeviceManager.h
+@@ -50,6 +50,11 @@ extern NSString *const OEDeviceManagerDeviceHandlerUserInfoKey;
+ @property(readonly) NSArray<OEDeviceHandler *> *controllerDeviceHandlers;
+ @property(readonly) NSArray<OEDeviceHandler *> *keyboardDeviceHandlers;
+ 
++/// Starts using Game Controller beside HID, for the battery and the motors of the controllers it supports.
++/// With ownsInput their input comes from it too, instead of from HID. Call this once, before the run loop
++/// delivers the first devices, and only in the app: see OEHIDEvent's isDeliveredByApp.
++- (void)startGameControllerSupportOwningInput:(BOOL)ownsInput;
++
+ - (void)startWiimoteSearch;
+ - (void)stopWiimoteSearch;
+ @property(readonly) BOOL isBluetoothEnabled;
+diff --git a/OpenEmuSystem/OEDeviceManager.m b/OpenEmuSystem/OEDeviceManager.m
+index 099dd6b..968c2db 100644
+--- a/OpenEmuSystem/OEDeviceManager.m
++++ b/OpenEmuSystem/OEDeviceManager.m
+@@ -26,6 +26,8 @@
+ 
+ #import "OEDeviceManager.h"
+ #import "OEDeviceManager_Internal.h"
++#import "OEGameController.h"
++#import "OEGameControllerDeviceHandler.h"
+ #import "OEDeviceHandler.h"
+ #import "OEControllerDescription.h"
+ #import "OEHIDDeviceHandler.h"
+@@ -99,6 +101,8 @@ @implementation OEDeviceManager {
+     NSMutableSet<OEMultiHIDDeviceHandler *> *_multiDeviceHandlers;
+     IOHIDManagerRef _hidManager;
+ 
++    OEGameControllerMonitor *_gameControllerMonitor;
++
+     id _keyEventMonitor;
+     id _modifierMaskMonitor;
+     NSMutableIndexSet *_pressedKeyCodes;
+@@ -150,6 +154,20 @@ - (instancetype)init
+     return self;
+ }
+ 
++- (void)startGameControllerSupportOwningInput:(BOOL)ownsInput
++{
++    if(_gameControllerMonitor != nil) return;
++
++    _gameControllerMonitor = [[OEGameControllerMonitor alloc] initWithDeviceManager:self ownsInput:ownsInput];
++    for(OEDeviceHandler *handler in _deviceHandlers)
++        [_gameControllerMonitor didAddDeviceHandler:handler];
++}
++
++- (BOOL)OE_shouldIgnoreDevice:(IOHIDDeviceRef)device
++{
++    return [_gameControllerMonitor ownsInputOfDevice:device];
++}
++
+ - (void)OE_setUpCallbacks
+ {
+     IOHIDManagerRegisterDeviceMatchingCallback(_hidManager, OEHandle_DeviceMatchingCallback, (__bridge void *)self);
+@@ -177,6 +195,8 @@ - (void)OE_applicationWillTerminate:(NSNotification *)notification;
+ {
+     [[NSNotificationCenter defaultCenter] removeObserver:self];
+     
++    [_gameControllerMonitor stop];
++
+     // Ensure that we've properly cleaned up our HIDManager references and
+     // removed our devices from the runloop.
+     
+@@ -235,7 +255,11 @@ - (OEDeviceHandler *)deviceHandlerForUniqueIdentifier:(NSString *)uniqueIdentifi
+         if (handler)
+             return;
+ 
+-        handler = [[OEDeviceHandlerPlaceholder alloc] initWithUniqueIdentifier:uniqueIdentifier];
++        // This device is only in the app's process, so there is no original to wait for.
++        if([OEGameControllerDeviceHandler isGameControllerIdentifier:uniqueIdentifier])
++            handler = [[OEGameControllerDeviceHandler alloc] initWithRemoteIdentifier:uniqueIdentifier];
++        else
++            handler = [[OEDeviceHandlerPlaceholder alloc] initWithUniqueIdentifier:uniqueIdentifier];
+         self->_uniqueIdentifiersToDeviceHandlers[uniqueIdentifier] = handler;
+     });
+ 
+@@ -244,6 +268,8 @@ - (OEDeviceHandler *)deviceHandlerForUniqueIdentifier:(NSString *)uniqueIdentifi
+ 
+ - (void)deviceHandler:(nullable OEDeviceHandler *)device didReceiveEvent:(OEHIDEvent *)event
+ {
++    [_gameControllerMonitor deviceHandler:device didReceiveEvent:event];
++
+     BOOL continuePosting = YES;
+     for(_OEDeviceManagerEventMonitor *monitor in _globalEventListeners) {
+         if(![monitor globalMonitor](device, event))
+@@ -479,6 +505,7 @@ - (void)OE_addDeviceHandler:(__kindof OEDeviceHandler *)handler
+         [self willChangeValueForKey:@"controllerDeviceHandlers"];
+         [_deviceHandlers addObject:handler];
+         [self didChangeValueForKey:@"controllerDeviceHandlers"];
++        [_gameControllerMonitor didAddDeviceHandler:handler];
+     }
+ 
+     [[NSNotificationCenter defaultCenter] postNotificationName:OEDeviceManagerDidAddDeviceHandlerNotification object:self userInfo:@{ OEDeviceManagerDeviceHandlerUserInfoKey : handler }];
+@@ -532,6 +559,7 @@ - (void)OE_removeDeviceHandler:(__kindof OEDeviceHandler *)handler
+         [self willChangeValueForKey:@"controllerDeviceHandlers"];
+         [_deviceHandlers removeObject:handler];
+         [self didChangeValueForKey:@"controllerDeviceHandlers"];
++        [_gameControllerMonitor didRemoveDeviceHandler:handler];
+     }
+ 
+     [[NSNotificationCenter defaultCenter] postNotificationName:OEDeviceManagerDidRemoveDeviceHandlerNotification object:self userInfo:@{ OEDeviceManagerDeviceHandlerUserInfoKey : handler }];
+@@ -695,6 +723,10 @@ static void OEHandle_DeviceMatchingCallback(void *inContext, IOReturn inResult,
+     if(IOHIDDeviceConformsTo(inIOHIDDeviceRef, kHIDPage_GenericDesktop, kHIDUsage_GD_Keyboard))
+         return;
+ 
++    // One owner per device: what Game Controller delivers must not arrive from here as well.
++    if([(__bridge OEDeviceManager *)inContext OE_shouldIgnoreDevice:inIOHIDDeviceRef])
++        return;
++
+     CFTypeRef locid = IOHIDDeviceGetProperty(inIOHIDDeviceRef, CFSTR(kIOHIDLocationIDKey));
+     CFTypeRef prodkey = IOHIDDeviceGetProperty(inIOHIDDeviceRef, CFSTR(kIOHIDProductKey));
+     CFTypeRef vid = IOHIDDeviceGetProperty(inIOHIDDeviceRef, CFSTR(kIOHIDVendorIDKey));
+diff --git a/OpenEmuSystem/OEDeviceManager_Internal.h b/OpenEmuSystem/OEDeviceManager_Internal.h
+index 37c7c2f..de779a2 100644
+--- a/OpenEmuSystem/OEDeviceManager_Internal.h
++++ b/OpenEmuSystem/OEDeviceManager_Internal.h
+@@ -26,6 +26,9 @@
+ 
+ @interface OEDeviceManager ()
+ 
++/// Whether another part of the device manager gets the input of this device.
++- (BOOL)OE_shouldIgnoreDevice:(IOHIDDeviceRef)device;
++
+ - (void)OE_removeDeviceHandler:(__kindof OEDeviceHandler *)handler;
+ 
+ @end
+diff --git a/OpenEmuSystem/OEGameController.h b/OpenEmuSystem/OEGameController.h
+new file mode 100644
+index 0000000..da6914d
+--- /dev/null
++++ b/OpenEmuSystem/OEGameController.h
+@@ -0,0 +1,119 @@
++/*
++ Copyright (c) 2026, OpenEmu Team
++
++ Redistribution and use in source and binary forms, with or without
++ modification, are permitted provided that the following conditions are met:
++     * Redistributions of source code must retain the above copyright
++       notice, this list of conditions and the following disclaimer.
++     * Redistributions in binary form must reproduce the above copyright
++       notice, this list of conditions and the following disclaimer in the
++       documentation and/or other materials provided with the distribution.
++     * Neither the name of the OpenEmu Team nor the
++       names of its contributors may be used to endorse or promote products
++       derived from this software without specific prior written permission.
++
++ THIS SOFTWARE IS PROVIDED BY OpenEmu Team ''AS IS'' AND ANY
++ EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
++ WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
++ DISCLAIMED. IN NO EVENT SHALL OpenEmu Team BE LIABLE FOR ANY
++ DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
++ (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
++  LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
++ ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
++ (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
++  SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
++ */
++
++#import <OpenEmuSystem/OEDeviceHandler.h>
++#import <GameController/GameController.h>
++
++NS_ASSUME_NONNULL_BEGIN
++
++/// The kinds of controller that can be told apart through both HID and Game Controller.
++typedef NS_ENUM(NSInteger, OEGameControllerFamily) {
++    OEGameControllerFamilyOther,
++    OEGameControllerFamilyDualShock4,
++    OEGameControllerFamilyDualSense,
++    OEGameControllerFamilyXbox,
++    OEGameControllerFamilySwitchPro,
++};
++
++OEGameControllerFamily OEGameControllerFamilyForHIDDevice(NSUInteger vendorID, NSUInteger productID);
++OEGameControllerFamily OEGameControllerFamilyForProductCategory(NSString *productCategory);
++
++/// The parts of a haptic engine that stand in for the strong and the weak motor. Without a motor in
++/// each handle both are the default locality.
++void OEGameControllerRumbleLocalities(NSSet<GCHapticsLocality> *supported, GCHapticsLocality _Nonnull *_Nonnull outStrong, GCHapticsLocality _Nonnull *_Nonnull outWeak);
++
++/// Decides when to warn about a battery: once, and again only after it was charged.
++@interface OEBatteryWarning : NSObject
++- (BOOL)shouldWarnForState:(OEDeviceBatteryState)state level:(CGFloat)level;
++@end
++
++/// A controller as Game Controller sees it: its battery, its motors and its inputs.
++@interface OEGameController : NSObject
++
++- (instancetype)init NS_UNAVAILABLE;
++- (instancetype)initWithController:(GCController *)controller NS_DESIGNATED_INITIALIZER;
++
++@property(readonly) GCController *controller;
++@property(readonly) OEGameControllerFamily family;
++
++@property(readonly) OEDeviceBatteryState batteryState;
++@property(readonly) CGFloat batteryLevel;
++@property(readonly) OEBatteryWarning *batteryWarning;
++
++@property(readonly) BOOL supportsRumble;
++- (void)rumbleWithStrongIntensity:(CGFloat)strongIntensity weakIntensity:(CGFloat)weakIntensity;
++
++@end
++
++/// Works out which HID device is which Game Controller device. The two share no identifier, so a pair
++/// is made when only one of its family is left on each side, or when the same press is seen on both.
++/// Identical controllers stay unpaired until one of their buttons is pressed.
++@interface OEGameControllerMatcher : NSObject
++
++- (void)addDevice:(id)device family:(OEGameControllerFamily)family;
++- (void)addController:(id)controller family:(OEGameControllerFamily)family;
++- (void)remove:(id)deviceOrController;
++
++- (nullable id)controllerForDevice:(id)device;
++@property(readonly) NSUInteger numberOfPairs;
++
++/// Call once the devices have stopped coming and going.
++- (void)pairUniqueDevices;
++
++/// Notes a press on either side. Returns NO when the device or controller already has a pair.
++- (BOOL)notePress:(id)deviceOrController;
++/// Call once no press was noted for a moment.
++- (void)resolvePresses;
++
++@end
++
++@class OEDeviceManager;
++
++/// Follows the Game Controller devices for the device manager. Only the app does this: it forwards what
++/// the game's process needs, so that each controller has a single owner.
++@interface OEGameControllerMonitor : NSObject
++
++- (instancetype)init NS_UNAVAILABLE;
++- (instancetype)initWithDeviceManager:(OEDeviceManager *)deviceManager ownsInput:(BOOL)ownsInput NS_DESIGNATED_INITIALIZER;
++
++/// Whether input from the device comes from Game Controller, so HID has to leave it alone.
++- (BOOL)ownsInputOfDevice:(IOHIDDeviceRef)device;
++
++- (void)didAddDeviceHandler:(OEDeviceHandler *)handler;
++- (void)didRemoveDeviceHandler:(OEDeviceHandler *)handler;
++- (void)deviceHandler:(nullable OEDeviceHandler *)handler didReceiveEvent:(OEHIDEvent *)event;
++
++/// Stops all motors.
++- (void)stop;
++
++@end
++
++@interface OEDeviceHandler ()
++/// The Game Controller side of this device, for its battery and motors.
++@property(nullable) OEGameController *gameController;
++@end
++
++NS_ASSUME_NONNULL_END
+diff --git a/OpenEmuSystem/OEGameController.m b/OpenEmuSystem/OEGameController.m
+new file mode 100644
+index 0000000..7b67431
+--- /dev/null
++++ b/OpenEmuSystem/OEGameController.m
+@@ -0,0 +1,639 @@
++/*
++ Copyright (c) 2026, OpenEmu Team
++
++ Redistribution and use in source and binary forms, with or without
++ modification, are permitted provided that the following conditions are met:
++     * Redistributions of source code must retain the above copyright
++       notice, this list of conditions and the following disclaimer.
++     * Redistributions in binary form must reproduce the above copyright
++       notice, this list of conditions and the following disclaimer in the
++       documentation and/or other materials provided with the distribution.
++     * Neither the name of the OpenEmu Team nor the
++       names of its contributors may be used to endorse or promote products
++       derived from this software without specific prior written permission.
++
++ THIS SOFTWARE IS PROVIDED BY OpenEmu Team ''AS IS'' AND ANY
++ EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
++ WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
++ DISCLAIMED. IN NO EVENT SHALL OpenEmu Team BE LIABLE FOR ANY
++ DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
++ (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
++  LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
++ ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
++ (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
++  SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
++ */
++
++#import "OEGameController.h"
++#import "OEGameControllerDeviceHandler.h"
++#import "OEDeviceManager.h"
++#import "OEDeviceManager_Internal.h"
++#import "OEHIDDeviceHandler.h"
++#import "OEHIDEvent.h"
++#import <CoreHaptics/CoreHaptics.h>
++#import <os/log.h>
++
++NS_ASSUME_NONNULL_BEGIN
++
++OEGameControllerFamily OEGameControllerFamilyForHIDDevice(NSUInteger vendorID, NSUInteger productID)
++{
++    switch(vendorID)
++    {
++        case 0x054C :
++            switch(productID)
++            {
++                case 0x05C4 : case 0x09CC : case 0x0BA0 : return OEGameControllerFamilyDualShock4;
++                case 0x0CE6 : case 0x0DF2 :               return OEGameControllerFamilyDualSense;
++            }
++            break;
++        case 0x045E : return OEGameControllerFamilyXbox;
++        case 0x057E :
++            if(productID == 0x2009) return OEGameControllerFamilySwitchPro;
++            break;
++    }
++
++    return OEGameControllerFamilyOther;
++}
++
++OEGameControllerFamily OEGameControllerFamilyForProductCategory(NSString *productCategory)
++{
++    if([productCategory isEqualToString:GCProductCategoryDualShock4]) return OEGameControllerFamilyDualShock4;
++    // The DualSense Edge has a category of its own.
++    if([productCategory hasPrefix:GCProductCategoryDualSense])        return OEGameControllerFamilyDualSense;
++    if([productCategory isEqualToString:GCProductCategoryXboxOne])    return OEGameControllerFamilyXbox;
++    // There is no constant for this one.
++    if([productCategory isEqualToString:@"Switch Pro Controller"])    return OEGameControllerFamilySwitchPro;
++
++    return OEGameControllerFamilyOther;
++}
++
++void OEGameControllerRumbleLocalities(NSSet<GCHapticsLocality> *supported, GCHapticsLocality *outStrong, GCHapticsLocality *outWeak)
++{
++    BOOL hasBothHandles = [supported containsObject:GCHapticsLocalityLeftHandle] && [supported containsObject:GCHapticsLocalityRightHandle];
++    *outStrong = hasBothHandles ? GCHapticsLocalityLeftHandle  : GCHapticsLocalityDefault;
++    *outWeak   = hasBothHandles ? GCHapticsLocalityRightHandle : GCHapticsLocalityDefault;
++}
++
++@implementation OEBatteryWarning {
++    BOOL _hasWarned;
++}
++
++- (BOOL)shouldWarnForState:(OEDeviceBatteryState)state level:(CGFloat)level
++{
++    switch(state)
++    {
++        case OEDeviceBatteryStateUnreported :
++            return NO;
++        case OEDeviceBatteryStateCharging :
++        case OEDeviceBatteryStateFull :
++            _hasWarned = NO;
++            return NO;
++        case OEDeviceBatteryStateDischarging :
++            break;
++    }
++
++    // Controllers report 0 until they have measured their battery.
++    if(_hasWarned || level <= 0.0 || level > 0.15)
++        return NO;
++
++    _hasWarned = YES;
++    return YES;
++}
++
++@end
++
++#pragma mark - Rumble
++
++/// Plays one endless vibration and changes how strong it is. Used on one queue only.
++@interface OEGameControllerMotor : NSObject
++@end
++
++@implementation OEGameControllerMotor {
++    GCDeviceHaptics *_haptics;
++    GCHapticsLocality _locality;
++    float _sharpness;
++    dispatch_queue_t _queue;
++
++    CHHapticEngine *_engine;
++    id<CHHapticPatternPlayer> _player;
++    BOOL _isPlaying;
++}
++
++- (instancetype)initWithHaptics:(GCDeviceHaptics *)haptics locality:(GCHapticsLocality)locality sharpness:(float)sharpness queue:(dispatch_queue_t)queue
++{
++    if((self = [super init]))
++    {
++        _haptics = haptics;
++        _locality = locality;
++        _sharpness = sharpness;
++        _queue = queue;
++    }
++
++    return self;
++}
++
++- (void)setIntensity:(float)intensity
++{
++    if(intensity <= 0.0)
++    {
++        if(_isPlaying && ![_player stopAtTime:CHHapticTimeImmediate error:NULL])
++        {
++            // Never leave a motor running: stopping the engine stops everything it plays.
++            [_engine stopWithCompletionHandler:nil];
++            _engine = nil;
++            _player = nil;
++        }
++        _isPlaying = NO;
++        return;
++    }
++
++    if(!_isPlaying && ![self OE_start])
++        return;
++
++    CHHapticDynamicParameter *parameter = [[CHHapticDynamicParameter alloc] initWithParameterID:CHHapticDynamicParameterIDHapticIntensityControl value:MIN(intensity, 1.0) relativeTime:0.0];
++    [_player sendParameters:@[ parameter ] atTime:CHHapticTimeImmediate error:NULL];
++}
++
++- (BOOL)OE_start
++{
++    if(_engine == nil)
++    {
++        CHHapticEngine *engine = [_haptics createEngineWithLocality:_locality];
++        if(engine == nil) return NO;
++
++        __weak __auto_type weakSelf = self;
++        __weak __auto_type weakEngine = engine;
++        dispatch_queue_t queue = _queue;
++        void (^reset)(void) = ^{
++            dispatch_async(queue, ^{ [weakSelf OE_engineDidStop:weakEngine]; });
++        };
++        [engine setPlaysHapticsOnly:YES];
++        [engine setStoppedHandler:^(CHHapticEngineStoppedReason reason) { reset(); }];
++        [engine setResetHandler:reset];
++        _engine = engine;
++    }
++
++    if(_player == nil)
++    {
++        CHHapticEvent *event = [[CHHapticEvent alloc] initWithEventType:CHHapticEventTypeHapticContinuous parameters:@[
++            [[CHHapticEventParameter alloc] initWithParameterID:CHHapticEventParameterIDHapticIntensity value:1.0],
++            [[CHHapticEventParameter alloc] initWithParameterID:CHHapticEventParameterIDHapticSharpness value:_sharpness],
++        ] relativeTime:0.0 duration:GCHapticDurationInfinite];
++        CHHapticPattern *pattern = [[CHHapticPattern alloc] initWithEvents:@[ event ] parameters:@[] error:NULL];
++        if(pattern == nil || ![_engine startAndReturnError:NULL]) return NO;
++        _player = [_engine createPlayerWithPattern:pattern error:NULL];
++    }
++
++    _isPlaying = [_player startAtTime:CHHapticTimeImmediate error:NULL];
++    return _isPlaying;
++}
++
++- (void)OE_engineDidStop:(nullable CHHapticEngine *)engine
++{
++    if(engine == nil || engine != _engine) return;
++
++    _engine = nil;
++    _player = nil;
++    _isPlaying = NO;
++}
++
++@end
++
++#pragma mark -
++
++@implementation OEGameController {
++    dispatch_queue_t _rumbleQueue;
++    NSArray<OEGameControllerMotor *> *_motors;
++
++    // The newest intensities. Setting them never waits for the controller, and skips the ones it is too slow for.
++    CGFloat _strongIntensity;
++    CGFloat _weakIntensity;
++    BOOL _isRumblePending;
++}
++
++- (instancetype)initWithController:(GCController *)controller
++{
++    if((self = [super init]))
++    {
++        _controller = controller;
++        _family = OEGameControllerFamilyForProductCategory([controller productCategory]);
++        _batteryWarning = [[OEBatteryWarning alloc] init];
++
++        GCDeviceHaptics *haptics = [controller haptics];
++        if(haptics != nil)
++        {
++            _rumbleQueue = dispatch_queue_create("org.openemu.OEGameController.rumble", DISPATCH_QUEUE_SERIAL);
++
++            GCHapticsLocality strong, weak;
++            OEGameControllerRumbleLocalities([haptics supportedLocalities], &strong, &weak);
++            OEGameControllerMotor *strongMotor = [[OEGameControllerMotor alloc] initWithHaptics:haptics locality:strong sharpness:0.2 queue:_rumbleQueue];
++            if([strong isEqualToString:weak])
++                _motors = @[ strongMotor ];
++            else
++                _motors = @[ strongMotor, [[OEGameControllerMotor alloc] initWithHaptics:haptics locality:weak sharpness:0.8 queue:_rumbleQueue] ];
++        }
++    }
++
++    return self;
++}
++
++- (OEDeviceBatteryState)batteryState
++{
++    GCDeviceBattery *battery = [_controller battery];
++    if(battery == nil) return OEDeviceBatteryStateUnreported;
++
++    switch([battery batteryState])
++    {
++        case GCDeviceBatteryStateDischarging : return OEDeviceBatteryStateDischarging;
++        case GCDeviceBatteryStateCharging    : return OEDeviceBatteryStateCharging;
++        case GCDeviceBatteryStateFull        : return OEDeviceBatteryStateFull;
++        case GCDeviceBatteryStateUnknown     : break;
++    }
++
++    return OEDeviceBatteryStateUnreported;
++}
++
++- (CGFloat)batteryLevel
++{
++    return [[_controller battery] batteryLevel];
++}
++
++- (BOOL)supportsRumble
++{
++    return [_motors count] > 0;
++}
++
++- (void)rumbleWithStrongIntensity:(CGFloat)strongIntensity weakIntensity:(CGFloat)weakIntensity
++{
++    if(![self supportsRumble]) return;
++
++    @synchronized(self) {
++        _strongIntensity = strongIntensity;
++        _weakIntensity = weakIntensity;
++        if(_isRumblePending) return;
++        _isRumblePending = YES;
++    }
++
++    dispatch_async(_rumbleQueue, ^{
++        CGFloat strong, weak;
++        @synchronized(self) {
++            strong = self->_strongIntensity;
++            weak = self->_weakIntensity;
++            self->_isRumblePending = NO;
++        }
++
++        if([self->_motors count] == 1)
++            [self->_motors[0] setIntensity:MAX(strong, weak)];
++        else
++        {
++            [self->_motors[0] setIntensity:strong];
++            [self->_motors[1] setIntensity:weak];
++        }
++    });
++}
++
++@end
++
++#pragma mark - Matching
++
++@implementation OEGameControllerMatcher {
++    // In the order they were added.
++    NSMapTable<id, NSNumber *> *_devices;
++    NSMapTable<id, NSNumber *> *_controllers;
++    NSMapTable<id, id> *_pairs;
++    NSHashTable<id> *_presses;
++}
++
++- (instancetype)init
++{
++    if((self = [super init]))
++    {
++        NSPointerFunctionsOptions options = NSPointerFunctionsStrongMemory | NSPointerFunctionsObjectPointerPersonality;
++        _devices     = [NSMapTable mapTableWithKeyOptions:options valueOptions:NSPointerFunctionsStrongMemory];
++        _controllers = [NSMapTable mapTableWithKeyOptions:options valueOptions:NSPointerFunctionsStrongMemory];
++        _pairs       = [NSMapTable mapTableWithKeyOptions:options valueOptions:NSPointerFunctionsStrongMemory];
++        _presses     = [NSHashTable hashTableWithOptions:options];
++    }
++
++    return self;
++}
++
++- (void)addDevice:(id)device family:(OEGameControllerFamily)family
++{
++    [_devices setObject:@(family) forKey:device];
++}
++
++- (void)addController:(id)controller family:(OEGameControllerFamily)family
++{
++    [_controllers setObject:@(family) forKey:controller];
++}
++
++- (void)remove:(id)deviceOrController
++{
++    [_devices removeObjectForKey:deviceOrController];
++    [_controllers removeObjectForKey:deviceOrController];
++    [_presses removeObject:deviceOrController];
++    [_pairs removeObjectForKey:deviceOrController];
++
++    for(id device in [[_pairs keyEnumerator] allObjects])
++        if([_pairs objectForKey:device] == deviceOrController)
++            [_pairs removeObjectForKey:device];
++}
++
++- (nullable id)controllerForDevice:(id)device
++{
++    return [_pairs objectForKey:device];
++}
++
++- (NSUInteger)numberOfPairs
++{
++    return [_pairs count];
++}
++
++- (BOOL)OE_isPaired:(id)deviceOrController
++{
++    return [_pairs objectForKey:deviceOrController] != nil || [[[_pairs objectEnumerator] allObjects] indexOfObjectIdenticalTo:deviceOrController] != NSNotFound;
++}
++
++/// Pairs a device and a controller of the same family if they are the only ones left in it.
++- (void)OE_pairOnlyPressed:(BOOL)onlyPressed
++{
++    NSSet<NSNumber *> *families = [NSSet setWithArray:[[_devices objectEnumerator] allObjects]];
++    for(NSNumber *family in families)
++    {
++        NSArray *(^candidates)(NSMapTable<id, NSNumber *> *) = ^(NSMapTable<id, NSNumber *> *table) {
++            NSMutableArray *ret = [NSMutableArray array];
++            for(id key in table)
++                if([[table objectForKey:key] isEqual:family] && ![self OE_isPaired:key] && (!onlyPressed || [self->_presses containsObject:key]))
++                    [ret addObject:key];
++            return ret;
++        };
++
++        NSArray *devices = candidates(_devices), *controllers = candidates(_controllers);
++        if([devices count] == 1 && [controllers count] == 1)
++            [_pairs setObject:controllers[0] forKey:devices[0]];
++    }
++}
++
++- (void)pairUniqueDevices
++{
++    [self OE_pairOnlyPressed:NO];
++}
++
++- (BOOL)notePress:(id)deviceOrController
++{
++    if([self OE_isPaired:deviceOrController]) return NO;
++    if([_devices objectForKey:deviceOrController] == nil && [_controllers objectForKey:deviceOrController] == nil) return NO;
++
++    [_presses addObject:deviceOrController];
++    return YES;
++}
++
++- (void)resolvePresses
++{
++    [self OE_pairOnlyPressed:YES];
++    [_presses removeAllObjects];
++}
++
++@end
++
++#pragma mark - Monitor
++
++static const NSTimeInterval OESettlingInterval     = 1.0;
++static const NSTimeInterval OEPressInterval        = 0.08;
++static const NSTimeInterval OEBatteryCheckInterval = 60.0;
++
++@interface OEDeviceManager ()
++- (void)OE_addDeviceHandler:(__kindof OEDeviceHandler *)handler;
++@end
++
++@implementation OEGameControllerMonitor {
++    __weak OEDeviceManager *_deviceManager;
++    BOOL _ownsInput;
++
++    OEGameControllerMatcher *_matcher;
++    NSMapTable<GCController *, OEGameController *> *_gameControllers;
++    NSMapTable<GCController *, OEGameControllerDeviceHandler *> *_inputHandlers;
++    NSHashTable<OEDeviceHandler *> *_deviceHandlers;
++    NSMapTable<OEDeviceHandler *, NSString *> *_batteryStatus;
++
++    NSTimer *_batteryTimer;
++}
++
++- (instancetype)initWithDeviceManager:(OEDeviceManager *)deviceManager ownsInput:(BOOL)ownsInput
++{
++    if((self = [super init]))
++    {
++        _deviceManager = deviceManager;
++        _ownsInput = ownsInput;
++        _matcher = [[OEGameControllerMatcher alloc] init];
++        _gameControllers = [NSMapTable strongToStrongObjectsMapTable];
++        _inputHandlers   = [NSMapTable strongToStrongObjectsMapTable];
++        _deviceHandlers  = [NSHashTable weakObjectsHashTable];
++        _batteryStatus   = [NSMapTable weakToStrongObjectsMapTable];
++
++        // As with HID, whether input counts while the app is in the background is up to the app.
++        [GCController setShouldMonitorBackgroundEvents:YES];
++
++        NSNotificationCenter *center = [NSNotificationCenter defaultCenter];
++        [center addObserver:self selector:@selector(OE_controllerDidConnect:) name:GCControllerDidConnectNotification object:nil];
++        [center addObserver:self selector:@selector(OE_controllerDidDisconnect:) name:GCControllerDidDisconnectNotification object:nil];
++        for(GCController *controller in [GCController controllers])
++            [self OE_addController:controller];
++
++        __weak __auto_type weakSelf = self;
++        _batteryTimer = [NSTimer scheduledTimerWithTimeInterval:OEBatteryCheckInterval repeats:YES block:^(NSTimer *timer) {
++            [weakSelf OE_checkBatteries];
++        }];
++        [_batteryTimer setTolerance:OEBatteryCheckInterval / 10];
++    }
++
++    return self;
++}
++
++- (void)dealloc
++{
++    [[NSNotificationCenter defaultCenter] removeObserver:self];
++    [_batteryTimer invalidate];
++}
++
++- (void)stop
++{
++    for(OEDeviceHandler *handler in [_deviceHandlers allObjects])
++        [handler rumbleWithStrongIntensity:0.0 weakIntensity:0.0];
++}
++
++- (BOOL)ownsInputOfDevice:(IOHIDDeviceRef)device
++{
++    return _ownsInput && [GCController supportsHIDDevice:device];
++}
++
++#pragma mark Controllers
++
++- (void)OE_controllerDidConnect:(NSNotification *)notification
++{
++    [self OE_addController:[notification object]];
++}
++
++- (void)OE_addController:(GCController *)controller
++{
++    if([controller isSnapshot] || [_gameControllers objectForKey:controller] != nil) return;
++
++    OEGameController *gameController = [[OEGameController alloc] initWithController:controller];
++    [_gameControllers setObject:gameController forKey:controller];
++
++    if(_ownsInput)
++    {
++        OEGameControllerDeviceHandler *handler = [[OEGameControllerDeviceHandler alloc] initWithGameController:gameController];
++        if(handler != nil)
++        {
++            [_inputHandlers setObject:handler forKey:controller];
++            [_deviceManager OE_addDeviceHandler:handler];
++        }
++    }
++    else
++    {
++        [_matcher addController:controller family:[gameController family]];
++
++        __weak __auto_type weakSelf = self;
++        __weak __auto_type weakController = controller;
++        for(GCControllerButtonInput *button in [self OE_faceButtonsOfController:controller])
++            [button setPressedChangedHandler:^(GCControllerButtonInput *input, float value, BOOL pressed) {
++                if(pressed) [weakSelf OE_notePress:weakController];
++            }];
++    }
++
++    [self OE_scheduleSettling];
++}
++
++- (NSArray<GCControllerButtonInput *> *)OE_faceButtonsOfController:(GCController *)controller
++{
++    GCExtendedGamepad *gamepad = [controller extendedGamepad];
++    if(gamepad == nil) return @[];
++    return @[ [gamepad buttonA], [gamepad buttonB], [gamepad buttonX], [gamepad buttonY] ];
++}
++
++- (void)OE_controllerDidDisconnect:(NSNotification *)notification
++{
++    GCController *controller = [notification object];
++    [_matcher remove:controller];
++
++    OEGameControllerDeviceHandler *inputHandler = [_inputHandlers objectForKey:controller];
++    if(inputHandler != nil)
++    {
++        [inputHandler releaseAllControls];
++        [_deviceManager OE_removeDeviceHandler:inputHandler];
++        [_inputHandlers removeObjectForKey:controller];
++    }
++
++    [_gameControllers removeObjectForKey:controller];
++    [self OE_updatePairs];
++    [self OE_scheduleSettling];
++}
++
++#pragma mark Device Handlers
++
++- (void)didAddDeviceHandler:(OEDeviceHandler *)handler
++{
++    [_deviceHandlers addObject:handler];
++
++    if(!_ownsInput && [handler isKindOfClass:[OEHIDDeviceHandler class]] && [GCController supportsHIDDevice:[(OEHIDDeviceHandler *)handler device]])
++        [_matcher addDevice:handler family:OEGameControllerFamilyForHIDDevice([handler vendorID], [handler productID])];
++
++    [self OE_scheduleSettling];
++}
++
++- (void)didRemoveDeviceHandler:(OEDeviceHandler *)handler
++{
++    [handler rumbleWithStrongIntensity:0.0 weakIntensity:0.0];
++    [handler setGameController:nil];
++    [_matcher remove:handler];
++    [_deviceHandlers removeObject:handler];
++    [self OE_scheduleSettling];
++}
++
++- (void)deviceHandler:(nullable OEDeviceHandler *)handler didReceiveEvent:(OEHIDEvent *)event
++{
++    if(!_ownsInput && handler != nil && [event type] == OEHIDEventTypeButton && ![event hasOffState])
++        [self OE_notePress:handler];
++}
++
++#pragma mark Pairing
++
++- (void)OE_notePress:(nullable id)deviceOrController
++{
++    if(deviceOrController == nil || ![_matcher notePress:deviceOrController]) return;
++
++    // Each press starts the wait over, so that both sides of it are always looked at together.
++    [NSObject cancelPreviousPerformRequestsWithTarget:self selector:@selector(OE_resolvePresses) object:nil];
++    [self performSelector:@selector(OE_resolvePresses) withObject:nil afterDelay:OEPressInterval inModes:@[ NSRunLoopCommonModes ]];
++}
++
++- (void)OE_resolvePresses
++{
++    [_matcher resolvePresses];
++    [self OE_updatePairs];
++}
++
++- (void)OE_scheduleSettling
++{
++    [NSObject cancelPreviousPerformRequestsWithTarget:self selector:@selector(OE_didSettle) object:nil];
++    [self performSelector:@selector(OE_didSettle) withObject:nil afterDelay:OESettlingInterval inModes:@[ NSRunLoopCommonModes ]];
++}
++
++- (void)OE_didSettle
++{
++    [_matcher pairUniqueDevices];
++    [self OE_updatePairs];
++
++    NSUInteger batteries = 0, motors = 0;
++    for(OEGameController *gameController in [_gameControllers objectEnumerator])
++    {
++        batteries += [gameController batteryState] != OEDeviceBatteryStateUnreported;
++        motors    += [gameController supportsRumble];
++    }
++    // Counts only: names and serial numbers could identify someone.
++    os_log(OS_LOG_DEFAULT, "Controllers: %lu used for input, %lu seen by Game Controller (%lu with battery, %lu with rumble), %lu paired. Input from %{public}s.",
++           [_deviceHandlers count], [_gameControllers count], batteries, motors, [_matcher numberOfPairs], _ownsInput ? "Game Controller" : "HID");
++}
++
++- (void)OE_updatePairs
++{
++    for(OEDeviceHandler *handler in [_deviceHandlers allObjects])
++    {
++        if([handler isKindOfClass:[OEGameControllerDeviceHandler class]]) continue;
++
++        GCController *controller = [_matcher controllerForDevice:handler];
++        OEGameController *gameController = controller != nil ? [_gameControllers objectForKey:controller] : nil;
++        if([handler gameController] == gameController) continue;
++
++        [handler setGameController:gameController];
++        [[NSNotificationCenter defaultCenter] postNotificationName:OEDeviceHandlerStatusDidChangeNotification object:handler];
++    }
++
++    [self OE_checkBatteries];
++}
++
++- (void)OE_checkBatteries
++{
++    for(OEDeviceHandler *handler in [_deviceHandlers allObjects])
++    {
++        OEDeviceBatteryState state = [handler batteryState];
++        CGFloat level = [handler batteryLevel];
++
++        NSString *status = [NSString stringWithFormat:@"%ld %ld", (long)state, lround(level * 100)];
++        if(![status isEqualToString:[_batteryStatus objectForKey:handler]])
++        {
++            [_batteryStatus setObject:status forKey:handler];
++            [[NSNotificationCenter defaultCenter] postNotificationName:OEDeviceHandlerStatusDidChangeNotification object:handler];
++        }
++
++        // Handlers that read the battery themselves also warn by themselves.
++        if([[[handler gameController] batteryWarning] shouldWarnForState:state level:level])
++            [[NSNotificationCenter defaultCenter] postNotificationName:OEDeviceHandlerDidReceiveLowBatteryWarningNotification object:handler];
++    }
++}
++
++@end
++
++NS_ASSUME_NONNULL_END
+diff --git a/OpenEmuSystem/OEGameControllerDeviceHandler.h b/OpenEmuSystem/OEGameControllerDeviceHandler.h
+new file mode 100644
+index 0000000..d172730
+--- /dev/null
++++ b/OpenEmuSystem/OEGameControllerDeviceHandler.h
+@@ -0,0 +1,52 @@
++/*
++ Copyright (c) 2026, OpenEmu Team
++
++ Redistribution and use in source and binary forms, with or without
++ modification, are permitted provided that the following conditions are met:
++     * Redistributions of source code must retain the above copyright
++       notice, this list of conditions and the following disclaimer.
++     * Redistributions in binary form must reproduce the above copyright
++       notice, this list of conditions and the following disclaimer in the
++       documentation and/or other materials provided with the distribution.
++     * Neither the name of the OpenEmu Team nor the
++       names of its contributors may be used to endorse or promote products
++       derived from this software without specific prior written permission.
++
++ THIS SOFTWARE IS PROVIDED BY OpenEmu Team ''AS IS'' AND ANY
++ EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
++ WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
++ DISCLAIMED. IN NO EVENT SHALL OpenEmu Team BE LIABLE FOR ANY
++ DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
++ (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
++  LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
++ ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
++ (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
++  SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
++ */
++
++#import <OpenEmuSystem/OEDeviceHandler.h>
++
++NS_ASSUME_NONNULL_BEGIN
++
++@class OEGameController;
++
++/// A controller whose input comes from Game Controller. It has the same controls as the controller has
++/// through HID, so it works with the same bindings.
++@interface OEGameControllerDeviceHandler : OEDeviceHandler
++
++/// Returns nil for controllers without the controls of a gamepad, such as remotes.
++- (nullable instancetype)initWithGameController:(OEGameController *)gameController;
++
++/// Whether a unique identifier belongs to one of these.
+++ (BOOL)isGameControllerIdentifier:(NSString *)uniqueIdentifier;
++
++/// Stands for a controller that the app handles, in the process that runs the game.
++- (instancetype)initWithRemoteIdentifier:(NSString *)uniqueIdentifier;
++
++/// Sends an event for every control that changed since the last time.
++- (void)updateControls;
++- (void)releaseAllControls;
++
++@end
++
++NS_ASSUME_NONNULL_END
+diff --git a/OpenEmuSystem/OEGameControllerDeviceHandler.m b/OpenEmuSystem/OEGameControllerDeviceHandler.m
+new file mode 100644
+index 0000000..8062f40
+--- /dev/null
++++ b/OpenEmuSystem/OEGameControllerDeviceHandler.m
+@@ -0,0 +1,334 @@
++/*
++ Copyright (c) 2026, OpenEmu Team
++
++ Redistribution and use in source and binary forms, with or without
++ modification, are permitted provided that the following conditions are met:
++     * Redistributions of source code must retain the above copyright
++       notice, this list of conditions and the following disclaimer.
++     * Redistributions in binary form must reproduce the above copyright
++       notice, this list of conditions and the following disclaimer in the
++       documentation and/or other materials provided with the distribution.
++     * Neither the name of the OpenEmu Team nor the
++       names of its contributors may be used to endorse or promote products
++       derived from this software without specific prior written permission.
++
++ THIS SOFTWARE IS PROVIDED BY OpenEmu Team ''AS IS'' AND ANY
++ EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
++ WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
++ DISCLAIMED. IN NO EVENT SHALL OpenEmu Team BE LIABLE FOR ANY
++ DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
++ (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
++  LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
++ ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
++ (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
++  SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
++ */
++
++#import "OEGameControllerDeviceHandler.h"
++#import "OEGameController.h"
++#import "OEControllerDescription_Internal.h"
++#import "OEDeviceManager.h"
++#import "OEHIDEvent_Internal.h"
++
++NS_ASSUME_NONNULL_BEGIN
++
++static NSString *const OEGameControllerIdentifierPrefix = @"OEGameController-";
++
++// Controllers without a layout of their own in the controller database use the one of the Xbox 360
++// controller, but keep their own saved bindings through this made-up vendor and product.
++static const NSUInteger OEGenericVendorID  = 0xFFFF;
++static const NSUInteger OEGenericProductID = 0x4743;
++
++/// Reads the value of a control: -1 to 1 for sticks, 0 to 1 for the rest.
++typedef CGFloat (^OEControlReader)(void);
++
++@interface OEDeviceHandler ()
++@property(readwrite) NSUInteger deviceIdentifier;
++@end
++
++@implementation OEGameControllerDeviceHandler {
++    NSString *_uniqueIdentifier;
++    NSUInteger _lastCookie;
++    /// Each makes the current event of one control.
++    NSMutableArray<OEHIDEvent *(^)(NSTimeInterval timestamp)> *_eventReaders;
++    NSMutableDictionary<NSNumber *, OEHIDEvent *> *_latestEvents;
++}
++
+++ (BOOL)isGameControllerIdentifier:(NSString *)uniqueIdentifier
++{
++    return [uniqueIdentifier hasPrefix:OEGameControllerIdentifierPrefix];
++}
++
++- (instancetype)initWithRemoteIdentifier:(NSString *)uniqueIdentifier
++{
++    if((self = [super initWithDeviceDescription:nil]))
++    {
++        _uniqueIdentifier = [uniqueIdentifier copy];
++        // Out of the way of the identifiers that the device manager gives to HID devices.
++        [self setDeviceIdentifier:0x10000 + [[uniqueIdentifier substringFromIndex:[OEGameControllerIdentifierPrefix length]] integerValue]];
++    }
++
++    return self;
++}
++
++- (nullable instancetype)initWithGameController:(OEGameController *)gameController
++{
++    GCExtendedGamepad *gamepad = [[gameController controller] extendedGamepad];
++    if(gamepad == nil) return nil;
++
++    if((self = [super initWithDeviceDescription:[[self class] OE_deviceDescriptionForGameController:gameController]]))
++    {
++        static NSUInteger lastIdentifier = 0;
++        _uniqueIdentifier = [OEGameControllerIdentifierPrefix stringByAppendingFormat:@"%lu", ++lastIdentifier];
++        _eventReaders = [NSMutableArray array];
++        _latestEvents = [NSMutableDictionary dictionary];
++        [self setGameController:gameController];
++        [self OE_setUpControlsWithGamepad:gamepad];
++
++        __weak __auto_type weakSelf = self;
++        if(@available(macOS 13.0, *))
++            [gamepad setValueDidChangeHandler:^(GCPhysicalInputProfile *profile, GCControllerElement *element) {
++                [weakSelf updateControls];
++            }];
++        else
++            [gamepad setValueChangedHandler:^(GCExtendedGamepad *changedGamepad, GCControllerElement *element) {
++                [weakSelf updateControls];
++            }];
++    }
++
++    return self;
++}
++
+++ (OEDeviceDescription *)OE_deviceDescriptionForGameController:(OEGameController *)gameController
++{
++    NSUInteger vendorID, productID;
++    switch([gameController family])
++    {
++        case OEGameControllerFamilyDualShock4 : vendorID = 0x054C; productID = 0x05C4; break;
++        case OEGameControllerFamilyDualSense  : vendorID = 0x054C; productID = 0x0CE6; break;
++        case OEGameControllerFamilySwitchPro  : vendorID = 0x057E; productID = 0x2009; break;
++        case OEGameControllerFamilyXbox :
++            vendorID = 0x045E;
++            productID = [[[gameController controller] physicalInputProfile] buttons][GCInputButtonShare] != nil ? 0x0B13 : 0x02FD;
++            break;
++        case OEGameControllerFamilyOther :
++        {
++            OEControllerDescription *layout = [OEControllerDescription OE_controllerDescriptionForVendorID:0x045E productID:0x028E product:@""];
++            NSString *name = [[gameController controller] vendorName] ?: @"Game Controller";
++            return [layout OE_addDeviceDescriptionWithVendorID:OEGenericVendorID productID:OEGenericProductID product:name cookie:0];
++        }
++    }
++
++    OEControllerDescription *layout = [OEControllerDescription OE_controllerDescriptionForVendorID:vendorID productID:productID product:@""];
++    return [layout deviceDescriptionForVendorID:vendorID productID:productID cookie:0];
++}
++
++#pragma mark - Controls
++
++- (void)OE_setUpControlsWithGamepad:(GCExtendedGamepad *)gamepad
++{
++    OEControlReader (^button)(GCControllerButtonInput *_Nullable) = ^OEControlReader(GCControllerButtonInput *_Nullable input) {
++        return input == nil ? nil : ^CGFloat { return [input isPressed]; };
++    };
++    OEControlReader (^trigger)(GCControllerButtonInput *) = ^OEControlReader(GCControllerButtonInput *input) {
++        return ^CGFloat { return [input value]; };
++    };
++    // HID devices count down as positive, Game Controller counts up.
++    OEControlReader (^axis)(GCControllerAxisInput *, BOOL) = ^OEControlReader(GCControllerAxisInput *input, BOOL inverted) {
++        return ^CGFloat { return inverted ? -[input value] : [input value]; };
++    };
++
++    GCControllerDirectionPad *dpad = [gamepad dpad];
++    if(![self OE_addHatSwitch:@"DPad" directionPad:dpad])
++    {
++        [self OE_addControl:@[ @"DPadUp" ]    reader:button([dpad up])];
++        [self OE_addControl:@[ @"DPadDown" ]  reader:button([dpad down])];
++        [self OE_addControl:@[ @"DPadLeft" ]  reader:button([dpad left])];
++        [self OE_addControl:@[ @"DPadRight" ] reader:button([dpad right])];
++    }
++
++    [self OE_addControl:@[ @"LeftAnalogX" ]  reader:axis([[gamepad leftThumbstick] xAxis], NO)];
++    [self OE_addControl:@[ @"LeftAnalogY" ]  reader:axis([[gamepad leftThumbstick] yAxis], YES)];
++    [self OE_addControl:@[ @"RightAnalogX" ] reader:axis([[gamepad rightThumbstick] xAxis], NO)];
++    [self OE_addControl:@[ @"RightAnalogY" ] reader:axis([[gamepad rightThumbstick] yAxis], YES)];
++
++    // The first name is the one PlayStation controllers use.
++    NSDictionary<NSString *, NSArray<NSString *> *> *faceButtons = @{
++        @"A" : @[ @"ButtonCross", @"ButtonA" ], @"B" : @[ @"ButtonCircle",   @"ButtonB" ],
++        @"X" : @[ @"ButtonSquare", @"ButtonX" ], @"Y" : @[ @"ButtonTriangle", @"ButtonY" ],
++    };
++    NSDictionary<NSString *, GCControllerButtonInput *> *faceInputs = @{
++        @"A" : [gamepad buttonA], @"B" : [gamepad buttonB], @"X" : [gamepad buttonX], @"Y" : [gamepad buttonY],
++    };
++    [faceInputs enumerateKeysAndObjectsUsingBlock:^(NSString *name, GCControllerButtonInput *input, BOOL *stop) {
++        [self OE_addControl:faceButtons[[self OE_labelOfFaceButton:input] ?: name] reader:button(input)];
++    }];
++
++    [self OE_addControl:@[ @"ButtonL1", @"ButtonLeftShoulder",  @"ButtonL" ] reader:button([gamepad leftShoulder])];
++    [self OE_addControl:@[ @"ButtonR1", @"ButtonRightShoulder", @"ButtonR" ] reader:button([gamepad rightShoulder])];
++    [self OE_addControl:@[ @"ButtonL2", @"ButtonLeftTrigger",  @"ButtonZL" ] reader:trigger([gamepad leftTrigger])];
++    [self OE_addControl:@[ @"ButtonR2", @"ButtonRightTrigger", @"ButtonZR" ] reader:trigger([gamepad rightTrigger])];
++    // PlayStation controllers report their triggers a second time, as buttons.
++    [self OE_addControl:@[ @"ButtonL2Button" ] reader:button([gamepad leftTrigger])];
++    [self OE_addControl:@[ @"ButtonR2Button" ] reader:button([gamepad rightTrigger])];
++    [self OE_addControl:@[ @"ButtonL3", @"ButtonLeftAnalog" ]  reader:button([gamepad leftThumbstickButton])];
++    [self OE_addControl:@[ @"ButtonR3", @"ButtonRightAnalog" ] reader:button([gamepad rightThumbstickButton])];
++
++    // Game Controller calls the button on the right "menu", and the one on the left "options".
++    [self OE_addControl:@[ @"ButtonMenu", @"ButtonPlus", @"ButtonStart", @"ButtonOptions" ] reader:button([gamepad buttonMenu])];
++    [self OE_addControl:@[ @"ButtonCreate", @"ButtonView", @"ButtonMinus", @"ButtonBack", @"ButtonShare" ] reader:button([gamepad buttonOptions])];
++    [self OE_addControl:@[ @"ButtonHome", @"ButtonXbox" ] reader:button([gamepad buttonHome])];
++
++    NSDictionary<NSString *, GCControllerButtonInput *> *buttons = [gamepad buttons];
++    [self OE_addControl:@[ @"ButtonShare" ] reader:button(buttons[GCInputButtonShare])];
++    [self OE_addControl:@[ @"ButtonTouchpad" ] reader:button(buttons[GCInputDualShockTouchpadButton])];
++}
++
++/// Nintendo controllers have A and B, and X and Y, the other way around. What is printed on the button
++/// is what the controls are named after.
++- (nullable NSString *)OE_labelOfFaceButton:(GCControllerButtonInput *)input
++{
++    NSString *symbol = [input unmappedSfSymbolsName] ?: [input sfSymbolsName];
++    NSString *label = [[[symbol componentsSeparatedByString:@"."] firstObject] uppercaseString];
++    return [@[ @"A", @"B", @"X", @"Y" ] containsObject:label] ? label : nil;
++}
++
++- (nullable NSDictionary<NSString *, id> *)OE_representationOfControl:(NSString *)identifier
++{
++    return (id)[OEControllerDescription OE_representationForControllerDescription:[self controllerDescription]][identifier];
++}
++
++/// Adds the first control that the controller has by any of the names.
++- (void)OE_addControl:(NSArray<NSString *> *)names reader:(nullable OEControlReader)reader
++{
++    if(reader == nil) return;
++
++    for(NSString *name in names)
++    {
++        NSString *identifier = [[[self controllerDescription] identifier] stringByAppendingString:name];
++        NSDictionary<NSString *, id> *representation = [self OE_representationOfControl:identifier];
++        if(representation == nil) continue;
++
++        for(OEControlDescription *control in [[self controllerDescription] controls])
++            if([[control identifier] isEqualToString:identifier]) return;
++
++        OEHIDEventType type = OEHIDEventTypeFromNSString(representation[@"Type"]);
++        NSUInteger usage = OEUsageFromUsageStringWithType(representation[@"Usage"], type);
++        NSUInteger cookie = ++_lastCookie;
++        __weak __auto_type weakSelf = self;
++        OEHIDEvent *(^makeEvent)(NSTimeInterval, CGFloat);
++
++        switch(type)
++        {
++            case OEHIDEventTypeButton :
++            {
++                makeEvent = ^(NSTimeInterval timestamp, CGFloat value) {
++                    return [OEHIDEvent buttonEventWithDeviceHandler:weakSelf timestamp:timestamp buttonNumber:usage state:value > 0.0 ? OEHIDEventStateOn : OEHIDEventStateOff cookie:cookie];
++                };
++                break;
++            }
++            case OEHIDEventTypeTrigger :
++            {
++                makeEvent = ^(NSTimeInterval timestamp, CGFloat value) {
++                    value = [weakSelf applyDeadZoneToScaledValue:value forAxis:usage controlCookie:cookie];
++                    return [OEHIDEvent triggerEventWithDeviceHandler:weakSelf timestamp:timestamp axis:usage value:value cookie:cookie];
++                };
++                break;
++            }
++            case OEHIDEventTypeAxis :
++            {
++                makeEvent = ^(NSTimeInterval timestamp, CGFloat value) {
++                    value = [weakSelf applyDeadZoneToScaledValue:value forAxis:usage controlCookie:cookie];
++                    return [OEHIDEvent axisEventWithDeviceHandler:weakSelf timestamp:timestamp axis:usage value:value cookie:cookie];
++                };
++                break;
++            }
++            default :
++                return;
++        }
++
++        OEHIDEvent *genericEvent = [makeEvent(0.0, 1.0) eventWithDeviceHandler:nil];
++        if(type == OEHIDEventTypeAxis) genericEvent = [genericEvent nullEvent];
++
++        [self OE_addControlWithIdentifier:identifier representation:representation genericEvent:genericEvent reader:^(NSTimeInterval timestamp) {
++            return makeEvent(timestamp, reader());
++        }];
++        return;
++    }
++}
++
++- (BOOL)OE_addHatSwitch:(NSString *)name directionPad:(GCControllerDirectionPad *)directionPad
++{
++    NSString *identifier = [[[self controllerDescription] identifier] stringByAppendingString:name];
++    NSDictionary<NSString *, id> *representation = [self OE_representationOfControl:identifier];
++    if(representation == nil || OEHIDEventTypeFromNSString(representation[@"Type"]) != OEHIDEventTypeHatSwitch) return NO;
++
++    NSUInteger cookie = ++_lastCookie;
++    __weak __auto_type weakSelf = self;
++    OEHIDEvent *(^makeEvent)(NSTimeInterval, OEHIDEventHatDirection) = ^(NSTimeInterval timestamp, OEHIDEventHatDirection direction) {
++        return [OEHIDEvent hatSwitchEventWithDeviceHandler:weakSelf timestamp:timestamp type:OEHIDEventHatSwitchType8Ways direction:direction cookie:cookie];
++    };
++
++    [self OE_addControlWithIdentifier:identifier representation:representation genericEvent:[makeEvent(0.0, OEHIDEventHatDirectionNull) eventWithDeviceHandler:nil] reader:^(NSTimeInterval timestamp) {
++        OEHIDEventHatDirection direction = OEHIDEventHatDirectionNull;
++        if([[directionPad up] isPressed])    direction |= OEHIDEventHatDirectionNorth;
++        if([[directionPad down] isPressed])  direction |= OEHIDEventHatDirectionSouth;
++        if([[directionPad left] isPressed])  direction |= OEHIDEventHatDirectionWest;
++        if([[directionPad right] isPressed]) direction |= OEHIDEventHatDirectionEast;
++        return makeEvent(timestamp, direction);
++    }];
++    return YES;
++}
++
++- (void)OE_addControlWithIdentifier:(NSString *)identifier representation:(NSDictionary<NSString *, id> *)representation genericEvent:(OEHIDEvent *)genericEvent reader:(OEHIDEvent *(^)(NSTimeInterval))reader
++{
++    [[self controllerDescription] addControlWithIdentifier:identifier name:representation[@"Name"] event:genericEvent valueRepresentations:representation[@"Values"]];
++    _latestEvents[@([genericEvent cookie])] = [[genericEvent nullEvent] eventWithDeviceHandler:self];
++    [_eventReaders addObject:[reader copy]];
++}
++
++- (void)updateControls
++{
++    NSTimeInterval timestamp = [[NSProcessInfo processInfo] systemUptime];
++    for(OEHIDEvent *(^reader)(NSTimeInterval) in _eventReaders)
++        [self OE_dispatchEvent:reader(timestamp)];
++}
++
++- (void)releaseAllControls
++{
++    for(OEHIDEvent *event in [_latestEvents allValues])
++        [self OE_dispatchEvent:[event nullEvent]];
++
++    // The events hold on to this object.
++    [_latestEvents removeAllObjects];
++    [_eventReaders removeAllObjects];
++}
++
++- (void)OE_dispatchEvent:(OEHIDEvent *)event
++{
++    NSNumber *cookie = @([event cookie]);
++    OEHIDEvent *existingEvent = _latestEvents[cookie];
++    if([event isEqualToEvent:existingEvent]) return;
++
++    if([event isAxisDirectionOppositeToEvent:existingEvent])
++        [[OEDeviceManager sharedDeviceManager] deviceHandler:self didReceiveEvent:[event axisEventWithDirection:OEHIDEventAxisDirectionNull]];
++
++    _latestEvents[cookie] = event;
++    [[OEDeviceManager sharedDeviceManager] deviceHandler:self didReceiveEvent:event];
++}
++
++#pragma mark - Properties
++
++- (NSString *)uniqueIdentifier
++{
++    return _uniqueIdentifier;
++}
++
++- (NSString *)product
++{
++    return [[self deviceDescription] product];
++}
++
++@end
++
++NS_ASSUME_NONNULL_END
+diff --git a/OpenEmuSystem/OEHIDDeviceHandler.m b/OpenEmuSystem/OEHIDDeviceHandler.m
+index df1207a..5097087 100644
+--- a/OpenEmuSystem/OEHIDDeviceHandler.m
++++ b/OpenEmuSystem/OEHIDDeviceHandler.m
+@@ -32,6 +32,7 @@
+ #import "OEDeviceManager.h"
+ #import "OEDeviceManager_Internal.h"
+ #import "OEHIDDeviceParser.h"
++#import "OEGameController.h"
+ #import <IOKit/usb/USBSpec.h>
+ 
+ NS_ASSUME_NONNULL_BEGIN
+@@ -253,6 +254,21 @@ - (io_service_t)serviceRef
+ //    return YES;
+ //}
+ 
++- (BOOL)supportsRumble
++{
++    return [super supportsRumble] || [self supportsForceFeedback];
++}
++
++- (void)rumbleWithStrongIntensity:(CGFloat)strongIntensity weakIntensity:(CGFloat)weakIntensity
++{
++    if([super supportsRumble])
++        [super rumbleWithStrongIntensity:strongIntensity weakIntensity:weakIntensity];
++    else if(strongIntensity > 0.0 || weakIntensity > 0.0)
++        [self forceFeedbackWithStrongIntensity:strongIntensity weakIntensity:weakIntensity];
++    else if(_effectRef != NULL)
++        FFEffectStop(_effectRef);
++}
++
+ - (void)forceFeedbackWithStrongIntensity:(CGFloat)strongIntensity weakIntensity:(CGFloat)weakIntensity
+ {
+     if(_ffDevice == NULL)
+@@ -337,6 +353,7 @@ - (void)disableForceFeedback
+     FFDeviceReleaseEffect(_ffDevice, _effectRef);
+     FFReleaseDevice(_ffDevice);
+     _ffDevice = NULL;
++    _effectRef = NULL;
+ }
+ 
+ - (void)OE_setUpInitialEvents;
+diff --git a/OpenEmuSystem/OEHIDEvent.h b/OpenEmuSystem/OEHIDEvent.h
+index 207d27b..7ada383 100644
+--- a/OpenEmuSystem/OEHIDEvent.h
++++ b/OpenEmuSystem/OEHIDEvent.h
+@@ -91,6 +91,10 @@ enum {
+ @property(readonly) OEHIDEventType          type;
+ @property(readonly) BOOL                    hasOffState;
+ 
++/// Whether only the app receives events from this event's device, and sends them on to the process that runs
++/// the game. That process reads all other devices by itself.
++@property(readonly) BOOL                    isDeliveredByApp;
++
+ // Axis event or Trigger event
+ @property(readonly) OEHIDEventAxis          axis;              // Axis and Trigger
+ @property(readonly) OEHIDEventAxisDirection direction;         // Axis and Trigger (only Null and Positive for Trigger)
+diff --git a/OpenEmuSystem/OEHIDEvent.m b/OpenEmuSystem/OEHIDEvent.m
+index 6a8d29f..f84861e 100644
+--- a/OpenEmuSystem/OEHIDEvent.m
++++ b/OpenEmuSystem/OEHIDEvent.m
+@@ -25,6 +25,7 @@
+  */
+ 
+ #import <objc/runtime.h>
++#import "OEGameControllerDeviceHandler.h"
+ #import "OEHIDEvent.h"
+ #import "OEDeviceHandler.h"
+ #import "OEDeviceManager.h"
+@@ -591,7 +592,7 @@ + (instancetype)triggerEventWithDeviceHandler:(OEDeviceHandler *)aDeviceHandler
+     ret->_data.axis.axis = axis;
+ 
+     value = OE_CLAMP(0.0, value, 1.0);
+-    ret->_data.axis.direction = _OEFloatEqual(ret->_data.axis.value, 0.0) ? OEHIDEventAxisDirectionNull : OEHIDEventAxisDirectionPositive;
++    ret->_data.axis.direction = _OEFloatEqual(value, 0.0) ? OEHIDEventAxisDirectionNull : OEHIDEventAxisDirectionPositive;
+     ret->_data.axis.value     = value;
+ 
+     return ret;
+@@ -894,6 +895,11 @@ - (NSUInteger)usage
+     return 0;
+ }
+ 
++- (BOOL)isDeliveredByApp
++{
++    return _type == OEHIDEventTypeKeyboard || [_deviceHandler isKindOfClass:[OEGameControllerDeviceHandler class]];
++}
++
+ - (BOOL)hasOffState
+ {
+     BOOL ret = YES;
+@@ -1278,6 +1284,7 @@ - (BOOL)isAxisDirectionOppositeToEvent:(OEHIDEvent *)anObject;
+ static NSString *OEHIDEventCookieKey             = @"OEHIDEventCookie";
+ static NSString *OEHIDEventAxisKey               = @"OEHIDEventAxis";
+ static NSString *OEHIDEventDirectionKey          = @"OEHIDEventDirection";
++static NSString *OEHIDEventAxisValueKey          = @"OEHIDEventAxisValue";
+ static NSString *OEHIDEventButtonNumberKey       = @"OEHIDEventButtonNumber";
+ static NSString *OEHIDEventStateKey              = @"OEHIDEventState";
+ static NSString *OEHIDEventHatSwitchTypeKey      = @"OEHIDEventHatSwitchType";
+@@ -1364,6 +1371,7 @@ - (instancetype)initWithCoder:(NSCoder *)decoder
+             case OEHIDEventTypeTrigger :
+                 _data.axis.axis               = [decoder decodeIntegerForKey:OEHIDEventAxisKey];
+                 _data.axis.direction          = [decoder decodeIntegerForKey:OEHIDEventDirectionKey];
++                _data.axis.value              = [decoder decodeDoubleForKey:OEHIDEventAxisValueKey];
+                 break;
+             case OEHIDEventTypeButton :
+                 _data.button.buttonNumber     = [decoder decodeIntegerForKey:OEHIDEventButtonNumberKey];
+@@ -1397,6 +1405,7 @@ - (void)encodeWithCoder:(NSCoder *)encoder
+         case OEHIDEventTypeTrigger :
+             [encoder encodeInteger:[self axis]          forKey:OEHIDEventAxisKey];
+             [encoder encodeInteger:[self direction]     forKey:OEHIDEventDirectionKey];
++            [encoder encodeDouble:[self value]          forKey:OEHIDEventAxisValueKey];
+             break;
+         case OEHIDEventTypeButton :
+             [encoder encodeInteger:[self buttonNumber]  forKey:OEHIDEventButtonNumberKey];
+@@ -1428,6 +1437,7 @@ - (instancetype)nullEvent;
+         case OEHIDEventTypeAxis :
+         case OEHIDEventTypeTrigger :
+             event->_data.axis.direction = OEHIDEventAxisDirectionNull;
++            event->_data.axis.value = 0.0;
+             break;
+         case OEHIDEventTypeButton :
+             event->_data.button.state = OEHIDEventStateOff;
+diff --git a/OpenEmuSystem/OEWiimoteHIDDeviceHandler.m b/OpenEmuSystem/OEWiimoteHIDDeviceHandler.m
+index 52b8506..1636a82 100644
+--- a/OpenEmuSystem/OEWiimoteHIDDeviceHandler.m
++++ b/OpenEmuSystem/OEWiimoteHIDDeviceHandler.m
+@@ -282,6 +282,7 @@ @implementation OEWiimoteHIDDeviceHandler {
+ 
+     // Value from 0-4.
+     uint8_t _batteryLevel;
++    BOOL _hasBatteryLevel;
+     BOOL _charging;
+     BOOL _pluggedIn;
+ 
+@@ -366,6 +367,28 @@ - (void)disconnect
+     OEWiimoteRumbleAndLEDMask = OEWiimoteDeviceHandlerLEDAll | OEWiimoteRumbleMask,
+ };
+ 
++- (OEDeviceBatteryState)batteryState
++{
++    if(!_hasBatteryLevel) return OEDeviceBatteryStateUnreported;
++    return _charging ? OEDeviceBatteryStateCharging : OEDeviceBatteryStateDischarging;
++}
++
++- (CGFloat)batteryLevel
++{
++    return MIN(_batteryLevel, 4) / 4.0;
++}
++
++- (BOOL)supportsRumble
++{
++    return YES;
++}
++
++- (void)rumbleWithStrongIntensity:(CGFloat)strongIntensity weakIntensity:(CGFloat)weakIntensity
++{
++    // The motor is either on or off.
++    [self setRumbleActivated:MAX(strongIntensity, weakIntensity) > 0.1];
++}
++
+ - (void)setRumbleActivated:(BOOL)value
+ {
+     value = !!value;
+@@ -658,6 +681,7 @@ - (void)OE_synchronizeRumbleAndLEDStatus
+ 
+ - (void)OE_checkBatteryLevel
+ {
++    _hasBatteryLevel = YES;
+     if(_batteryLevel < 1 && !_charging)
+     {
+         if(!_lowBatteryWarning)
