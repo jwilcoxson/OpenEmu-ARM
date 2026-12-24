@@ -54,16 +54,17 @@ final class OEDBImage: OEDBItem {
             return nil
         }
         
-        var result: [String : Any] = ["URL" : url]
+        guard let tempInfo = prepareImage(with: image)
+        else { return nil }
         
-        let tempInfo = prepareImage(with: image)
+        var result: [String : Any] = ["URL" : url]
         result.merge(tempInfo) { (old, _) in old }
         
         return result
     }
     
     @nonobjc
-    class func prepareImage(with image: NSImage) -> [String : Any] {
+    class func prepareImage(with image: NSImage) -> [String : Any]? {
         
         var result: [String : Any] = [:]
         
@@ -97,20 +98,24 @@ final class OEDBImage: OEDBItem {
         
         guard let imageRep = imageRep else {
             DLog("Could not draw NSImage in NSBitmapimage rep, exiting…")
-            return result
+            return nil
         }
         
-        let data = imageRep.representation(using: type, properties: properties)
+        guard let data = imageRep.representation(using: type, properties: properties)
+        else {
+            DLog("Could not encode image data, exiting…")
+            return nil
+        }
         
         let coverFolderURL = OELibraryDatabase.default!.coverFolderURL
         let imageURL = URL(string: fileName, relativeTo: coverFolderURL)!
         
         do {
-            try data?.write(to: imageURL, options: .atomic)
+            try data.write(to: imageURL, options: .atomic)
         } catch {
             try? FileManager.default.removeItem(at: imageURL)
             DLog("Failed to write image file! Exiting…")
-            return result
+            return nil
         }
         
         result["width"]        = imageSize.width
@@ -196,14 +201,18 @@ final class OEDBImage: OEDBItem {
             return nil
         }
         
-        let data = imageRep.representation(using: type, properties: properties)
+        guard let data = imageRep.representation(using: type, properties: properties)
+        else {
+            DLog("Could not encode image data, exiting…")
+            return nil
+        }
         
         // TODO: get database from context
         let coverFolderURL = OELibraryDatabase.default!.coverFolderURL
         let imageURL = URL(string: fileName, relativeTo: coverFolderURL)!
         
         do {
-            try data?.write(to: imageURL, options: .atomic)
+            try data.write(to: imageURL, options: .atomic)
         } catch {
             try? FileManager.default.removeItem(at: imageURL)
             DLog("Failed to write image file! Exiting…")
