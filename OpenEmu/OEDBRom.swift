@@ -204,7 +204,9 @@ final class OEDBRom: OEDBItem {
     func removeMissingStates() {
         var needsSave = false
         for state in saveStates {
-            needsSave = needsSave || state.deleteAndRemoveFilesIfInvalid()
+            if state.deleteAndRemoveFilesIfInvalid() {
+                needsSave = true
+            }
         }
         if needsSave {
             save()
@@ -236,6 +238,24 @@ final class OEDBRom: OEDBItem {
         return (try? url?.checkResourceIsReachable()) ?? false
     }
     
+    /// The folder containing the rom, if it is a game's own subfolder (`roms/<system>/<game>/`) that no other rom in the library uses.
+    ///
+    /// Returns `nil` for the roms folder itself and for a system's folder: those hold other games.
+    func exclusiveSubfolder(in romsFolderURL: URL) -> URL? {
+        guard let folder = url?.absoluteURL.deletingLastPathComponent().standardized,
+              folder.isSubpath(of: romsFolderURL),
+              folder.pathComponents.count >= romsFolderURL.absoluteURL.standardized.pathComponents.count + 2,
+              let folderLocation = folder.url(relativeTo: romsFolderURL)?.relativeString
+        else { return nil }
+        
+        let fetchRequest = Self.fetchRequest()
+        fetchRequest.predicate = NSPredicate(format: "location BEGINSWITH %@ AND SELF != %@", folderLocation, self)
+        
+        // If the lookup fails, assume that the folder is shared.
+        guard let count = try? managedObjectContext?.count(for: fetchRequest), count == 0 else { return nil }
+        return folder
+    }
+    
     func delete(moveToTrash: Bool, keepSaveStates: Bool) {
         
         if moveToTrash,
@@ -253,22 +273,10 @@ final class OEDBRom: OEDBItem {
             
             if count == 1 {
                 if let file = try? OEFile(url: url) {
-                    var willDeleteSubFolder = false
-                    
-                    // Delete game in subfolder in system's folder if system supports discs with descriptor file
-                    if let systemPlugin = game?.system?.plugin,
-                       systemPlugin.supportsDiscsWithDescriptorFile {
-                        let truncatedFolderPath = file.fileURL.deletingLastPathComponent().deletingLastPathComponent().absoluteString
-                        let isFileInSubFolder = truncatedFolderPath != libraryDatabase.romsFolderURL?.absoluteString
-                        
-                        // Games of systems that support discs are now copied to subfolders with their referenced files, so delete the whole subfolder. Else, handle legacy case.
-                        if isFileInSubFolder {
-                            willDeleteSubFolder = true
-                        }
-                    }
-                    
-                    if willDeleteSubFolder {
-                        NSWorkspace.shared.recycle([file.fileURL.deletingLastPathComponent()])
+                    // Games of systems that support discs are copied to subfolders with their referenced files, so delete the whole subfolder. Else, handle legacy case.
+                    if game?.system?.plugin?.supportsDiscsWithDescriptorFile == true,
+                       let folder = exclusiveSubfolder(in: romsFolderURL) {
+                        NSWorkspace.shared.recycle([folder])
                     } else {
                         NSWorkspace.shared.recycle(file.allFileURLs)
                     }
@@ -309,6 +317,14 @@ final class OEDBRom: OEDBItem {
                 resourceValues.isUserImmutable = false
                 try? url.setResourceValues(resourceValues)
             }
+            // Lock original file again, also if copying fails
+            defer {
+                if romFileLocked {
+                    var resourceValues = URLResourceValues()
+                    resourceValues.isUserImmutable = true
+                    try? url.setResourceValues(resourceValues)
+                }
+            }
             
             let fullName = url.lastPathComponent as NSString
             let pathExtension = fullName.pathExtension
@@ -338,23 +354,10 @@ final class OEDBRom: OEDBItem {
                 return unsortedFolder.appendingPathComponent(newName)
             }
             
-            do {
-                let file = try? OEFile(url: url)
-                let copiedFile = try file?.copyingFile(to: romURL)
-                if copiedFile != nil {
-                    // Lock original file again
-                    if romFileLocked {
-                        var resourceValues = URLResourceValues()
-                        resourceValues.isUserImmutable = true
-                        try? url.setResourceValues(resourceValues)
-                    }
-                    
-                    self.url = romURL
-                    DLog("New URL: \(romURL)")
-                }
-            } catch {
-                return false
-            }
+            _ = try OEFile(url: url).copyingFile(to: romURL)
+            
+            self.url = romURL
+            DLog("New URL: \(romURL)")
         }
         return true
     }
