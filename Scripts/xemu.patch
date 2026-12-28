@@ -1,3 +1,354 @@
+diff --git a/hw/xbox/nv2a/pgraph/gl/renderer.c b/hw/xbox/nv2a/pgraph/gl/renderer.c
+index 68ebc50..a534c4c 100644
+--- a/hw/xbox/nv2a/pgraph/gl/renderer.c
++++ b/hw/xbox/nv2a/pgraph/gl/renderer.c
+@@ -47,6 +47,8 @@ static void early_context_init(void)
+     glo_set_current(g_nv2a_context_display);
+ }
+ 
++extern int xemu_libretro_native_2d; /* ui/libretro.c */
++
+ static void pgraph_gl_init(NV2AState *d, Error **errp)
+ {
+     PGRAPHState *pg = &d->pgraph;
+@@ -82,6 +84,12 @@ static void pgraph_gl_init(NV2AState *d, Error **errp)
+     glGetFloatv(GL_ALIASED_LINE_WIDTH_RANGE, r->supported_aliased_line_width_range);
+ 
+     pgraph_gl_init_surfaces(pg);
++#ifdef __APPLE__
++    /* XEMU_GEOMETRY_SHADERS brings them back, to compare */
++    pgraph_glsl_set_no_geom_triangles((pg->surface_scale_factor == 1 ||
++                                       !qatomic_read(&xemu_libretro_native_2d)) &&
++                                      !getenv("XEMU_GEOMETRY_SHADERS"));
++#endif
+     pgraph_gl_init_reports(d);
+     pgraph_gl_init_textures(d);
+     pgraph_gl_init_buffers(d);
+diff --git a/hw/xbox/nv2a/pgraph/gl/reports.c b/hw/xbox/nv2a/pgraph/gl/reports.c
+index 9f21aeb..5a3da5c 100644
+--- a/hw/xbox/nv2a/pgraph/gl/reports.c
++++ b/hw/xbox/nv2a/pgraph/gl/reports.c
+@@ -85,6 +85,12 @@ void pgraph_gl_process_pending_reports(NV2AState *d)
+     if (!pg->reports_pending) {
+         return;
+     }
++#ifdef __APPLE__
++    if (r->work_since_flush) {
++        glFlush();
++        r->work_since_flush = false;
++    }
++#endif
+     QSIMPLEQ_FOREACH_SAFE(report, &r->report_queue, entry, next) {
+         if (!report->clear && !report_available(report)) {
+             return; /* still pending: the idle wait stays bounded */
+@@ -165,8 +171,16 @@ void pgraph_gl_get_report(NV2AState *d, uint32_t parameter)
+     /* Hand the work to the GPU now: a driver batching until a flush would
+      * start it only at the report read, and the guest would wait a whole
+      * frame per report (MEASURED, AMD Windows). */
++#ifdef __APPLE__
++    /* Not here on macOS: a flush there ends the render pass and submits a
++     * command buffer, and Fable asks for some 200 reports a frame. The
++     * first look at the results flushes (pgraph_gl_process_pending_reports),
++     * no later than when the pushbuffer runs dry. */
++    r->work_since_flush = true;
++#else
+     glFlush();
+     r->work_since_flush = false;
++#endif
+ }
+ 
+ void pgraph_gl_finalize_reports(PGRAPHState *pg)
+diff --git a/hw/xbox/nv2a/pgraph/glsl/common.c b/hw/xbox/nv2a/pgraph/glsl/common.c
+index 887d2a2..3a1e0f2 100644
+--- a/hw/xbox/nv2a/pgraph/glsl/common.c
++++ b/hw/xbox/nv2a/pgraph/glsl/common.c
+@@ -52,6 +52,7 @@ MString *pgraph_glsl_get_vtx_header(MString *out, bool location, bool smooth,
+         { flat_s,      vec4_s,  "vtxPos1" },
+         { flat_s,      vec4_s,  "vtxPos2" },
+         { flat_s,      float_s, "triMZ"  },
++        { smooth_s,    float_s, "vtxZW"  },
+     };
+ 
+     for (int i = 0; i < ARRAY_SIZE(attr); i++) {
+diff --git a/hw/xbox/nv2a/pgraph/glsl/geom.c b/hw/xbox/nv2a/pgraph/glsl/geom.c
+index a5726e3..67f2463 100644
+--- a/hw/xbox/nv2a/pgraph/glsl/geom.c
++++ b/hw/xbox/nv2a/pgraph/glsl/geom.c
+@@ -45,6 +45,9 @@ int pgraph_glsl_geom_half_pixel(PGRAPHState *pg)
+         pg->surface_scale_factor <= 1) {
+         return 0;
+     }
++#ifdef __APPLE__
++    return 0; /* the vertex shader does it: pgraph_glsl_vsh_half_pixel() */
++#endif
+     /* the texture's own enable bit, not pgraph_is_texture_enabled(): that
+      * also asks whether the pixel shader reads the stage (xemu#3193), and
+      * the variant picked here must not change with it (shader cache) */
+@@ -112,8 +115,36 @@ static const char *get_vertex_order(int rot)
+     }
+ }
+ 
++#ifdef __APPLE__
++/*
++ * Apple's OpenGL runs geometry shaders as compute passes: each such draw ends
++ * the render pass and starts another, often in a command buffer of its own.
++ * Filled, smooth-shaded triangles need one only for the depth, which the pixel
++ * shader can take from the rasterizer instead (psh.c). Native 2D Sampling,
++ * above 1x, also places textures by the corners: the geometry shader stays.
++ */
++static bool no_geom_triangles;
++
++void pgraph_glsl_set_no_geom_triangles(bool on)
++{
++    no_geom_triangles = on;
++}
++#endif
++
+ bool pgraph_glsl_need_geom(const GeomState *state)
+ {
++#ifdef __APPLE__
++    if (no_geom_triangles && state->smooth_shading && !state->half_pixel &&
++        state->polygon_front_mode == POLY_MODE_FILL &&
++        state->polygon_back_mode == POLY_MODE_FILL &&
++        (state->primitive_mode == PRIM_TYPE_TRIANGLES ||
++         state->primitive_mode == PRIM_TYPE_TRIANGLE_STRIP ||
++         state->primitive_mode == PRIM_TYPE_TRIANGLE_FAN ||
++         state->primitive_mode == PRIM_TYPE_POLYGON)) {
++        return false;
++    }
++#endif
++
+     /* FIXME: Missing support for 2-sided-poly mode */
+     assert(state->polygon_front_mode == state->polygon_back_mode);
+     enum ShaderPolygonMode polygon_mode = state->polygon_front_mode;
+@@ -551,6 +582,7 @@ MString *pgraph_glsl_gen_geom(const GeomState *state, GenGeomGlslOptions opts)
+         "  vtxPos1 = pz[1];\n"
+         "  vtxPos2 = pz[2];\n"
+         "  triMZ = (isnan(pz[3].x) || isinf(pz[3].x)) ? 0.0 : pz[3].x;\n"
++        "  vtxZW = 0.0;\n"
+         "  EmitVertex();\n"
+         "}\n",
+         pos_pre, pos_post,
+@@ -657,6 +689,7 @@ MString *pgraph_glsl_gen_geom(const GeomState *state, GenGeomGlslOptions opts)
+             "  vtxPos1 = pz[1];\n"
+             "  vtxPos2 = pz[2];\n"
+             "  triMZ = (isnan(pz[3].x) || isinf(pz[3].x)) ? 0.0 : pz[3].x;\n"
++        "  vtxZW = 0.0;\n"
+             "  EmitVertex();\n"
+             "}\n"
+             "void emit_wide_line(int i0, int i1, float dz) {\n"
+diff --git a/hw/xbox/nv2a/pgraph/glsl/geom.h b/hw/xbox/nv2a/pgraph/glsl/geom.h
+index b854f13..ccec735 100644
+--- a/hw/xbox/nv2a/pgraph/glsl/geom.h
++++ b/hw/xbox/nv2a/pgraph/glsl/geom.h
+@@ -59,6 +59,10 @@ void pgraph_glsl_set_geom_state(PGRAPHState *pg, GeomState *geom);
+  * (shaders.c checks it) */
+ int pgraph_glsl_geom_half_pixel(PGRAPHState *pg);
+ 
++#ifdef __APPLE__
++/* Set once, before the first draw: the choice is fixed for the run. */
++void pgraph_glsl_set_no_geom_triangles(bool on);
++#endif
+ bool pgraph_glsl_need_geom(const GeomState *state);
+ 
+ MString *pgraph_glsl_gen_geom(const GeomState *state, GenGeomGlslOptions opts);
+diff --git a/hw/xbox/nv2a/pgraph/glsl/psh.c b/hw/xbox/nv2a/pgraph/glsl/psh.c
+index f5f9863..e39f53c 100644
+--- a/hw/xbox/nv2a/pgraph/glsl/psh.c
++++ b/hw/xbox/nv2a/pgraph/glsl/psh.c
+@@ -1759,6 +1759,19 @@ static MString* psh_convert(struct PixelShader *ps)
+     if (!ps->state->window_clip_exclusive) {
+         mstring_append(clip, "bool clipContained = false;\n");
+     }
++    /* The depth slope for polygon offset, per guest pixel. Without a geometry
++     * shader (triMZ negative) from derivatives, taken before any discard. In
++     * screen space 1/w (gl_FragCoord.w) is linear, and so is z, which
++     * vtxZW * gl_FragCoord.w gives also for triangles clipped at w = 0. */
++    mstring_append_fmt(clip,
++                       "bool noGeom = triMZ < 0.0;\n"
++                       "precise float linearZ = %s;\n"
++                       "vec2 linearDZ = abs(vec2(dFdx(linearZ), dFdy(linearZ)))"
++                           " * vec2(surfaceScale);\n"
++                       "float triSlope = noGeom ? max(linearDZ.x, linearDZ.y)"
++                           " : triMZ;\n",
++                       ps->state->z_perspective ? "gl_FragCoord.w" :
++                                                  "vtxZW * gl_FragCoord.w");
+     mstring_append(clip, "vec2 coord = gl_FragCoord.xy - 0.5;\n"
+                          "for (int i = 0; i < 8; i++) {\n"
+                          "  bool outside = any(bvec4(\n"
+@@ -1806,13 +1819,16 @@ static MString* psh_convert(struct PixelShader *ps)
+         mstring_append(
+             clip,
+             "precise float zvalue = vtxPos0.w + (bc1*(vtxPos1.w - vtxPos0.w) + bc2*(vtxPos2.w - vtxPos0.w));\n"
++            "if (noGeom) {\n"
++            "  zvalue = 1.0 / linearZ;\n"
++            "}\n"
+             // If GPU clipping is inaccurate, the point gl_FragCoord.xy might
+             // be above the horizon of the plane of a rasterized triangle
+             // making the interpolated w-coordinate above zero or negative. We
+             // should prevent such wrapping through infinity by clamping to
+             // infinity.
+             "if (zvalue > 0.0) {\n"
+-            "  float zslopeofs = depthFactor*triMZ*zvalue*zvalue;\n"
++            "  float zslopeofs = depthFactor*triSlope*zvalue*zvalue;\n"
+             "  zvalue += depthOffset;\n"
+             "  zvalue += zslopeofs;\n"
+             "} else {\n"
+@@ -1825,8 +1841,11 @@ static MString* psh_convert(struct PixelShader *ps)
+         mstring_append(
+             clip,
+             "precise float zvalue = vtxPos0.z + (bc1*(vtxPos1.z - vtxPos0.z) + bc2*(vtxPos2.z - vtxPos0.z));\n"
++            "if (noGeom) {\n"
++            "  zvalue = linearZ;\n"
++            "}\n"
+             "zvalue += depthOffset;\n"
+-            "zvalue += depthFactor*triMZ;\n");
++            "zvalue += depthFactor*triSlope;\n");
+     }
+ 
+     /* Depth clipping. A DOT_ZW stage replaces the depth later (NV_texture_shader
+diff --git a/hw/xbox/nv2a/pgraph/glsl/shaders.c b/hw/xbox/nv2a/pgraph/glsl/shaders.c
+index af60f2b..cc87b6a 100644
+--- a/hw/xbox/nv2a/pgraph/glsl/shaders.c
++++ b/hw/xbox/nv2a/pgraph/glsl/shaders.c
+@@ -138,7 +138,8 @@ bool pgraph_glsl_check_shader_state_dirty(PGRAPHState *pg,
+     }
+ 
+     /* Half-Pixel Offset follows the option and the target's scale */
+-    if (pgraph_glsl_geom_half_pixel(pg) != state->geom.half_pixel) {
++    if (pgraph_glsl_geom_half_pixel(pg) != state->geom.half_pixel ||
++        pgraph_glsl_vsh_half_pixel(pg) != state->vsh.half_pixel_shift) {
+         return true;
+     }
+ 
+diff --git a/hw/xbox/nv2a/pgraph/glsl/vsh.c b/hw/xbox/nv2a/pgraph/glsl/vsh.c
+index cead275..3c40692 100644
+--- a/hw/xbox/nv2a/pgraph/glsl/vsh.c
++++ b/hw/xbox/nv2a/pgraph/glsl/vsh.c
+@@ -194,6 +194,20 @@ extern int xemu_libretro_half_pixel;
+ static int xemu_libretro_half_pixel;
+ #endif
+ 
++int pgraph_glsl_vsh_half_pixel(PGRAPHState *pg)
++{
++    if (!qatomic_read(&xemu_libretro_half_pixel) ||
++        pg->surface_scale_factor <= 1) {
++        return 0;
++    }
++#ifdef __APPLE__
++    /* No geometry shader for this on macOS, where they are slow (geom.c) */
++    return pg->primitive_mode == PRIM_TYPE_POINTS ? 1 : 2;
++#else
++    return pg->primitive_mode == PRIM_TYPE_POINTS ? 1 : 3;
++#endif
++}
++
+ void pgraph_glsl_set_vsh_state(PGRAPHState *pg, VshState *vsh)
+ {
+     bool vertex_program = GET_MASK(pgraph_reg_r(pg, NV_PGRAPH_CSV0_D),
+@@ -241,10 +255,7 @@ void pgraph_glsl_set_vsh_state(PGRAPHState *pg, VshState *vsh)
+      * shader decides what moves (geom.c). Points get no geometry shader: a
+      * point is its own primitive, moved when both its coordinates are on
+      * n.5. */
+-    vsh->half_pixel_shift =
+-        !qatomic_read(&xemu_libretro_half_pixel) ||
+-                pg->surface_scale_factor <= 1 ? 0 :
+-        pg->primitive_mode == PRIM_TYPE_POINTS ? 1 : 3;
++    vsh->half_pixel_shift = pgraph_glsl_vsh_half_pixel(pg);
+     if (fixed_function) {
+         set_fixed_function_vsh_state(pg, &vsh->fixed_function);
+     } else {
+@@ -419,6 +430,17 @@ MString *pgraph_glsl_gen_vsh(const VshState *state, GenVshGlslOptions opts)
+             "vec2 halfPixelD() {\n"
+             "  return vec2((0.5 * (pointScale - 1.0) + 0.25) / pointScale);\n"
+             "}\n");
++    } else if (state->half_pixel_shift == 2) {
++        /* Each vertex on its own, without its primitive: only those of flat
++         * ones (w = 1), as a vertex of the scene lands on a half pixel by
++         * chance and would open a crack to its neighbours. */
++        mstring_append(header,
++            "vec2 halfPixelShift(vec2 pos, float w) {\n"
++            "  vec2 d = vec2((0.5 * (pointScale - 1.0) + 0.25) / pointScale);\n"
++            "  bool hit = w == 1.0 && all(equal(fract(pos), vec2(0.5)));\n"
++            "  return hit ? pos - d : pos;\n"
++            "}\n"
++            "#define roundScreenCoords(p) halfPixelShift(roundScreenCoords(p), oPos.w)\n");
+     } else if (state->half_pixel_shift) {
+         mstring_append(header,
+             "vec2 halfPixelShift(vec2 pos, vec2 inPos) {\n"
+@@ -448,6 +470,7 @@ MString *pgraph_glsl_gen_vsh(const VshState *state, GenVshGlslOptions opts)
+                        "#define vtxPos1 v_vtxPos1\n"
+                        "#define vtxPos2 v_vtxPos2\n"
+                        "#define triMZ v_triMZ\n"
++                       "#define vtxZW v_vtxZW\n"
+                        );
+     }
+     mstring_append(header, "\n");
+@@ -638,7 +661,10 @@ MString *pgraph_glsl_gen_vsh(const VshState *state, GenVshGlslOptions opts)
+                    "  vtxPos0 = vtxPos;\n"
+                    "  vtxPos1 = vtxPos;\n"
+                    "  vtxPos2 = vtxPos;\n"
+-                   "  triMZ = 0.0;\n"
++                   /* negative: no geometry shader, so the pixel shader has
++                    * no triangle corners to take the depth from (psh.c) */
++                   "  triMZ = -1.0;\n"
++                   "  vtxZW = vtxPos.z * vtxPos.w;\n"
+                    "  gl_PointSize = oPts.x;\n"
+     );
+     if (state->half_pixel_shift == 3) {
+diff --git a/hw/xbox/nv2a/pgraph/glsl/vsh.h b/hw/xbox/nv2a/pgraph/glsl/vsh.h
+index 9e5e969..7a4a450 100644
+--- a/hw/xbox/nv2a/pgraph/glsl/vsh.h
++++ b/hw/xbox/nv2a/pgraph/glsl/vsh.h
+@@ -90,12 +90,16 @@ typedef struct {
+ 
+     /* Half-Pixel Offset, set only above 1x: 0 off,
+      * 1 a point with x and y on a half pixel moves, 3 the geometry shader
+-     * decides (geom.c) */
++     * decides (geom.c), 2 (macOS) a vertex of a flat primitive with x and
++     * y on a half pixel moves */
+     uint8_t half_pixel_shift;
+ } VshState;
+ 
+ void pgraph_glsl_set_vsh_state(PGRAPHState *pg, VshState *state);
+ 
++/* VshState.half_pixel_shift for the pending draw */
++int pgraph_glsl_vsh_half_pixel(PGRAPHState *pg);
++
+ bool pgraph_glsl_vsh_dynamic_pending_take(VshState *out);
+ void pgraph_glsl_vsh_dynamic_ready(const VshState *state);
+ 
+diff --git a/include/qemu/osdep.h b/include/qemu/osdep.h
+index 4ca8ccb..9696f7d 100644
+--- a/include/qemu/osdep.h
++++ b/include/qemu/osdep.h
+@@ -858,14 +858,24 @@ size_t qemu_get_host_physmem(void);
+  * for the current thread.
+  */
+ #ifdef __APPLE__
++/* The thread's current side: 0 not set yet, 1 execute, 2 write. The switch is
++ * slow, and cpu_tb_exec asks for one on every entry into translated code. */
++extern __thread int qemu_thread_jit_side;
++
+ static inline void qemu_thread_jit_execute(void)
+ {
+-    pthread_jit_write_protect_np(true);
++    if (qemu_thread_jit_side != 1) {
++        pthread_jit_write_protect_np(true);
++        qemu_thread_jit_side = 1;
++    }
+ }
+ 
+ static inline void qemu_thread_jit_write(void)
+ {
+-    pthread_jit_write_protect_np(false);
++    if (qemu_thread_jit_side != 2) {
++        pthread_jit_write_protect_np(false);
++        qemu_thread_jit_side = 2;
++    }
+ }
+ #else
+ static inline void qemu_thread_jit_write(void) {}
 diff --git a/scripts/download-macos-libs.py b/scripts/download-macos-libs.py
 index 1a46956..5542c11 100755
 --- a/scripts/download-macos-libs.py
@@ -19,6 +370,503 @@ index 1a46956..5542c11 100755
  		tb.extractall(self._extract_path, numeric_owner=True)
  
  		for fpath in tb.getnames():
+diff --git a/system/memory.c b/system/memory.c
+index eb0f478..ed35a1a 100644
+--- a/system/memory.c
++++ b/system/memory.c
+@@ -2434,6 +2434,14 @@ DirtyBitmapSnapshot *memory_region_snapshot_and_clear_dirty(MemoryRegion *mr,
+     assert(mr->ram_block);
+     memory_region_sync_dirty_bitmap(mr, false);
+     snapshot = physical_memory_snapshot_and_clear_dirty(mr, addr, size, client);
++#ifdef XBOX
++    /* The wait for the vCPU to leave its block held back each vblank by
++     * milliseconds. For the display it only guards against a write that lands
++     * while the picture is read, which the next refresh would show anyway. */
++    if (client == DIRTY_MEMORY_VGA) {
++        return snapshot;
++    }
++#endif
+     memory_global_after_dirty_log_sync();
+     return snapshot;
+ }
+diff --git a/target/i386/tcg/fpu_fast.h b/target/i386/tcg/fpu_fast.h
+new file mode 100644
+index 0000000..1350394
+--- /dev/null
++++ b/target/i386/tcg/fpu_fast.h
+@@ -0,0 +1,192 @@
++/*
++ * x87 arithmetic on a host FPU without an 80-bit format (AArch64).
++ *
++ * Only what gives the software path's result bit for bit is done here: finite
++ * operands that a double holds exactly, rounding to nearest, the guest's
++ * precision control at single or double (as games set it), and a result well
++ * inside the normal range. The inexact exception is not detected, so an
++ * operation that can raise it is taken only once the guest's sticky flag is
++ * set. Everything else returns false and goes through softfloat.
++ */
++#ifndef I386_TCG_FPU_FAST_H
++#define I386_TCG_FPU_FAST_H
++
++#include <math.h>
++#include <float.h>
++
++static inline bool fast_x80_to_double(floatx80 a, double *d)
++{
++    uint32_t exp = a.high & 0x7fff;
++    uint64_t sign = (uint64_t)(a.high >> 15) << 63;
++    union { uint64_t i; double d; } u;
++
++    if (exp == 0 && a.low == 0) {
++        u.i = sign;
++    } else if ((a.low >> 63) && !(a.low & 0x7ff) &&
++               exp - (16383 - 1022) <= 2045) {
++        u.i = sign | (uint64_t)(exp - 16383 + 1023) << 52 |
++              (a.low << 1) >> 12;
++    } else {
++        return false;
++    }
++    *d = u.d;
++    return true;
++}
++
++/* d: zero or normal */
++static inline floatx80 fast_double_to_x80(double d)
++{
++    union { double d; uint64_t i; } u = { .d = d };
++    uint16_t sign = (u.i >> 63) << 15;
++    uint32_t exp = (u.i >> 52) & 0x7ff;
++
++    if (exp == 0) {
++        return make_floatx80(sign, 0);
++    }
++    return make_floatx80(sign | (exp - 1023 + 16383),
++                         1ULL << 63 | (u.i << 12) >> 1);
++}
++
++static inline bool fast_float32_to_x80(uint32_t f, floatx80 *r)
++{
++    uint32_t exp = (f >> 23) & 0xff;
++    uint16_t sign = (f >> 31) << 15;
++
++    if (exp - 1 < 254) {
++        *r = make_floatx80(sign | (exp - 127 + 16383),
++                           1ULL << 63 | (uint64_t)(f & 0x7fffff) << 40);
++        return true;
++    }
++    if (!(f << 1)) {
++        *r = make_floatx80(sign, 0);
++        return true;
++    }
++    return false;
++}
++
++static inline bool fast_float64_to_x80(uint64_t i, floatx80 *r)
++{
++    union { uint64_t i; double d; } u = { .i = i };
++    uint32_t exp = (i >> 52) & 0x7ff;
++
++    if (exp - 1 < 2046 || !(i << 1)) {
++        *r = fast_double_to_x80(u.d);
++        return true;
++    }
++    return false;
++}
++
++/*
++ * Rounds the double result of an operation to the guest's precision. For
++ * single, rounding twice is harmless as double has more than 2 * 24 + 2 bits,
++ * given operands of at most 24 bits (fast_operands_ok).
++ */
++static inline bool fast_round(double r, bool zero_ok, const float_status *s,
++                              floatx80 *out)
++{
++    double m = fabs(r);
++
++    if (m == 0) {
++        if (!zero_ok) {
++            return false;
++        }
++    } else if (s->floatx80_rounding_precision == floatx80_precision_s) {
++        if (!(m > 0x1p-125 && m < 0x1p127)) {
++            return false;
++        }
++        r = (float)r;
++    } else if (!(m > 0x1p-1021 && m < 0x1p1023)) {
++        return false;
++    }
++    *out = fast_double_to_x80(r);
++    return true;
++}
++
++static inline bool fast_operands_ok(uint64_t mantissas, const float_status *s)
++{
++    if (s->float_rounding_mode != float_round_nearest_even) {
++        return false;
++    }
++    switch (s->floatx80_rounding_precision) {
++    case floatx80_precision_s:
++        return !(mantissas & 0xffffffffffULL);
++    case floatx80_precision_d:
++        return true;
++    default:
++        return false;
++    }
++}
++
++#define FAST_X80_BINARY(name, expr, zero_ok)                              \
++    static inline bool fast_x80_##name(floatx80 a, floatx80 b,            \
++                                       const float_status *s,             \
++                                       floatx80 *out)                     \
++    {                                                                     \
++        double x, y;                                                      \
++        return fast_operands_ok(a.low | b.low, s) &&                      \
++               fast_x80_to_double(a, &x) && fast_x80_to_double(b, &y) &&  \
++               fast_round(expr, zero_ok, s, out);                         \
++    }
++
++FAST_X80_BINARY(add, x + y, true)
++FAST_X80_BINARY(sub, x - y, true)
++FAST_X80_BINARY(mul, x * y, x == 0 || y == 0)
++/* y == 0 gives an infinity or a NaN, which fast_round refuses */
++FAST_X80_BINARY(div, x / y, x == 0 && y != 0)
++
++static inline bool fast_x80_sqrt(floatx80 a, const float_status *s,
++                                 floatx80 *out)
++{
++    double x;
++    return fast_operands_ok(a.low, s) && fast_x80_to_double(a, &x) &&
++           x > 0 && fast_round(sqrt(x), false, s, out);
++}
++
++static inline bool fast_x80_to_float32(floatx80 a, const float_status *s,
++                                       uint32_t *out)
++{
++    double x;
++    union { float f; uint32_t i; } u;
++
++    if (s->float_rounding_mode != float_round_nearest_even ||
++        !fast_x80_to_double(a, &x) ||
++        !(x == 0 || (fabs(x) > 0x1p-125 && fabs(x) < 0x1p127))) {
++        return false;
++    }
++    u.f = (float)x;
++    *out = u.i;
++    return true;
++}
++
++static inline bool fast_x80_compare(floatx80 a, floatx80 b, FloatRelation *r)
++{
++    double x, y;
++
++    if (!fast_x80_to_double(a, &x) || !fast_x80_to_double(b, &y)) {
++        return false;
++    }
++    *r = x < y ? float_relation_less :
++         x > y ? float_relation_greater : float_relation_equal;
++    return true;
++}
++
++/* limit: the results' magnitude, below the integer type's */
++static inline bool fast_x80_to_int(floatx80 a, FloatRoundMode mode,
++                                   double limit, int64_t *out)
++{
++    double x;
++
++    if (!fast_x80_to_double(a, &x) || !(fabs(x) < limit)) {
++        return false;
++    }
++    if (mode == float_round_to_zero) {
++        *out = (int64_t)x;
++    } else if (mode == float_round_nearest_even) {
++        *out = (int64_t)rint(x);
++    } else {
++        return false;
++    }
++    return true;
++}
++
++#endif
+diff --git a/target/i386/tcg/fpu_helper.c b/target/i386/tcg/fpu_helper.c
+index da9d4f9..97dc2d7 100644
+--- a/target/i386/tcg/fpu_helper.c
++++ b/target/i386/tcg/fpu_helper.c
+@@ -394,6 +394,25 @@ void cpu_init_fp_statuses(CPUX86State *env)
+ }
+ #endif
+ 
++#if defined(XBOX) && defined(__aarch64__)
++#include "fpu_fast.h"
++/* The host FPU does not tell which results are inexact: use it once the
++ * guest's sticky flag says so already (fpu_fast.h). */
++#define FAST_FPU(env, ...)                                              \
++    do {                                                                \
++        if (likely((env)->fpus & FPUS_PE) && likely(__VA_ARGS__)) {     \
++            return;                                                     \
++        }                                                               \
++    } while (0)
++#define FAST_FPU_RET(env, val, ...)                                     \
++    do {                                                                \
++        if (likely((env)->fpus & FPUS_PE) && likely(__VA_ARGS__)) {     \
++            return val;                                                 \
++        }                                                               \
++    } while (0)
++#define FAST_FPU_ENABLED 1
++#endif
++
+ static inline int save_exception_flags(CPUX86State *env)
+ {
+     int old_flags = get_float_exception_flags(&env->fp_status);
+@@ -418,6 +437,10 @@ static void merge_exception_flags(CPUX86State *env, int old_flags)
+ 
+ static inline floatx80 helper_fdiv(CPUX86State *env, floatx80 a, floatx80 b)
+ {
++#ifdef FAST_FPU_ENABLED
++    floatx80 fast;
++    FAST_FPU_RET(env, fast, fast_x80_div(a, b, &env->fp_status, &fast));
++#endif
+     int old_flags = save_exception_flags(env);
+     floatx80 ret = floatx80_div(a, b, &env->fp_status);
+     merge_exception_flags(env, old_flags);
+@@ -446,6 +469,11 @@ static FloatX80RoundPrec tmp_maximise_precision(float_status *st)
+ 
+ void helper_flds_FT0(CPUX86State *env, uint32_t val)
+ {
++#ifdef FAST_FPU_ENABLED
++    if (likely(fast_float32_to_x80(val, &FT0))) {
++        return;
++    }
++#endif
+     int old_flags = save_exception_flags(env);
+     union {
+         float32 f;
+@@ -459,6 +487,11 @@ void helper_flds_FT0(CPUX86State *env, uint32_t val)
+ 
+ void helper_fldl_FT0(CPUX86State *env, uint64_t val)
+ {
++#ifdef FAST_FPU_ENABLED
++    if (likely(fast_float64_to_x80(val, &FT0))) {
++        return;
++    }
++#endif
+     int old_flags = save_exception_flags(env);
+     FloatX80RoundPrec old = tmp_maximise_precision(&env->fp_status);
+     union {
+@@ -479,6 +512,14 @@ void helper_fildl_FT0(CPUX86State *env, int32_t val)
+ 
+ void helper_flds_ST0(CPUX86State *env, uint32_t val)
+ {
++#ifdef FAST_FPU_ENABLED
++    int top = (env->fpstt - 1) & 7;
++    if (likely(fast_float32_to_x80(val, &env->fpregs[top].d))) {
++        env->fpstt = top;
++        env->fptags[top] = 0;
++        return;
++    }
++#endif
+     int old_flags = save_exception_flags(env);
+     int new_fpstt;
+     union {
+@@ -496,6 +537,14 @@ void helper_flds_ST0(CPUX86State *env, uint32_t val)
+ 
+ void helper_fldl_ST0(CPUX86State *env, uint64_t val)
+ {
++#ifdef FAST_FPU_ENABLED
++    int top = (env->fpstt - 1) & 7;
++    if (likely(fast_float64_to_x80(val, &env->fpregs[top].d))) {
++        env->fpstt = top;
++        env->fptags[top] = 0;
++        return;
++    }
++#endif
+     int old_flags = save_exception_flags(env);
+     int new_fpstt;
+     FloatX80RoundPrec old = tmp_maximise_precision(&env->fp_status);
+@@ -541,6 +590,10 @@ void helper_fildll_ST0(CPUX86State *env, int64_t val)
+ 
+ uint32_t helper_fsts_ST0(CPUX86State *env)
+ {
++#ifdef FAST_FPU_ENABLED
++    uint32_t fast;
++    FAST_FPU_RET(env, fast, fast_x80_to_float32(ST0, &env->fp_status, &fast));
++#endif
+     int old_flags = save_exception_flags(env);
+     union {
+         float32 f;
+@@ -581,6 +634,11 @@ int32_t helper_fist_ST0(CPUX86State *env)
+ 
+ int32_t helper_fistl_ST0(CPUX86State *env)
+ {
++#ifdef FAST_FPU_ENABLED
++    int64_t fast;
++    FAST_FPU_RET(env, fast, fast_x80_to_int(
++        ST0, env->fp_status.float_rounding_mode, 2147483647.0, &fast));
++#endif
+     int old_flags = save_exception_flags(env);
+     int32_t val;
+ 
+@@ -594,6 +652,11 @@ int32_t helper_fistl_ST0(CPUX86State *env)
+ 
+ int64_t helper_fistll_ST0(CPUX86State *env)
+ {
++#ifdef FAST_FPU_ENABLED
++    int64_t fast;
++    FAST_FPU_RET(env, fast, fast_x80_to_int(
++        ST0, env->fp_status.float_rounding_mode, 0x1p62, &fast));
++#endif
+     int old_flags = save_exception_flags(env);
+     int64_t val;
+ 
+@@ -730,6 +793,13 @@ static const int fcom_ccval[4] = {0x0100, 0x4000, 0x0000, 0x4500};
+ 
+ void helper_fcom_ST0_FT0(CPUX86State *env)
+ {
++#ifdef FAST_FPU_ENABLED
++    FloatRelation fast;
++    if (likely(fast_x80_compare(ST0, FT0, &fast))) {
++        env->fpus = (env->fpus & ~0x4500) | fcom_ccval[fast + 1];
++        return;
++    }
++#endif
+     int old_flags = save_exception_flags(env);
+     FloatRelation ret;
+ 
+@@ -740,6 +810,13 @@ void helper_fcom_ST0_FT0(CPUX86State *env)
+ 
+ void helper_fucom_ST0_FT0(CPUX86State *env)
+ {
++#ifdef FAST_FPU_ENABLED
++    FloatRelation fast;
++    if (likely(fast_x80_compare(ST0, FT0, &fast))) {
++        env->fpus = (env->fpus & ~0x4500) | fcom_ccval[fast + 1];
++        return;
++    }
++#endif
+     int old_flags = save_exception_flags(env);
+     FloatRelation ret;
+ 
+@@ -752,6 +829,15 @@ static const int fcomi_ccval[4] = {CC_C, CC_Z, 0, CC_Z | CC_P | CC_C};
+ 
+ void helper_fcomi_ST0_FT0(CPUX86State *env)
+ {
++#ifdef FAST_FPU_ENABLED
++    FloatRelation fast;
++    if (likely(fast_x80_compare(ST0, FT0, &fast))) {
++        CC_SRC = (cpu_cc_compute_all(env) & ~(CC_Z | CC_P | CC_C)) |
++                 fcomi_ccval[fast + 1];
++        CC_OP = CC_OP_EFLAGS;
++        return;
++    }
++#endif
+     int old_flags = save_exception_flags(env);
+     int eflags;
+     FloatRelation ret;
+@@ -765,6 +851,15 @@ void helper_fcomi_ST0_FT0(CPUX86State *env)
+ 
+ void helper_fucomi_ST0_FT0(CPUX86State *env)
+ {
++#ifdef FAST_FPU_ENABLED
++    FloatRelation fast;
++    if (likely(fast_x80_compare(ST0, FT0, &fast))) {
++        CC_SRC = (cpu_cc_compute_all(env) & ~(CC_Z | CC_P | CC_C)) |
++                 fcomi_ccval[fast + 1];
++        CC_OP = CC_OP_EFLAGS;
++        return;
++    }
++#endif
+     int old_flags = save_exception_flags(env);
+     int eflags;
+     FloatRelation ret;
+@@ -778,6 +873,9 @@ void helper_fucomi_ST0_FT0(CPUX86State *env)
+ 
+ void helper_fadd_ST0_FT0(CPUX86State *env)
+ {
++#ifdef FAST_FPU_ENABLED
++    FAST_FPU(env, fast_x80_add(ST0, FT0, &env->fp_status, &ST0));
++#endif
+     int old_flags = save_exception_flags(env);
+     ST0 = floatx80_add(ST0, FT0, &env->fp_status);
+     merge_exception_flags(env, old_flags);
+@@ -785,6 +883,9 @@ void helper_fadd_ST0_FT0(CPUX86State *env)
+ 
+ void helper_fmul_ST0_FT0(CPUX86State *env)
+ {
++#ifdef FAST_FPU_ENABLED
++    FAST_FPU(env, fast_x80_mul(ST0, FT0, &env->fp_status, &ST0));
++#endif
+     int old_flags = save_exception_flags(env);
+     ST0 = floatx80_mul(ST0, FT0, &env->fp_status);
+     merge_exception_flags(env, old_flags);
+@@ -792,6 +893,9 @@ void helper_fmul_ST0_FT0(CPUX86State *env)
+ 
+ void helper_fsub_ST0_FT0(CPUX86State *env)
+ {
++#ifdef FAST_FPU_ENABLED
++    FAST_FPU(env, fast_x80_sub(ST0, FT0, &env->fp_status, &ST0));
++#endif
+     int old_flags = save_exception_flags(env);
+     ST0 = floatx80_sub(ST0, FT0, &env->fp_status);
+     merge_exception_flags(env, old_flags);
+@@ -799,6 +903,9 @@ void helper_fsub_ST0_FT0(CPUX86State *env)
+ 
+ void helper_fsubr_ST0_FT0(CPUX86State *env)
+ {
++#ifdef FAST_FPU_ENABLED
++    FAST_FPU(env, fast_x80_sub(FT0, ST0, &env->fp_status, &ST0));
++#endif
+     int old_flags = save_exception_flags(env);
+     ST0 = floatx80_sub(FT0, ST0, &env->fp_status);
+     merge_exception_flags(env, old_flags);
+@@ -818,6 +925,9 @@ void helper_fdivr_ST0_FT0(CPUX86State *env)
+ 
+ void helper_fadd_STN_ST0(CPUX86State *env, int st_index)
+ {
++#ifdef FAST_FPU_ENABLED
++    FAST_FPU(env, fast_x80_add(ST(st_index), ST0, &env->fp_status, &ST(st_index)));
++#endif
+     int old_flags = save_exception_flags(env);
+     ST(st_index) = floatx80_add(ST(st_index), ST0, &env->fp_status);
+     merge_exception_flags(env, old_flags);
+@@ -825,6 +935,9 @@ void helper_fadd_STN_ST0(CPUX86State *env, int st_index)
+ 
+ void helper_fmul_STN_ST0(CPUX86State *env, int st_index)
+ {
++#ifdef FAST_FPU_ENABLED
++    FAST_FPU(env, fast_x80_mul(ST(st_index), ST0, &env->fp_status, &ST(st_index)));
++#endif
+     int old_flags = save_exception_flags(env);
+     ST(st_index) = floatx80_mul(ST(st_index), ST0, &env->fp_status);
+     merge_exception_flags(env, old_flags);
+@@ -832,6 +945,9 @@ void helper_fmul_STN_ST0(CPUX86State *env, int st_index)
+ 
+ void helper_fsub_STN_ST0(CPUX86State *env, int st_index)
+ {
++#ifdef FAST_FPU_ENABLED
++    FAST_FPU(env, fast_x80_sub(ST(st_index), ST0, &env->fp_status, &ST(st_index)));
++#endif
+     int old_flags = save_exception_flags(env);
+     ST(st_index) = floatx80_sub(ST(st_index), ST0, &env->fp_status);
+     merge_exception_flags(env, old_flags);
+@@ -839,6 +955,9 @@ void helper_fsub_STN_ST0(CPUX86State *env, int st_index)
+ 
+ void helper_fsubr_STN_ST0(CPUX86State *env, int st_index)
+ {
++#ifdef FAST_FPU_ENABLED
++    FAST_FPU(env, fast_x80_sub(ST0, ST(st_index), &env->fp_status, &ST(st_index)));
++#endif
+     int old_flags = save_exception_flags(env);
+     ST(st_index) = floatx80_sub(ST0, ST(st_index), &env->fp_status);
+     merge_exception_flags(env, old_flags);
+@@ -2546,6 +2665,9 @@ void helper_fyl2x(CPUX86State *env)
+ 
+ void helper_fsqrt(CPUX86State *env)
+ {
++#ifdef FAST_FPU_ENABLED
++    FAST_FPU(env, fast_x80_sqrt(ST0, &env->fp_status, &ST0));
++#endif
+     int old_flags = save_exception_flags(env);
+     if (floatx80_is_neg(ST0)) {
+         env->fpus &= ~0x4700;  /* (C3,C2,C1,C0) <-- 0000 */
 diff --git a/ui/libretro.c b/ui/libretro.c
 index 83da52a..3a44bde 100644
 --- a/ui/libretro.c
@@ -39,3 +887,95 @@ index 83da52a..3a44bde 100644
  static bool opt_hrtf = true;
  static int  opt_vp_workers = 0;
  static int  opt_network_backend = 0; /* 0=disabled, 1=nat, 2=udp */
+diff --git a/util/osdep.c b/util/osdep.c
+index 7b53d22..68c4242 100644
+--- a/util/osdep.c
++++ b/util/osdep.c
+@@ -31,6 +31,10 @@
+ #include "qemu/hw-version.h"
+ #include "monitor/monitor.h"
+ 
++#ifdef __APPLE__
++__thread int qemu_thread_jit_side;
++#endif
++
+ static const char *hw_version = QEMU_HW_VERSION;
+ 
+ int socket_set_cork(int fd, int v)
+diff --git a/util/qemu-timer.c b/util/qemu-timer.c
+index 92b5d47..3f8f053 100644
+--- a/util/qemu-timer.c
++++ b/util/qemu-timer.c
+@@ -370,6 +370,60 @@ static int xbox_win_poll_hr(GPollFD *fds, guint nfds, int64_t timeout)
+ }
+ #endif
+ 
++#if defined(XBOX) && defined(__APPLE__)
++#include <sys/select.h>
++
++/*
++ * A deadline nearer than the poll's milliseconds, without going deaf to the
++ * handles until it: the NV2A raises its interrupts from bottom halves, and a
++ * plain busy-wait held each of them for up to a millisecond while the guest
++ * and the pusher both waited. Sleep to shortly before the deadline, then
++ * poll up to it.
++ */
++static int xbox_mac_poll(GPollFD *fds, guint nfds, int64_t timeout)
++{
++    const int64_t end = qemu_clock_get_ns(QEMU_CLOCK_REALTIME) + timeout;
++    const int64_t margin = 100000; /* a select wakes up late by less */
++    int ret;
++
++    if (timeout > margin) {
++        struct timespec ts = { .tv_nsec = timeout - margin };
++        fd_set r, w, x;
++        int max = -1;
++
++        FD_ZERO(&r);
++        FD_ZERO(&w);
++        FD_ZERO(&x);
++        for (guint i = 0; i < nfds; i++) {
++            int fd = fds[i].fd;
++            if (fd < 0) {
++                continue;
++            }
++            if (fd >= FD_SETSIZE) {
++                max = -2;
++                break;
++            }
++            if (fds[i].events & G_IO_IN) {
++                FD_SET(fd, &r);
++            }
++            if (fds[i].events & G_IO_OUT) {
++                FD_SET(fd, &w);
++            }
++            FD_SET(fd, &x);
++            max = MAX(max, fd);
++        }
++        if (max > -2) {
++            /* what it found is read by the poll below */
++            pselect(max + 1, &r, &w, &x, &ts, NULL);
++        }
++    }
++    do {
++        ret = g_poll(fds, nfds, 0);
++    } while (ret == 0 && qemu_clock_get_ns(QEMU_CLOCK_REALTIME) < end);
++    return ret;
++}
++#endif
++
+ int qemu_poll_ns(GPollFD *fds, guint nfds, int64_t timeout)
+ {
+ #ifdef CONFIG_PPOLL
+@@ -405,6 +459,11 @@ int qemu_poll_ns(GPollFD *fds, guint nfds, int64_t timeout)
+         }
+ #endif
+         #define XBOX_BUSYWAIT_THRESHOLD_NS 1250000
++#ifdef __APPLE__
++        if (timeout < XBOX_BUSYWAIT_THRESHOLD_NS) {
++            return xbox_mac_poll(fds, nfds, timeout);
++        }
++#endif
+         if (timeout < XBOX_BUSYWAIT_THRESHOLD_NS) {
+             int64_t now = qemu_clock_get_ns(QEMU_CLOCK_REALTIME);
+             int64_t end = now + timeout;

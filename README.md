@@ -90,6 +90,9 @@ DerivedData, builds the core, and bundles those libraries in the plug-in.
 QEMU's TCG translates the Xbox's x86 code with its arm64 backend, under
 `allow-jit`, and the NV2A GPU is drawn with OpenGL into OpenEmu's context
 (macOS has no Vulkan with the geometry shaders xemu's Vulkan renderer needs).
+Games render at twice the Xbox's resolution (`Libretro/Xemu/Core.m`), and
+`Scripts/xemu.patch` keeps ordinary triangles off geometry shaders, which
+Apple's OpenGL runs slowly.
 The audio DSP runs in its interpreter because
 its JIT is incompatible with the hardened macOS runtime. Both Xbox plug-ins
 require macOS 14 and are skipped on older versions. `Scripts/build-xbox.sh` builds the

@@ -22,6 +22,8 @@ OE_EXPORTED_CLASS
 @property (class, readonly) BOOL usesOpenGL;
 /// Values for the core's options (retro_variable keys). Options left out keep the core's default.
 @property (class, readonly) NSDictionary<NSString *, NSString *> *coreOptions;
+/// Stretches the audio very slightly to follow the sound card's clock. Off by default.
+@property (class, readonly) BOOL adaptsAudioRate;
 /// Options for this game on top of coreOptions, asked before the core starts.
 - (NSDictionary<NSString *, NSString *> *)gameOptions;
 /// The largest frame the core draws, for cores that only report the size of the current one.

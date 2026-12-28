@@ -27,7 +27,7 @@ apply_patches() {
     rm -rf "$index"
     for name in "${patches[@]:count}"; do git -C "$module" apply "$name"; done
 }
-apply_patches OpenEmu-Shaders zipfoundation
+apply_patches OpenEmu-Shaders zipfoundation shader-metal-version
 apply_patches OpenEmuKit core-architecture plugin-minimum-os load-error-reason metal-core-pacing gl-viewport \
     bundled-plugins-first keyboard-events phase0-signposts game-controller
 apply_patches OpenEmu-SDK keyboard-events-sdk game-controller-sdk

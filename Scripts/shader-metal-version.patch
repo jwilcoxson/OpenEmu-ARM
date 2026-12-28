@@ -1,0 +1,15 @@
+diff --git a/Source/CompiledShader.swift b/Source/CompiledShader.swift
+index 7e3d072..39b69b1 100644
+--- a/Source/CompiledShader.swift
++++ b/Source/CompiledShader.swift
+@@ -124,7 +124,9 @@ public enum Compiled {
+             case .version2_1:
+                 self = .version2_1
+             default:
+-                if ((3 << 16)..<(4 << 16)).contains(mtl.rawValue) {
++                // Newer than 3.0, such as macOS 26's default of 4.0: the shaders are
++                // translated to 2.4, which later systems still compile.
++                if mtl.rawValue >= (3 << 16) {
+                     self = .version2_4
+                 } else {
+                     throw LanguageVersionError.unsupportedVersion
