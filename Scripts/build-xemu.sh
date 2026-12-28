@@ -33,6 +33,7 @@ fi
 patch="$root/Scripts/xemu.patch"
 if [[ -f $patch ]] && ! git -C "$src" apply --reverse --check --quiet "$patch" 2>/dev/null; then
     git -C "$src" checkout -q --force HEAD -- .   # drop an older version of the patch
+    git -C "$src" clean -fdq -- target            # and the files it added
     git -C "$src" apply "$patch"
 fi
 

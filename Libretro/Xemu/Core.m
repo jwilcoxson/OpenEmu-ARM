@@ -21,7 +21,13 @@ static NSString *const OEXemuBIOSFiles[][2] = {
 + (NSDictionary<NSString *, NSString *> *)coreOptions
 {
     // OpenEmu hands cores OpenGL: macOS has no Vulkan with the geometry shaders xemu's renderer needs.
-    return @{ @"xemu_renderer": @"OpenGL" };
+    // Twice the Xbox's resolution (1280x960 for a 640x480 game). The half-pixel offset lines
+    // full-screen passes up with the larger target; without it Fable has garbage at two edges.
+    return @{
+        @"xemu_renderer": @"OpenGL",
+        @"xemu_surface_scale": @"2",
+        @"xemu_half_pixel_offset": @"enabled",
+    };
 }
 
 // xemu reads the boot ROM and flash BIOS from <system>/xemu and writes the hard disk image
