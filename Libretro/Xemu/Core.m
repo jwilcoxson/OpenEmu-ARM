@@ -18,6 +18,8 @@ static NSString *const OEXemuBIOSFiles[][2] = {
 @implementation OEXemuCore
 
 + (BOOL)usesOpenGL { return YES; }
+// xemu makes exactly 48000 / 59.94 samples a frame.
++ (BOOL)adaptsAudioRate { return YES; }
 + (NSDictionary<NSString *, NSString *> *)coreOptions
 {
     // OpenEmu hands cores OpenGL: macOS has no Vulkan with the geometry shaders xemu's renderer needs.

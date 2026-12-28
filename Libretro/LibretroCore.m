@@ -20,6 +20,9 @@ static __weak OELibretroCore *active;
     // Frame geometry
     OEIntSize _max, _size;
     double _aspect, _fps, _sampleRate;
+    // Audio rate adaption (writeAdapted): the smoothed fill level, position between frames, last frames.
+    double _audioFill, _audioPhase;
+    float _audioHistory[4][2];
     // Input
     int16_t _buttons[OELibretroPorts][16];
     int16_t _axes[OELibretroPorts][2][2][2];   // [port][stick][x, y][negative, positive]
@@ -201,9 +204,45 @@ static void video(const void *frame, unsigned w, unsigned h, size_t pitch)
     }
 }
 
+// Cores make a fixed amount of audio per frame, but the sound card's clock differs a little from the
+// one frames are timed by, so OpenEmu's buffer slowly runs dry (or over) and the sound breaks up.
+// Stretch the audio by up to 0.5%, too little to hear, to hold the buffer half full.
+static void writeAdapted(OELibretroCore *core, const int16_t *samples, size_t frames)
+{
+    OERingBuffer *ring = (OERingBuffer *)[core audioBufferAtIndex:0];
+    double half = ring.length / 2.0, fill = (double)ring.availableBytes / half - 1;
+    core->_audioFill += (fill - core->_audioFill) * 0.02;   // smooth over the reads' and writes' steps
+    double step = 1 + MAX(-1, MIN(core->_audioFill * 2, 1)) * 0.005;
+
+    int16_t out[2 * 512];
+    size_t count = 0;
+    for (size_t i = 0; i < frames; i++) {
+        float (*h)[2] = core->_audioHistory;
+        memmove(h, h + 1, 3 * sizeof(*h));
+        h[3][0] = samples[i * 2];
+        h[3][1] = samples[i * 2 + 1];
+        // Cubic (Catmull-Rom) interpolation between the middle two of the last four frames.
+        for (; core->_audioPhase < 1; core->_audioPhase += step) {
+            float t = core->_audioPhase;
+            for (int c = 0; c < 2; c++) {
+                float a = h[0][c], b = h[1][c], d = h[2][c], e = h[3][c];
+                float v = b + 0.5f * t * (d - a + t * (2 * a - 5 * b + 4 * d - e + t * (3 * (b - d) + e - a)));
+                out[count * 2 + c] = (int16_t)lrintf(MAX(INT16_MIN, MIN(v, INT16_MAX)));
+            }
+            if (++count == 512) {
+                [ring write:out maxLength:count * 4];
+                count = 0;
+            }
+        }
+        core->_audioPhase -= 1;
+    }
+    if (count) [ring write:out maxLength:count * 4];
+}
+
 static size_t audio(const int16_t *samples, size_t frames)
 {
-    [[active audioBufferAtIndex:0] write:samples maxLength:frames * 4];
+    if ([[active class] adaptsAudioRate]) writeAdapted(active, samples, frames);
+    else [[active audioBufferAtIndex:0] write:samples maxLength:frames * 4];
     return frames;
 }
 
@@ -256,6 +295,7 @@ static int16_t input(unsigned port, unsigned device, unsigned index, unsigned id
 
 + (BOOL)usesOpenGL { return NO; }
 + (NSDictionary<NSString *, NSString *> *)coreOptions { return @{}; }
++ (BOOL)adaptsAudioRate { return NO; }
 + (OEIntSize)minimumBufferSize { return OEIntSizeMake(0, 0); }
 - (NSDictionary<NSString *, NSString *> *)gameOptions { return @{}; }
 - (NSString *)prepareSystemDirectoryWithError:(NSError **)error
